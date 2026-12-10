@@ -12,7 +12,7 @@ type ImportIndex = {
 const unresolvedId = 'sim.vessel.unresolved';
 
 export async function loadSimulatorAnatomy(manifest: AnatomyManifest): Promise<AnatomyManifest> {
-  const response = await fetch(`${import.meta.env.BASE_URL}anatomy/simulator-anatomy/index.json?v=${manifest.release}`);
+  const response = await fetch(`${import.meta.env.BASE_URL}anatomy/simulator-anatomy/index.json?v=${manifest.release}`, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Could not load the imported simulator anatomy.');
   const imported: ImportIndex = await response.json();
   if (imported.schema !== 1 || imported.release !== manifest.release) {
