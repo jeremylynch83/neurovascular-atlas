@@ -28,7 +28,7 @@ try{
  await ready(page);
  report.timings.primaryReadyMs=await page.evaluate(()=>performance.getEntriesByName('atlas-primary-ready')[0].startTime);
  const primary=await page.evaluate(()=>({meshes:window.atlasTestEngine.entries.size,states:[...window.atlasTestEngine.getLoadStates()].reduce((a,[,s])=>(a[s.status]=(a[s.status]??0)+1,a),{})}));
- assert.equal(primary.meshes,826);assert.equal(primary.states.ready,826);assert.equal(await page.locator('.loading').count(),0);assert(await page.getByRole('button',{name:'DSA mode',exact:true}).isDisabled());
+ assert.equal(primary.meshes,826);assert.equal(primary.states.ready,826);assert.equal(await page.locator('.loading').count(),0);assert.equal(await page.getByRole('button',{name:'DSA mode',exact:true}).count(),0);
  record('Bone and all arterial files become interactive before deferred downloads complete');
  assert.equal(await page.locator('.structure-loading:visible').count(),0);
  await page.locator('.left-panel > .panel-title').click();assert(await page.locator('.structure-loading:visible').count()>0);
@@ -55,7 +55,6 @@ try{
  await page.mouse.up();await page.waitForTimeout(200);
  const camera=await page.evaluate(()=>({position:window.atlasTestEngine.camera.position.toArray(),target:window.atlasTestEngine.controls.target.toArray()}));
  await page.waitForFunction(()=>window.atlasTestEngine.vascularGeometryReady(),{},{timeout:120000});
- await page.waitForFunction(()=>!document.querySelector('[aria-label="DSA mode"]').disabled);
  const after=await page.evaluate(()=>({selected:window.atlasTestEngine.selected,camera:{position:window.atlasTestEngine.camera.position.toArray(),target:window.atlasTestEngine.controls.target.toArray()},veins:window.atlasPackets.filter(p=>p.ids.some(id=>id.startsWith('vein.'))&&p.at>performance.getEntriesByName('atlas-primary-ready')[0].startTime)}));
  assert.equal(after.selected,arterial);
  const cameraDrift=Math.max(...after.camera.position.map((x,i)=>Math.abs(x-camera.position[i])),...after.camera.target.map((x,i)=>Math.abs(x-camera.target[i])));
@@ -63,9 +62,6 @@ try{
  assert.equal(after.veins[0].ids[0],requested);
  assert(await page.evaluate(()=>[...window.atlasTestEngine.entries.values()].filter(e=>e.structure.system==='vein').every(e=>!e.mesh.visible)));
  record('Late arrivals preserve camera, selection and hidden veins; a newer selection cancels stale queued focus');
- record('Full DSA becomes available after all vascular geometry is ready, while brain remains deferred');
- await page.evaluate(async()=>{const e=window.atlasTestEngine,flow=await e.prepareDsa(),{makeDsaRun}=await import('/src/dsa.ts');await e.setDsa(makeDsaRun(e.manifest,'mma','left',flow));e.setDsaTime(6);e.render();await new Promise(r=>requestAnimationFrame(r));await e.setDsa(null)});
- record('DSA preparation and a selective MMA run work before brain geometry loads');
  const parcel=manifest.structures.find(s=>s.asset?.file==='models/brain-context.glb'&&s.id.includes('pons')&&s.side==='left').id;
  await choose(page,parcel);assert(await page.locator('#anatomy-panel-body').getByText('Please wait…',{exact:true}).count()>0);releaseBrain();
  await page.waitForFunction(id=>window.atlasTestEngine.selected===id&&window.atlasTestEngine.entries.has(id)&&!document.querySelector('.structure-loading small'),parcel,{timeout:120000});
@@ -91,11 +87,11 @@ try{
  await failure.waitForFunction(()=>[...window.atlasTestEngine.getLoadStates().values()].some(s=>s.status==='error'),{},{timeout:120000});
  await failure.locator('.left-panel > .panel-title').click();
  const brainName=manifest.structures.find(s=>s.id==='brain').name;
- assert(await failure.getByRole('button',{name:'Anatomical presets',exact:true}).isEnabled());assert(await failure.getByRole('button',{name:'DSA mode',exact:true}).isEnabled());assert.equal(await failure.locator('.loading').count(),0);
+ assert(await failure.getByRole('button',{name:'Anatomical presets',exact:true}).isEnabled());assert.equal(await failure.locator('.loading').count(),0);
  await failure.getByRole('button',{name:`Retry loading ${brainName}`,exact:true}).click();
  await failure.waitForFunction(()=>[...window.atlasTestEngine.getLoadStates().values()].every(s=>s.status==='ready'),{},{timeout:120000});
  assert.equal(await failure.locator('.structure-retry').count(),0);assert.equal(await failure.evaluate(()=>window.atlasTestEngine.entries.size),1250);
- record('A failed background file can be retried inline without losing loaded anatomy or DSA');
+ record('A failed background file can be retried inline without losing loaded anatomy');
  await failure.close();assert.deepEqual(report.errors,[]);report.passed=true;
 }finally{
  await writeFile(root+'docs/staged-loading-runtime.json',JSON.stringify(report,null,2)+'\n');await browser.close();await server.close();

@@ -1,8 +1,8 @@
-## InterventionSim arterial geometry in 0.9.181
+## Neurovascular Atlas viewer
 
-The atlas opens with the arterial surface from the normal InterventionSim 0.073 scene, registered in atlas RAS millimetres. The lower carotid and subclavian access are excluded. Search or select an artery to see its atlas name and ID. The **DSA** link opens the reference geometry with the original atlas contrast tools. **Sim** returns to the imported surface.
+The viewer opens with the simulator-derived arterial surface, registered in Atlas RAS millimetres. This includes the updated posterior circulation and the existing vessel names, segments and anatomical presets. The skull, brain and venous models are unchanged.
 
-The import contains 7,818,789 triangles. Of those, 476 were cut at the neck or vertebral entry planes and all other triangles preserve the source faces. The source vessel lookup binds 764 named parts. The remaining 125,670 triangles are shown under **Unresolved vessel surface**. The import is a teaching display mesh with open cut planes and inherits overlapping surfaces from the simulator.
+The angiography viewer and alternate reference geometry view have been retired. The website does not publish the DSA flow or isolation meshes, nor the duplicate reference arterial packs. The original authoring geometry and the former DSA flow/surface data remain available for offline anatomical work in the repository.
 
 ## v0.9.169: smooth ICA-T wall blending
 

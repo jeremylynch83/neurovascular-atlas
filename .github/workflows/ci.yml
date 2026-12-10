@@ -17,3 +17,4 @@ jobs:
       - run: npm run typecheck
       - run: node tools/validate-posterior-sim.mjs
       - run: npm run build
+      - run: node tools/validate-published-atlas.mjs

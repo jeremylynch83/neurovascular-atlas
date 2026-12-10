@@ -21,8 +21,6 @@ try {
   const {createViewerCatalogue} = await server.ssrLoadModule('/src/viewerCatalogue.ts');
   const {structureDependencies} = await server.ssrLoadModule('/src/stagedLoading.ts');
   const presets = await server.ssrLoadModule('/src/presets.ts');
-  const {makeDsaRun} = await server.ssrLoadModule('/src/dsa.ts');
-  const {flowGraphSource} = await server.ssrLoadModule('/src/flowGeometry.ts');
   assert.deepEqual(viewer,createViewerCatalogue(full));
   const originalFetch=globalThis.fetch;
   try {
@@ -59,17 +57,13 @@ try {
   }
   report.checks.push('Same descriptions, aliases, landmarks, anchors, focus and dependencies for every structure; representative search results match');
   assert.deepEqual(full.relationships,viewer.relationships);
-  assert.equal(flowGraphSource(full),flowGraphSource(viewer));
-  const flow=JSON.parse(fs.readFileSync(root+'/public/anatomy/dsa-flow.json','utf8'));
   for(const p of presets.ANATOMICAL_PRESETS) for(const side of ['left','right','both']) {
     assert.deepEqual(presets.presetVesselIds(full,p.id,side),presets.presetVesselIds(viewer,p.id,side));
-    assert.deepEqual(makeDsaRun(full,p.id,side,flow),makeDsaRun(viewer,p.id,side,flow),p.id+' '+side+' DSA');
   }
-  report.checks.push('Same relationships, flow validation graph and all 15 preset/side DSA runs');
+  report.checks.push('Same relationships and all 15 preset/side vessel lists');
   for (const side of ['left','right','both']) {
     const ids=presets.presetVesselIds(viewer,'vertebrobasilar',side);
     const visible=presets.presetVisibility(viewer,new Map(),ids);
-    const run=makeDsaRun(viewer,'vertebrobasilar',side,flow);
     for (const vesselSide of ['left','right']) {
       const expected=side==='both'||side===vesselSide;
       const pica=viewer.structures.filter(s=>s.asset&&s.system==='artery'&&s.displayGroup!=='anastomoses'&&s.id.startsWith('artery.posterior.pica_')&&s.side===vesselSide);
@@ -77,13 +71,11 @@ try {
       for (const row of pica) {
         assert.equal(ids.includes(row.id),expected,side+' bookmark '+row.id);
         assert.equal(visible.get(row.id),expected?'on':'off',side+' visibility '+row.id);
-        assert.equal(run.arteries.includes(row.id),expected,side+' DSA '+row.id);
-        assert.equal(presets.injectionPreset(row.id),'vertebrobasilar');
       }
       for(let i=1;i<=5;i++)assert(pica.some(s=>s.id===`artery.posterior.pica_${vesselSide}.segment.p${i}`));
     }
   }
-  report.checks.push('Vertebrobasilar presets include all PICA segments and branches for the selected side; opposite PICA excluded from unilateral bookmarks and DSA');
+  report.checks.push('Vertebrobasilar presets include all PICA segments and branches for the selected side; opposite PICA excluded from unilateral bookmarks');
 
   function parseMedian(text) {
     for(let i=0;i<5;i++) JSON.parse(text);

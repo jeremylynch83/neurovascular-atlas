@@ -1,4 +1,4 @@
-import type { AnatomyManifest, Structure } from './types';
+import type { AnatomyManifest, Structure } from './types.ts';
 
 type ImportedStructure = { id: string; name: string; node: string; file: string };
 type ImportIndex = {
@@ -14,7 +14,11 @@ const unresolvedId = 'sim.vessel.unresolved';
 export async function loadSimulatorAnatomy(manifest: AnatomyManifest): Promise<AnatomyManifest> {
   const response = await fetch(`${import.meta.env.BASE_URL}anatomy/simulator-anatomy/index.json?v=${manifest.release}`, { cache: 'no-cache' });
   if (!response.ok) throw new Error('Could not load the imported simulator anatomy.');
-  const imported: ImportIndex = await response.json();
+  return applySimulatorAnatomy(manifest, await response.json());
+}
+
+// The same bindings are used by browser startup and the public full catalogue.
+export function applySimulatorAnatomy(manifest: AnatomyManifest, imported: ImportIndex): AnatomyManifest {
   if (imported.schema !== 1 || imported.release !== manifest.release) {
     throw new Error('Imported anatomy does not match this atlas release.');
   }
@@ -46,7 +50,7 @@ export async function loadSimulatorAnatomy(manifest: AnatomyManifest): Promise<A
   }
 
   // Keep the atlas hierarchy, including the searchable names of arteries
-  // absent from the simulator. Geometry bindings reflect the selected model.
+  // absent from the simulator. Only the imported geometry is published.
   const structures = manifest.structures.map(row => {
     if (row.system !== 'artery' || !row.asset) return row;
     const replacement = nodes.get(row.id);
@@ -74,11 +78,13 @@ export async function loadSimulatorAnatomy(manifest: AnatomyManifest): Promise<A
     structures[i] = { ...root, children: [...root.children, row.id] };
   }
 
+  const usedFiles = new Set(structures.flatMap(s => s.asset ? [s.asset.file] : []));
+  const retain = <T,>(values: Record<string, T> | undefined) => Object.fromEntries(Object.entries(values ?? {}).filter(([file]) => usedFiles.has(file)));
   return {
     ...manifest,
     structures,
     loadingPacks: packs,
-    assetRevisions: { ...manifest.assetRevisions, ...Object.fromEntries(imported.packs.map(p => [p.file, p.sha256.slice(0, 20)])) },
-    assetByteSizes: { ...manifest.assetByteSizes, ...Object.fromEntries(imported.packs.map(p => [p.file, p.bytes])) },
+    assetRevisions: { ...retain(manifest.assetRevisions), ...Object.fromEntries(imported.packs.map(p => [p.file, p.sha256.slice(0, 20)])) },
+    assetByteSizes: { ...retain(manifest.assetByteSizes), ...Object.fromEntries(imported.packs.map(p => [p.file, p.bytes])) },
   };
 }

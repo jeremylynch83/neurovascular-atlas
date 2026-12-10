@@ -7,9 +7,6 @@ import type { AnatomyManifest, LayerState, Structure, SystemId } from './types';
 import { focusGeometryMembers, segmentGeometryMembers } from './catalogue';
 import { resolveSurfaceAnchor } from './brainAnchors';
 import { anatomicalView, coordinateSystem, sectionNormal, type AnatomicalView, type SectionAxis } from './coordinates';
-import type { DsaRenderer } from './dsaRenderer';
-import { injectionOnPath,type FlowData,type InjectionPoint } from './flowGeometry';
-import type { DsaRun } from './dsa';
 import { StagedLoader, loadingAssets, type PreparedMesh } from './stagedLoading';
 import { WorkerGeometrySource } from './geometrySource';
 
@@ -82,26 +79,14 @@ export class AnatomyEngine {
   private layers: Record<SystemId, LayerState> = { bone: 'ghost', artery: 'on', vein: 'off', brain: 'off' };
   private clipPlane = new THREE.Plane(new THREE.Vector3(1, 0, 0), 0);
   private clipEnabled = false;
-  private onSelect: (id: string | null, dsa?: boolean) => void;
+  private onSelect: (id: string | null) => void;
   private onFps?: (fps: number | null) => void;
   private fpsStart: number | null = null;
   private fpsFrames = 0;
   private fpsLastFrame = 0;
   private displayedFps: number | null = null;
   private disposed = false;
-  private dsaRenderer: DsaRenderer | null = null;
-  private injectionFlow: FlowData | null = null;
-  private flowRequest: Promise<FlowData> | null = null;
-  private dsaRequest: Promise<DsaRenderer> | null = null;
-  private dsaTime = 2;
-  private dsaArteries = new Set<string>();
-  private dsaView: { camera: THREE.PerspectiveCamera; target: THREE.Vector3; focusFloor: number } | null = null;
-  private injectionVessel: string|null=null;
-  private injectionPick: ((id:string,point:InjectionPoint|null)=>void)|null=null;
-  private dsaRevision=0;
-  private movingUntil = 0;
-
-  constructor(container: HTMLElement, manifest: AnatomyManifest, onSelect: (id: string | null, dsa?: boolean) => void, onFps?: (fps: number | null) => void) {
+  constructor(container: HTMLElement, manifest: AnatomyManifest, onSelect: (id: string | null) => void, onFps?: (fps: number | null) => void) {
     this.container = container;
     this.manifest = manifest;
     this.segmentMembers = segmentGeometryMembers(manifest.structures);
@@ -138,8 +123,7 @@ export class AnatomyEngine {
       this.focusDistanceFloor = 0;
       this.userChangedView = true; this.onInteraction?.();
     });
-    controls.addEventListener('end', () => { this.movingUntil = performance.now() + 180; });
-    controls.addEventListener('change', () => { this.movingUntil = performance.now() + 180; this.render(); });
+    controls.addEventListener('change', () => this.render());
     return controls;
   }
 
@@ -309,16 +293,6 @@ export class AnatomyEngine {
     const rect = this.renderer.domElement.getBoundingClientRect();
     this.pointer.set(((ev.clientX - rect.left) / rect.width) * 2 - 1, -((ev.clientY - rect.top) / rect.height) * 2 + 1);
     this.raycaster.setFromCamera(this.pointer, this.camera);
-    if(this.injectionPick) {
-      const hit=pickAnatomy(this.raycaster,[...this.entries.values()].filter(e=>e.structure.system==='artery'),this.layers,null);
-      const id=hit?this.objectToId.get(hit.object)!:null;
-      const row=id?this.injectionFlow?.entries[id]:undefined;
-      if(!id||(this.injectionFlow&&!row?.selectable))return;
-      if(id===this.injectionVessel&&row?.selectable)this.injectionPick(id,{id,...injectionOnPath(row,hit!.point.toArray())});
-      else if(id!==this.injectionVessel)this.injectionPick(id,null);
-      return;
-    }
-    if (this.dsaView) { this.onSelect(this.dsaRenderer!.pick(this.raycaster,this.dsaTime),true); return; }
     const hit = pickAnatomy(this.raycaster, [...this.entries.values()], this.layers, this.clipEnabled ? this.clipPlane : null, this.visibility);
     const id = hit ? this.objectToId.get(hit.object) ?? null : null;
     this.setSelected(id, hit?.point);
@@ -416,20 +390,19 @@ export class AnatomyEngine {
   }
 
   private refreshMaterials(only?: Entry[]) {
-    const placing=!!this.injectionPick;
     const haloSources: THREE.Mesh[] = [];
     const selectedStructure = this.manifest.structures.find(s => s.id === this.selected);
     const markerState = this.selected ? this.visibility?.get(this.selected) ?? this.layers[selectedStructure?.system ?? 'bone'] : 'off';
-    this.landmarkMarker.visible = !placing && markerState !== 'off' && !!this.selected && !this.hidden.has(this.selected);
+    this.landmarkMarker.visible = markerState !== 'off' && !!this.selected && !this.hidden.has(this.selected);
     for (const e of only ?? this.entries.values()) {
       const id = e.structure.id;
-      const state = placing ? (e.structure.system==='artery'?'on':'off') : this.visibility?.get(id) ?? this.layers[e.structure.system];
-      e.mesh.visible = state !== 'off' && (placing || !this.hidden.has(id));
-      const selected = placing ? id===this.injectionVessel : this.selected !== null && !!this.segmentMembers.get(this.selected)?.has(id);
+      const state = this.visibility?.get(id) ?? this.layers[e.structure.system];
+      e.mesh.visible = state !== 'off' && !this.hidden.has(id);
+      const selected = this.selected !== null && !!this.segmentMembers.get(this.selected)?.has(id);
       const skullContext = e.structure.system === 'bone' && e.structure.provenance.sourceType === 'legacy-placeholder';
       const craniofacial = /mandib|maxill|tooth-/.test(e.structure.asset?.node ?? '');
-      const normalOpacity = placing ? 1 : state === 'ghost' ? (craniofacial ? 0.25 : skullContext ? 0.11 : 0.16) : selected ? 1 : e.baseOpacity;
-      const opacity = !placing && this.focusedMembers ? (this.focusedMembers.has(id) ? 1 : Math.min(normalOpacity, 0.12)) : normalOpacity;
+      const normalOpacity = state === 'ghost' ? (craniofacial ? 0.25 : skullContext ? 0.11 : 0.16) : selected ? 1 : e.baseOpacity;
+      const opacity = this.focusedMembers ? (this.focusedMembers.has(id) ? 1 : Math.min(normalOpacity, 0.12)) : normalOpacity;
       const transparent = opacity < 1;
       // Reuse the original geometry; only faint context gets cheaper shading.
       // Cache materials so changing visibility does not repeatedly compile them.
@@ -441,7 +414,7 @@ export class AnatomyEngine {
       mat.color.set(selected ? SELECTION_COLOUR : structureColour(e.structure));
       mat.emissive.setHex(selected ? SELECTION_EMISSIVE : 0x000000);
       mat.emissiveIntensity = selected ? SELECTION_GLOW : 1;
-      if (!placing && selected && e.mesh.visible && opacity > 0) haloSources.push(e.mesh);
+      if (selected && e.mesh.visible && opacity > 0) haloSources.push(e.mesh);
       if (mat.transparent !== transparent) { mat.transparent = transparent; mat.needsUpdate = true; }
       mat.opacity = opacity; mat.depthWrite = opacity > 0.4;
       this.updateClipping(mat);
@@ -462,15 +435,15 @@ export class AnatomyEngine {
       this.updateClipping(batch.material as THREE.Material);
     }
     const haloChanged = !only || only.some(e => this.selected !== null && this.segmentMembers.get(this.selected)?.has(e.structure.id));
-    if (haloChanged) this.selectionHalo.setMeshes(only ? [...this.entries.values()].filter(e => e.mesh.visible && this.selected !== null && this.segmentMembers.get(this.selected)?.has(e.structure.id) && !placing).map(e => e.mesh) : haloSources);
+    if (haloChanged) this.selectionHalo.setMeshes(only ? [...this.entries.values()].filter(e => e.mesh.visible && this.selected !== null && this.segmentMembers.get(this.selected)?.has(e.structure.id)).map(e => e.mesh) : haloSources);
     if (this.reducedMotion.matches) this.selectionHalo.setFade(0.65);
-    this.selectionHalo.setClip(this.clipEnabled && !placing ? [this.clipPlane] : []);
+    this.selectionHalo.setClip(this.clipEnabled ? [this.clipPlane] : []);
     // Hidden background data do not alter the visible scene or need a redraw.
     if (!only || only.some(e => e.mesh.visible)) this.render();
   }
 
   private updateClipping(material: THREE.Material) {
-    const planeCount = this.clipEnabled && !this.injectionPick ? 1 : 0;
+    const planeCount = this.clipEnabled ? 1 : 0;
     if ((material.clippingPlanes?.length ?? 0) === planeCount) return;
     material.clippingPlanes = planeCount ? [this.clipPlane] : [];
     material.needsUpdate = true;
@@ -520,7 +493,7 @@ export class AnatomyEngine {
   }
   setView(view: AnatomicalView) {
     this.userChangedView = true;
-    const box = new THREE.Box3(); for (const [id,e] of this.entries) if (this.dsaView ? this.dsaArteries.has(id) : e.mesh.visible) box.expandByObject(e.mesh);
+    const box = new THREE.Box3(); for (const e of this.entries.values()) if (e.mesh.visible) box.expandByObject(e.mesh);
     if (box.isEmpty()) return;
     const c=box.getCenter(new THREE.Vector3()), size=box.getSize(new THREE.Vector3()), r=Math.max(size.x,size.y,size.z)*2.2;
     const orientation = anatomicalView(coordinateSystem(this.manifest), view);
@@ -591,57 +564,6 @@ export class AnatomyEngine {
     this.render();
   }
   hasGeometry(id: string) { return [...this.segmentMembers.get(id) ?? []].some(key => this.entries.has(key)); }
-  async prepareInjection() {
-    if(!this.flowRequest)this.flowRequest=import('./dsaRenderer').then(({loadInjectionFlow})=>loadInjectionFlow(this.manifest)).catch(error=>{this.flowRequest=null;throw error});
-    return this.injectionFlow=await this.flowRequest;
-  }
-  async prepareDsa() {
-    await this.ensureGeometry(this.manifest.structures.filter(s => s.asset && ['artery', 'vein'].includes(s.system)).map(s => s.id));
-    if (this.disposed) throw new Error('Atlas closed');
-    if(!this.dsaRenderer) {
-      this.dsaRequest??=(async()=>{
-        const flow=await this.prepareInjection();
-        const {DsaRenderer}=await import('./dsaRenderer');
-        const renderer=await DsaRenderer.create(this.renderer,this.manifest,new Map([...this.entries].map(([id,e])=>[id,e.mesh.geometry])),flow);
-        if(this.disposed){renderer.dispose();throw Error('Atlas closed while loading injection courses')}
-        return renderer;
-      })().catch(error=>{this.dsaRequest=null;throw error});
-      this.dsaRenderer=await this.dsaRequest;
-    }
-    return this.dsaRenderer.flow;
-  }
-  getDsaFlow() { return this.injectionFlow; }
-  validateInjectionPoint(point: InjectionPoint) { return this.dsaRenderer!.injectionPoint(point.id,point.point); }
-  beginInjectionPlacement(id: string|null,pick:(id:string,point:InjectionPoint|null)=>void) {
-    this.dsaRevision++;
-    this.dsaView??={camera:this.camera.clone(),target:this.controls.target.clone(),focusFloor:this.focusDistanceFloor};
-    this.injectionPick=pick;this.selectInjectionVessel(id);
-  }
-  selectInjectionVessel(id: string|null) { this.dsaRevision++;this.injectionVessel=id;this.refreshMaterials(); }
-  endInjectionPlacement() { this.dsaRevision++;this.injectionPick=null;this.injectionVessel=null;this.refreshMaterials(); }
-  async setDsa(run: DsaRun | null) {
-    const revision=++this.dsaRevision;
-    if (run) {
-      await this.prepareDsa();
-      if(this.disposed||revision!==this.dsaRevision)return false;
-      if(!await this.dsaRenderer!.setRun(run,()=>!this.disposed&&revision===this.dsaRevision))return false;
-      this.dsaArteries = new Set(run.arteries);
-      this.dsaView ??= { camera: this.camera.clone(), target: this.controls.target.clone(), focusFloor: this.focusDistanceFloor };
-    } else {
-      this.endInjectionPlacement();
-      if(this.dsaView){
-      const saved = this.dsaView; this.dsaView = null;
-      this.controls.dispose(); this.camera.copy(saved.camera);
-      this.camera.aspect = this.container.clientWidth / Math.max(1,this.container.clientHeight); this.camera.updateProjectionMatrix();
-      this.controls = this.makeControls(); this.controls.target.copy(saved.target);
-      this.focusDistanceFloor = saved.focusFloor; this.controls.update();
-      }
-    }
-    this.render();
-    return true;
-  }
-  setDsaSelected(id: string|null) { this.dsaRenderer?.setSelected(id);this.render(); }
-  setDsaTime(time: number) { this.dsaTime = time; this.render(); }
   resolveBrainAnchor(id: string): THREE.Vector3 | null {
     const anchor = this.manifest.structures.find(s => s.id === id)?.surfaceAnchor;
     const registration = this.manifest.brainRegistration;
@@ -694,17 +616,16 @@ export class AnatomyEngine {
     if (!this.primaryPrepared && this.entries.size) { this.raf = 0; return; }
     if (this.started) this.controls.update();
     const frameTime = performance.now();
-    const centreWhileRotating = this.started && this.mobileView.matches && !this.dsaView && !this.injectionPick;
+    const centreWhileRotating = this.started && this.mobileView.matches;
     const pivot = centreWhileRotating && this.rotationCentring.active ? this.selectedRotationPivot() : null;
     if (this.rotationCentring.step(this.camera, this.controls.target, pivot, centreWhileRotating, frameTime)) this.renderRequested = true;
     const interactionRenderRequested = this.renderRequested;
-    if (this.started && !this.dsaView && !this.injectionPick) this.updateSelectionGlow(frameTime);
+    if (this.started) this.updateSelectionGlow(frameTime);
     const rendered = this.renderRequested;
     if (rendered) {
       this.renderRequested = false;
       try {
-        if (this.dsaView && !this.injectionPick && this.dsaRenderer) this.dsaRenderer.render(this.camera,this.dsaTime);
-        else this.selectionHalo.render(this.scene, this.camera);
+        this.selectionHalo.render(this.scene, this.camera);
         if (this.primaryPrepared && !this.initialRenderComplete) {
           if (this.renderer.getContext().isContextLost()) throw new Error('WebGL context was lost before the first scene');
           this.initialRenderComplete = true;
@@ -721,9 +642,8 @@ export class AnatomyEngine {
     }
     if (this.started) this.updateFps(frameTime, rendered && interactionRenderRequested);
     this.raf = 0;
-    if (this.dsaView && this.movingUntil && frameTime >= this.movingUntil) { this.movingUntil = 0; this.renderRequested = true; }
     if (this.started || this.renderRequested) this.requestFrame();
   };
   start() { if (this.disposed) return; this.started = true; this.render(); }
-  dispose() { this.disposed = true; this.loading?.dispose(); for (const finish of this.workWaiters) finish(); this.dsaRenderer?.dispose(); cancelAnimationFrame(this.raf); this.resize?.disconnect(); this.reducedMotion.removeEventListener('change',this.onMotionPreference); this.disposeSelectionGesture(); this.rotationCentring.dispose(); this.controls.dispose(); this.clearLandmarkMarker(); this.selectionHalo.dispose(); for(const e of this.entries.values()){e.mesh.geometry.dispose();(e.opaqueMaterial ?? e.mesh.material as THREE.Material).dispose();e.ghostMaterial?.dispose()} for(const batch of this.vascularBatches){batch.dispose();(batch.material as THREE.Material).dispose()} this.renderer.dispose(); this.renderer.domElement.remove(); }
+  dispose() { this.disposed = true; this.loading?.dispose(); for (const finish of this.workWaiters) finish(); cancelAnimationFrame(this.raf); this.resize?.disconnect(); this.reducedMotion.removeEventListener('change',this.onMotionPreference); this.disposeSelectionGesture(); this.rotationCentring.dispose(); this.controls.dispose(); this.clearLandmarkMarker(); this.selectionHalo.dispose(); for(const e of this.entries.values()){e.mesh.geometry.dispose();(e.opaqueMaterial ?? e.mesh.material as THREE.Material).dispose();e.ghostMaterial?.dispose()} for(const batch of this.vascularBatches){batch.dispose();(batch.material as THREE.Material).dispose()} this.renderer.dispose(); this.renderer.domElement.remove(); }
 }

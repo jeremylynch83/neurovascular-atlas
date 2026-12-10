@@ -51,7 +51,7 @@ def components(faces, labels):
 def transfer(work):
     idx = load(BASE / 'simulator-anatomy/index.json')
     atlas = {r['id']: r for r in load(BASE / 'manifest.json')['structures']}
-    flow = load(BASE / 'dsa-flow.json')['entries']
+    flow = load(Path('anatomy/reference-data/dsa-flow.json'))['entries']
     graph = load(work / 'territory.json')
     gp = np.array(graph['points'])
     parent = np.array(graph['parent'])

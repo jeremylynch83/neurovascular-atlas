@@ -1,5 +1,5 @@
-// Automatic authoring step. Ordinary builds reuse data whose geometry and
-// anatomical graph hashes match. No Python or new browser dependency needed.
+// Historical offline authoring step. The viewer does not build or publish DSA.
+// Archived data remain available for comparisons and geometry authoring.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -11,14 +11,15 @@ import {projectToPath,pointInsideSurface,splitFlowSurface,decodeCoordinates,clos
 import {authoredCourseSource} from './dsa-course-guides.mjs';
 const root=path.resolve(import.meta.dirname,'..'),base=root+'/public/anatomy/';
 const manifest=JSON.parse(fs.readFileSync(base+'manifest.json'));
-const surfaces=JSON.parse(fs.readFileSync(base+'dsa-surfaces.json'));
+const archive=root+'/anatomy/reference-data/';
+const surfaces=JSON.parse(fs.readFileSync(archive+'dsa-surfaces.json'));
 const rows=manifest.structures.filter(s=>s.system==='artery'&&s.asset&&s.displayGroup!=='anastomoses');
 const veins=manifest.structures.filter(s=>s.system==='vein'&&s.asset);
 const hash=x=>crypto.createHash('sha256').update(x).digest('hex');
 const sourceHashes=Object.fromEntries([...new Set([...rows,...veins].map(s=>s.asset.file))].map(file=>[file,hash(fs.readFileSync(base+file))]));
 const graphSource=flowGraphSource(manifest),graphHash=hash(graphSource);
 const generatorHash=hash(fs.readFileSync(import.meta.filename)+fs.readFileSync(root+'/src/flowGeometry.ts')+fs.readFileSync(root+'/tools/dsa-course-guides.mjs')+authoredCourseSource(manifest));
-const output=base+'dsa-flow.json';
+const output=archive+'dsa-flow.json';
 const only=process.argv.includes('--only')?new Set(process.argv[process.argv.indexOf('--only')+1].split(',')):null;
 if(!process.argv.includes('--force')&&fs.existsSync(output)) {
   const old=JSON.parse(fs.readFileSync(output));
@@ -27,7 +28,7 @@ if(!process.argv.includes('--force')&&fs.existsSync(output)) {
 if(Object.entries(sourceHashes).some(([file,h])=>surfaces.sourceHashes[file]!==h)) {
   console.log('Geometry changed: regenerating DSA projection surfaces.');
   const repair=spawnSync(process.execPath,[root+'/tools/build-dsa-surfaces.mjs'],{stdio:'inherit'});if(repair.status!==0)throw Error('Automatic DSA surface regeneration failed');
-  Object.assign(surfaces,JSON.parse(fs.readFileSync(base+'dsa-surfaces.json')));
+  Object.assign(surfaces,JSON.parse(fs.readFileSync(archive+'dsa-surfaces.json')));
 }
 const meshes=new Map(),veinSites={},byId=new Map(manifest.structures.map(s=>[s.id,s]));
 const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);

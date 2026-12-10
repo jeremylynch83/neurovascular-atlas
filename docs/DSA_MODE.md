@@ -1,3 +1,5 @@
+> Historical documentation. The angiography mode is no longer in the viewer. The previously served flow and surface data are archived in `anatomy/reference-data`.
+
 # DSA mode, v0.9.82
 
 The detector/vessel icon beside bookmarks enters DSA without changing rotation,

@@ -6,10 +6,7 @@ import { Description } from './Description';
 import { Loading } from './Loading';
 import { loadingAssets, structureDependencies, type LoadState } from './stagedLoading';
 import { BookmarkIcon, PresetModal } from './PresetModal';
-import { injectionPreset, presetDirection, presetVesselIds, presetVisibility, type PresetId, type PresetSide } from './presets';
-import { DsaControls, DsaIcon, InjectionControls } from './DsaControls';
-import { makeDsaRun, DSA_START, DSA_END, type DsaRun } from './dsa';
-import type { InjectionPoint } from './flowGeometry';
+import { presetDirection, presetVesselIds, presetVisibility, type PresetId, type PresetSide } from './presets';
 import { explanationSectionsMarkup, explanationSummary } from './explanationMarkup';
 import { reportStartupFailure, reportStartupProgress, reportStartupReady } from './startup';
 
@@ -17,11 +14,7 @@ const DEFAULT_VISIBILITY: Record<SystemId, LayerState> = { bone: 'ghost', artery
 const NEXT: Record<LayerState, LayerState> = { on: 'ghost', ghost: 'off', off: 'on' };
 const STATE_LABEL = { on: 'fully visible', ghost: 'translucent', off: 'absent' };
 
-export function App({ manifest, importedGeometry = false, geometryLink }: {
-  manifest: AnatomyManifest;
-  importedGeometry?: boolean;
-  geometryLink?: string;
-}) {
+export function App({ manifest }: {manifest: AnatomyManifest}) {
   const app = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -42,7 +35,6 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   const [geometryProgress, setGeometryProgress] = useState({ ready: 0, total: 0, errors: 0 });
   const initialGeometry = useMemo(() => loadingAssets(manifest).filter(a => a.critical).flatMap(a => a.structures.map(s => s.id)), [manifest]);
   const [loadStates, setLoadStates] = useState<ReadonlyMap<string, LoadState>>(() => new Map());
-  const [vascularReady, setVascularReady] = useState(false);
   const [pendingId, setPendingId] = useState<string | null>(null);
   const actionRevision = useRef(0);
   const controlsOpenRef = useRef(false);
@@ -50,20 +42,6 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   const [about, setAbout] = useState(false);
   const [presetsOpen, setPresetsOpen] = useState(false);
   const [presetSide, setPresetSide] = useState<PresetSide>('left');
-  const [activePreset, setActivePreset] = useState<{id: PresetId; side: PresetSide}>({id: 'ica', side: 'left'});
-  const [dsa, setDsa] = useState(false);
-  const [dsaSelectedId,setDsaSelectedId]=useState<string|null>(null);
-  const [dsaBusy, setDsaBusy] = useState(false);
-  const [dsaError, setDsaError] = useState<string | null>(null);
-  const [dsaTime, setDsaTime] = useState(DSA_START);
-  const [playing, setPlaying] = useState(false);
-  const [injection,setInjection]=useState<InjectionPoint|null>(null);
-  const [injectionReady,setInjectionReady]=useState(false);
-  const [placing,setPlacing]=useState(false);
-  const [placementVessel,setPlacementVessel]=useState<string|null>(null);
-  const runRef=useRef<DsaRun|null>(null);
-  const injectionPending=useRef(false);
-  const placementRevision=useRef(0);
   const closePresets = useCallback(() => setPresetsOpen(false), []);
   const toggleLayers = () => {
     controlsOpenRef.current = !controlsOpen;
@@ -82,17 +60,16 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   const byId = useMemo(() => new Map(manifest.structures.map((s) => [s.id, s])), [manifest]);
   const subtrees = useMemo(() => geometrySubtrees(byId), [byId]);
   const selected = selectedId ? byId.get(selectedId) ?? null : null;
-  const inspected=dsa?(dsaSelectedId?byId.get(dsaSelectedId)??null:null):selected;
   const selectedGeometry = selected ? subtrees.get(selected.id) ?? [] : [];
   const selectedHidden = selectedGeometry.length > 0 && selectedGeometry.every(id => visibility.get(id) === 'off');
   const canFocus = !!selected && !!(selected.asset || selected.landmark?.point || (selected.system === 'brain' && selectedGeometry.length) || manifest.structures.some(s => s.segmentOf === selected.id));
-  const results = useMemo(() => searchStructures(manifest.structures, query).filter(s=>!placing||(s.system==='artery'&&s.asset&&(!engine.current?.getDsaFlow()||engine.current.getDsaFlow()!.entries[s.id]?.selectable))), [manifest.structures, query,placing,dsaBusy]);
+  const results = useMemo(() => searchStructures(manifest.structures, query), [manifest.structures, query]);
 
   useEffect(() => {
     if (!stage.current) return;
     let cancelled = false;
-    setReady(false); setProgress(0); setVascularReady(false); setPendingId(null);
-    const e = new AnatomyEngine(stage.current, manifest, (id,isDsa) => { actionRevision.current++; setPendingId(null); if(isDsa){setDsaSelectedId(id);setPlaying(false);}else{setSelectedId(id);setFocusedId(null);} }, fps => {
+    setReady(false); setProgress(0); setPendingId(null);
+    const e = new AnatomyEngine(stage.current, manifest, id => { actionRevision.current++; setPendingId(null); setSelectedId(id); setFocusedId(null); }, fps => {
       // Update this small readout without rerendering the anatomy panels.
       if (fpsReadout.current) {
         fpsReadout.current.textContent = fps === null ? '' : `${fps} FPS`;
@@ -118,7 +95,6 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
       const states = e.getLoadStates();
       const percent = Math.min(99, initialGeometry.length ? 75 * e.initialDownloadProgress() + 24 * initialGeometry.filter(id => states.get(id)?.status === 'ready').length / initialGeometry.length : 0);
       setProgress(percent); reportStartupProgress(percent);
-      setVascularReady(e.vascularGeometryReady());
       const all = [...states.values()];
       setGeometryProgress({ ready: all.filter(s => s.status === 'ready').length, total: all.length, errors: all.filter(s => s.status === 'error').length });
       if (controlsOpenRef.current) setLoadStates(new Map(e.getLoadStates()));
@@ -136,72 +112,10 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   }, [manifest, initialGeometry]);
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; engine.current?.setTheme(dark); }, [dark]);
   useEffect(() => { engine.current?.setSelected(selectedId); }, [selectedId]);
-  useEffect(() => { engine.current?.setDsaSelected(dsaSelectedId); }, [dsaSelectedId]);
   useEffect(() => { engine.current?.setFocus(focusedId); }, [focusedId, ready]);
   useEffect(() => { engine.current?.setClip(clip.enabled, clip.axis, clip.offset); }, [clip]);
   useEffect(() => { engine.current?.setVisibility(visibility); }, [visibility, ready]);
   useEffect(() => { engine.current?.setPaused(presetsOpen || about); }, [presetsOpen, about, ready]);
-  useEffect(() => { engine.current?.setDsaTime(dsaTime); }, [dsaTime]);
-  useEffect(() => {
-    if (!dsa || !playing || placing || presetsOpen || about) return;
-    const timer = window.setInterval(() => { if (!document.hidden) setDsaTime(t => t>=DSA_END?DSA_START:t+.5); },500);
-    return () => clearInterval(timer);
-  }, [dsa, playing, placing,presetsOpen, about]);
-
-  const clearDsaInspection=()=>{setDsaSelectedId(null);};
-  const toggleDsa = async () => {
-    clearDsaInspection();
-    setDsaBusy(true); setDsaError(null); setPlaying(false);
-    try {
-      const e = engine.current;
-      if (!e) return;
-      if (dsa) { cancelPlacement();await e.setDsa(null);setDsa(false); }
-      else if(!injectionReady){runRef.current=null;setDsa(true);startPlacement(null);}
-      else {
-        const flow=await e.prepareDsa();
-        const run = makeDsaRun(manifest,activePreset.id,activePreset.side,flow,injection);
-        await e.setDsa(run); setDsaTime(DSA_START); e.setDsaTime(DSA_START);
-        runRef.current=run;setDsa(true);
-      }
-    } catch (error) { setDsaError(error instanceof Error ? error.message : String(error)); }
-    finally { setDsaBusy(false); }
-  };
-
-  const cancelPlacement=()=>{placementRevision.current++;injectionPending.current=false;setDsaBusy(false);engine.current?.endInjectionPlacement();setPlacing(false);setQuery('');if(!runRef.current){void engine.current?.setDsa(null);setDsa(false);}};
-  const startPlacement=(id:string|null)=>{placementRevision.current++;injectionPending.current=false;setPlaying(false);setQuery('');setDsaError(null);setPlacementVessel(id);setPlacing(true);engine.current?.beginInjectionPlacement(id,commitInjection);};
-  const changeArtery=()=>{placementRevision.current++;injectionPending.current=false;setDsaBusy(false);setPlacementVessel(null);setDsaError(null);engine.current?.selectInjectionVessel(null);};
-  const commitInjection=async (id:string,point:InjectionPoint|null)=>{
-    const e=engine.current;if(!e)return;
-    if(!point){
-      const revision=++placementRevision.current;
-      injectionPending.current=false;
-      setPlacementVessel(id);setQuery('');setDsaError(null);e.selectInjectionVessel(id);setDsaBusy(true);
-      try{
-        const flow=await e.prepareInjection();if(revision!==placementRevision.current)return;
-        if(!flow.entries[id]?.selectable)throw Error('No validated injection course for this artery. Choose another artery.');
-      }catch(error){if(revision===placementRevision.current){e.selectInjectionVessel(null);setPlacementVessel(null);setDsaError(error instanceof Error?error.message:String(error));}}
-      finally{if(revision===placementRevision.current)setDsaBusy(false)}
-      return;
-    }
-    if(injectionPending.current)return;injectionPending.current=true;
-    const revision=placementRevision.current;
-    setDsaBusy(true);setDsaError(null);
-    try{
-      const flow=await e.prepareDsa();if(revision!==placementRevision.current)return;
-      point=e.validateInjectionPoint(point);
-      const preset=injectionPreset(id),side=byId.get(id)?.side==='right'?'right':'left';
-      const run=makeDsaRun(manifest,preset,side,flow,point);
-      if(!run.arteries.length)throw Error('No downstream vessels at this point');
-      if(!await e.setDsa(run)||revision!==placementRevision.current)return;clearDsaInspection();runRef.current=run;setInjection(point);setInjectionReady(true);setActivePreset({id:preset,side});setPresetSide(side);
-      setDsaTime(DSA_START);e.setDsaTime(DSA_START);cancelPlacement();
-    }catch(error){if(revision===placementRevision.current)setDsaError(error instanceof Error?error.message:String(error));}
-    finally{if(revision===placementRevision.current){injectionPending.current=false;setDsaBusy(false);}}
-  };
-  useEffect(()=>{
-    if(!placing)return;const key=(e:KeyboardEvent)=>{if(e.key==='Escape')cancelPlacement();};
-    window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
-  },[placing]);
-
   const cancelPending = () => { actionRevision.current++; setPendingId(null); };
   const withGeometry = async (id: string, ids: readonly string[], action: () => void) => {
     const e = engine.current; if (!e) return;
@@ -232,8 +146,6 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   };
 
   const select = (s: Structure) => {
-    if(placing){void commitInjection(s.id,null);return;}
-    if(dsa){setDsaSelectedId(s.id);setPlaying(false);return;}
     setSelectedId(s.id); setFocusedId(null); setQuery(''); setSearchOpen(false);
     if (s.system === 'vein' && s.asset) {
       const veins = manifest.structures.filter(row => row.system === 'vein' && row.asset).map(row => row.id);
@@ -254,18 +166,6 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
     if (!ready || !ids.length) return;
     cancelPending();
     try { await engine.current?.ensureGeometry(ids); } catch { controlsOpenRef.current = true; setControlsOpen(true); setLoadStates(new Map(engine.current?.getLoadStates())); return; }
-    if (dsa) {
-      try {
-        const flow=await engine.current!.prepareDsa(),run = makeDsaRun(manifest,preset,presetSide,flow);
-        await engine.current?.setDsa(run); setPlaying(false); setDsaTime(DSA_START); engine.current?.setDsaTime(DSA_START);
-        runRef.current=run;clearDsaInspection();setInjection(null);setInjectionReady(true);cancelPlacement();
-        engine.current?.framePreset(run.arteries,presetDirection(preset,presetSide));
-        setActivePreset({id: preset, side: presetSide}); setPresetsOpen(false); setDsaError(null);
-      } catch (error) { setDsaError(error instanceof Error ? error.message : String(error)); setPresetsOpen(false); }
-      return;
-    }
-    setActivePreset({id: preset, side: presetSide});
-    setInjection(null);setInjectionReady(true);
     const next = presetVisibility(manifest, visibility, ids);
     setSelectedId(null); setFocusedId(null); setQuery('');
     setVisibility(next); setClip(old => ({ ...old, enabled: false }));
@@ -280,7 +180,7 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
   return <div className="atlas-app" ref={app} onClickCapture={e => {
     // Canvas selection clears focus through the engine callback. A browser
     // click emitted after dragging must not clear the focused structure.
-    if (!dsa && focusedId && !(e.target as Element).closest('[data-focus-control], .clip-tools, .atlas-canvas, .presets-scrim')) setFocusedId(null);
+    if (focusedId && !(e.target as Element).closest('[data-focus-control], .clip-tools, .atlas-canvas, .presets-scrim')) setFocusedId(null);
   }}>
     <div className="atlas-stage" ref={stage} inert={presetsOpen || about} />
     <header className="app-header" ref={header}>
@@ -289,30 +189,25 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
     </div>
     <div className="top-actions">
       <div className="search-wrap" data-open={searchOpen}>
-        <button className="mobile-search-toggle icon-btn" aria-label={searchOpen?'Close search':'Open search'} aria-expanded={searchOpen} aria-controls="anatomy-search-input" disabled={(dsa&&!placing) || dsaBusy} onClick={()=>{setSearchOpen(!searchOpen);if(!searchOpen){setControlsOpen(false);controlsOpenRef.current=false;requestAnimationFrame(()=>searchInput.current?.focus());}else setQuery('');}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
+        <button className="mobile-search-toggle icon-btn" aria-label={searchOpen?'Close search':'Open search'} aria-expanded={searchOpen} aria-controls="anatomy-search-input" onClick={()=>{setSearchOpen(!searchOpen);if(!searchOpen){setControlsOpen(false);controlsOpenRef.current=false;requestAnimationFrame(()=>searchInput.current?.focus());}else setQuery('');}}><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button>
         <span className="search-icon">⌕</span>
-        <input id="anatomy-search-input" ref={searchInput} disabled={(dsa&&!placing) || dsaBusy} value={query} onChange={(e)=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setQuery('');}}} placeholder={placing?'Search an artery…':'Search anatomy or alternate name…'} aria-label="Search anatomy" />
-        {query && (!dsa||placing) && <button className="clear" onClick={()=>setQuery('')} aria-label="Clear search">×</button>}
-        {query && (!dsa||placing) && <div className="search-results panel">
+        <input id="anatomy-search-input" ref={searchInput} value={query} onChange={(e)=>setQuery(e.target.value)} onKeyDown={e=>{if(e.key==='Escape'){setSearchOpen(false);setQuery('');}}} placeholder="Search anatomy or alternate name…" aria-label="Search anatomy" />
+        {query && <button className="clear" onClick={()=>setQuery('')} aria-label="Clear search">×</button>}
+        {query && <div className="search-results panel">
           {results.length ? results.map((s)=><button key={s.id} onClick={()=>select(s)}>
             <span className={`sys-dot ${s.system}`} /><span><strong>{s.name}</strong></span><em>{s.landmark?'landmark':s.asset?'geometry':s.kind==='group'?'group':''}</em>
           </button>) : <div className="empty">No matching structure</div>}
         </div>}
       </div>
-      <button className="icon-btn" disabled={dsa} onClick={()=>setDark(!dark)} title="Toggle theme">{dark?'☀':'◐'}</button>
-      {geometryLink && <a className="geometry-switch icon-btn" href={geometryLink}
-        title={importedGeometry ? 'Switch to reference geometry and DSA' : 'View the imported simulator geometry'}
-        aria-label={importedGeometry ? 'Switch to reference geometry and DSA' : 'View the imported simulator geometry'}>
-        {importedGeometry ? 'DSA' : 'Sim'}
-      </a>}
+      <button className="icon-btn" onClick={()=>setDark(!dark)} title="Toggle theme">{dark?'☀':'◐'}</button>
       <button className="icon-btn" onClick={()=>setAbout(true)} title={`About v${manifest.release}`}>i</button>
     </div>
-    <button className="mobile-layers panel panel-title" hidden={dsa} aria-label="Layers" title="Layers" aria-expanded={controlsOpen} aria-controls="anatomy-panel-body" onClick={()=>{setSearchOpen(false);toggleLayers();}}><span className="layers-label">Layers</span><svg className="layers-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg></button>
+    <button className="mobile-layers panel panel-title" aria-label="Layers" title="Layers" aria-expanded={controlsOpen} aria-controls="anatomy-panel-body" onClick={()=>{setSearchOpen(false);toggleLayers();}}><span className="layers-label">Layers</span><svg className="layers-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg></button>
     </header>
 
     <div className="bottom-dock">
-    <div className="panel-stack" hidden={dsa&&(!inspected||placing)}>
-    <section className="left-panel panel" hidden={dsa}>
+    <div className="panel-stack">
+    <section className="left-panel panel">
       <button className="panel-title" aria-expanded={controlsOpen} aria-controls="anatomy-panel-body" onClick={toggleLayers}>Layers</button>
       <div className="panel-body" id="anatomy-panel-body" hidden={!controlsOpen}>
       {ready && geometryProgress.ready < geometryProgress.total && <div className="geometry-progress" role="status">
@@ -327,11 +222,11 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
       </div>
     </section>
 
-    {inspected && <Detail open={inspectionOpen} onOpenChange={setInspectionOpen} structure={inspected} manifest={manifest} byId={byId} onSelect={select} />}
+    {selected && <Detail open={inspectionOpen} onOpenChange={setInspectionOpen} structure={selected} manifest={manifest} byId={byId} onSelect={select} />}
     </div>
 
     <div className="camera-bar panel">
-      {!dsa && <div className="selection-actions">
+      <div className="selection-actions">
         <button data-focus-control aria-pressed={focusedId !== null} disabled={!ready || !canFocus} onClick={() => {
           if (!selected) return;
           if (focusedId === selected.id) { cancelPending(); setFocusedId(null); }
@@ -342,14 +237,11 @@ export function App({ manifest, importedGeometry = false, geometryLink }: {
           if (!selectedHidden) cancelPending();
           else if (selected) void withGeometry(selected.id, structureDependencies(selected.id, byId, subtrees), () => {});
         }}>{selectedHidden ? 'Show' : 'Hide'}</button>
-      </div>}
+      </div>
       <div className="views"><button onClick={()=>{cancelPending();engine.current?.setView('front')}}>AP</button><button onClick={()=>{cancelPending();engine.current?.setView('left')}}>L</button><button onClick={()=>{cancelPending();engine.current?.setView('right')}}>R</button><button onClick={()=>{cancelPending();engine.current?.setView('superior')}}>Sup</button><button onClick={()=>{cancelPending();engine.current?.setView('inferior')}}>Inf</button></div>
       <button className="bookmark-button" data-focus-control disabled={!ready} aria-label="Anatomical presets" aria-haspopup="dialog" aria-expanded={presetsOpen} onClick={() => setPresetsOpen(true)}><BookmarkIcon /></button>
-      {!importedGeometry && <button className="bookmark-button dsa-button" data-focus-control disabled={!ready || !vascularReady || dsaBusy} aria-label="DSA mode" title={dsaBusy ? 'Preparing DSA…' : !vascularReady ? 'Loading vascular anatomy for DSA…' : 'DSA mode'} aria-pressed={dsa} onClick={toggleDsa}><DsaIcon /></button>}
-      {!dsa && <div className="clip-tools"><label><input type="checkbox" checked={clip.enabled} onChange={(e)=>changeClip({...clip,enabled:e.target.checked})}/> Section</label><select value={clip.axis} onChange={(e)=>changeClip({...clip,axis:e.target.value as typeof clip.axis})}><option value="sagittal">Sagittal</option><option value="coronal">Coronal</option><option value="axial">Axial</option></select><input type="range" min="-1" max="1" step="0.01" value={clip.offset} onChange={(e)=>changeClip({...clip,offset:Number(e.target.value)})}/></div>}
+      <div className="clip-tools"><label><input type="checkbox" checked={clip.enabled} onChange={(e)=>changeClip({...clip,enabled:e.target.checked})}/> Section</label><select value={clip.axis} onChange={(e)=>changeClip({...clip,axis:e.target.value as typeof clip.axis})}><option value="sagittal">Sagittal</option><option value="coronal">Coronal</option><option value="axial">Axial</option></select><input type="range" min="-1" max="1" step="0.01" value={clip.offset} onChange={(e)=>changeClip({...clip,offset:Number(e.target.value)})}/></div>
     </div>
-    {dsa && (placing?<InjectionControls name={placementVessel?byId.get(placementVessel)?.name??null:null} busy={dsaBusy} onChange={changeArtery} onCancel={cancelPlacement}/>:<DsaControls time={dsaTime} playing={playing} onTime={setDsaTime} onPlaying={setPlaying} onPlacement={()=>startPlacement(null)} busy={dsaBusy}/>)}
-    {dsaError && <div className="dsa-error panel" role="alert">{dsaError}<button aria-label="Dismiss DSA error" onClick={()=>setDsaError(null)}>×</button></div>}
     </div>
 
     {!ready && <Loading progress={progress} />}
