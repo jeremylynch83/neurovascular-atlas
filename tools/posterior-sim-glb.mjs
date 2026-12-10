@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import path from 'node:path';
+import {pathToFileURL} from 'node:url';
 import {MeshoptDecoder as decoder, MeshoptEncoder as encoder} from 'meshoptimizer';
 
 const sha = b => createHash('sha256').update(b).digest('hex');
@@ -8,7 +9,7 @@ const padded = (b, byte = 0) => Buffer.concat([b, Buffer.alloc((4 - b.length % 4
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8'));
 const base = 'public/anatomy';
 const [mode, dir] = process.argv.slice(2);
-function decodeGlb(file, name) {
+export function decodeGlb(file, name, withNormals = false) {
   const src = fs.readFileSync(file);
   const end = 20 + src.readUInt32LE(12);
   const j = JSON.parse(src.subarray(20, end));
@@ -26,9 +27,18 @@ function decodeGlb(file, name) {
   }
   const [p, pa] = decode(mesh.attributes.POSITION), [f, fa] = decode(mesh.indices);
   if (pa.componentType !== 5126 || fa.componentType !== 5125) throw Error('Unexpected accessor types: ' + name);
-  return [p, f];
+  if (!withNormals) return [p, f];
+  const [n, na] = decode(mesh.attributes.NORMAL);
+  if (na.componentType === 5126 && n.length === p.length) return [p, f, n];
+  if (na.componentType === 5122 && na.normalized && na.count * 8 === n.length) {
+    const packed = Buffer.alloc(na.count * 12);
+    for (let i=0; i<na.count; i++) for (let j=0; j<3; j++)
+      packed.writeFloatLE(Math.max(n.readInt16LE(i*8+j*2)/32767,-1),i*12+j*4);
+    return [p, f, packed];
+  }
+  throw Error('Unexpected normal accessor: ' + name);
 }
-function encodeGlb(rows) {
+export function encodeGlb(rows, directory = dir, generator = 'Neurovascular Atlas posterior transfer') {
   const chunks = [], bufferViews = [], accessors = [], nodes = [], meshes = [];
   let bytes = 0, fallback = 0;
   function acc(b, count, width, mode, type, componentType, bounds) {
@@ -42,7 +52,7 @@ function encodeGlb(rows) {
     return accessors.push({bufferView:bufferViews.length - 1, componentType, count, type, ...bounds}) - 1;
   }
   for (const row of rows) {
-    const file = path.join(dir, row.bin);
+    const file = path.join(directory, row.bin);
     const p = fs.readFileSync(file + '.pos'), n = fs.readFileSync(file + '.nrm'), f = fs.readFileSync(file + '.idx');
     const pos = acc(p, p.length / 12, 12, 'ATTRIBUTES', 'VEC3', 5126, {min:row.min,max:row.max});
     const norm = acc(n, n.length / 12, 12, 'ATTRIBUTES', 'VEC3', 5126);
@@ -51,7 +61,7 @@ function encodeGlb(rows) {
     meshes.push({primitives:[{attributes:{POSITION:pos,NORMAL:norm},indices:ix}]});
   }
   const ext = 'EXT_meshopt_compression';
-  const doc = {asset:{version:'2.0',generator:'Neurovascular Atlas posterior transfer'},scene:0,
+  const doc = {asset:{version:'2.0',generator},scene:0,
     scenes:[{nodes:nodes.map((_,i)=>i)}], nodes,meshes,bufferViews,accessors,
     extensionsUsed:[ext],extensionsRequired:[ext],
     buffers:[{byteLength:bytes},{byteLength:fallback,extensions:{[ext]:{fallback:true}}}]};
@@ -63,6 +73,7 @@ function encodeGlb(rows) {
   return Buffer.concat([header,json,body,...chunks]);
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
 if (mode === 'decode') {
   await decoder.ready;
   const index = read(base + '/simulator-anatomy/index.json');
@@ -112,3 +123,4 @@ if (mode === 'decode') {
   delete index.verbatimSourceTriangles;
   fs.writeFileSync(indexFile,JSON.stringify(index)+'\n');
 } else throw Error('Usage: posterior-sim-glb.mjs decode|pack WORK_DIRECTORY');
+}
