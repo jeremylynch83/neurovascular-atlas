@@ -1,0 +1,442 @@
+{
+  "checks": [
+    {
+      "child": "artery.amendment.aca_falcine_branch.left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "centreDistanceMm": -0.2795197453439451,
+      "wallOverlapDistanceMm": -0.19709037658941045,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.aca_falcine_branch.right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "centreDistanceMm": -0.2840803331461614,
+      "wallOverlapDistanceMm": -0.22709905666040392,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_chiasmatic_perforator.left",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.1489865011777246,
+      "wallOverlapDistanceMm": -0.28040469882728886,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_chiasmatic_perforator.right",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.07473747062588237,
+      "wallOverlapDistanceMm": -0.15118627799937617,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_hypothalamic_perforator.left",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.6159670807857054,
+      "wallOverlapDistanceMm": -0.5765136690539834,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_hypothalamic_perforator.right",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.1489864437381302,
+      "wallOverlapDistanceMm": -0.2375301542621216,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_septal_perforator.left",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.22225985222967953,
+      "wallOverlapDistanceMm": -0.4046960129419998,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.acom_septal_perforator.right",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.07473747062588237,
+      "wallOverlapDistanceMm": -0.19364226545155358,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.long_callosal_branch.left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "centreDistanceMm": -0.32790218095196705,
+      "wallOverlapDistanceMm": -0.2820452487782139,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.long_callosal_branch.right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "centreDistanceMm": -0.3324065466871641,
+      "wallOverlapDistanceMm": -0.2874497751981679,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.medial_lenticulostriate_superior_representative.left",
+      "parent": "artery.anterior.medial_lenticulostriate_left",
+      "centreDistanceMm": -0.12163157099595572,
+      "wallOverlapDistanceMm": -0.09991842885431572,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.medial_lenticulostriate_superior_representative.right",
+      "parent": "artery.anterior.medial_lenticulostriate_right",
+      "centreDistanceMm": -0.12329382479098776,
+      "wallOverlapDistanceMm": -0.0911514257263755,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.short_callosal_branch.left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "centreDistanceMm": -0.5264692850944639,
+      "wallOverlapDistanceMm": -0.5179266938929864,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.short_callosal_branch.right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "centreDistanceMm": -0.5340408584990545,
+      "wallOverlapDistanceMm": -0.505660483270034,
+      "insideParent": true
+    },
+    {
+      "child": "artery.amendment.subcallosal_artery.midline",
+      "parent": "artery.anterior.anterior_communicating",
+      "centreDistanceMm": -0.6159670807857054,
+      "wallOverlapDistanceMm": -0.5575492982666572,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_a1_left",
+      "parent": "artery.anterior.internal_carotid_left.segment.terminus",
+      "centreDistanceMm": 0.5833883860529306,
+      "wallOverlapDistanceMm": -0.16106025331537346,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_a1_right",
+      "parent": "artery.anterior.internal_carotid_right.segment.terminus",
+      "centreDistanceMm": 0.6148176490352222,
+      "wallOverlapDistanceMm": -0.22908233507092374,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_frontopolar_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "centreDistanceMm": -0.8813077725577467,
+      "wallOverlapDistanceMm": -0.6199687656859637,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_frontopolar_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "centreDistanceMm": -0.8770957491473597,
+      "wallOverlapDistanceMm": -0.6931979251373552,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_orbitofrontal_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "centreDistanceMm": -0.93124919334374,
+      "wallOverlapDistanceMm": -0.8459046154031289,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_orbitofrontal_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "centreDistanceMm": -0.9313055334837866,
+      "wallOverlapDistanceMm": -0.8878115220109101,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "parent": "artery.anterior.aca_a1_left",
+      "centreDistanceMm": -1.0653025722645493e-07,
+      "wallOverlapDistanceMm": -0.628224809400877,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.007733771106370032,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.0021953281853728836,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.00017323416549024423,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "parent": "artery.anterior.aca_a1_right",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": -0.6460261357204098,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.006777668868512332,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.001109135956159924,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": 0.000146373381896316,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.anterior_communicating",
+      "parent": "artery.anterior.aca_a1_left",
+      "distanceMm": -0.0,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.anterior_communicating",
+      "parent": "artery.anterior.aca_a1_right",
+      "distanceMm": -0.0,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.anterior_internal_frontal_left",
+      "parent": "artery.anterior.callosomarginal_left",
+      "centreDistanceMm": -0.6130188199840217,
+      "wallOverlapDistanceMm": -0.5375701070584085,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.anterior_internal_frontal_right",
+      "parent": "artery.anterior.callosomarginal_right",
+      "centreDistanceMm": -0.6082866344458067,
+      "wallOverlapDistanceMm": -0.5373218693359507,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.callosomarginal_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "centreDistanceMm": -0.7950038391258615,
+      "wallOverlapDistanceMm": -0.19035552659336027,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.callosomarginal_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "centreDistanceMm": -0.7856234071772582,
+      "wallOverlapDistanceMm": -0.3291580366386552,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.inferior_internal_parietal_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "centreDistanceMm": -0.25266966186565504,
+      "wallOverlapDistanceMm": -0.028942321031147304,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.inferior_internal_parietal_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "centreDistanceMm": -0.25306319817686246,
+      "wallOverlapDistanceMm": -0.059007462689276355,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.medial_lenticulostriate_left",
+      "parent": "artery.anterior.aca_a1_left",
+      "centreDistanceMm": -0.9976623346749609,
+      "wallOverlapDistanceMm": -0.9508939557395699,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.medial_lenticulostriate_right",
+      "parent": "artery.anterior.aca_a1_right",
+      "centreDistanceMm": -0.9898363781008724,
+      "wallOverlapDistanceMm": -0.9417219243886664,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.middle_internal_frontal_left",
+      "parent": "artery.anterior.callosomarginal_left",
+      "centreDistanceMm": -0.4998322810616792,
+      "wallOverlapDistanceMm": -0.47024576705821586,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.middle_internal_frontal_right",
+      "parent": "artery.anterior.callosomarginal_right",
+      "centreDistanceMm": -0.4958808964179719,
+      "wallOverlapDistanceMm": -0.44567994716548903,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.paracentral_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": -0.17749801233724294,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.paracentral_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": -0.16781107107277143,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.posterior_internal_frontal_left",
+      "parent": "artery.anterior.callosomarginal_left",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": -0.1373759724736499,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.posterior_internal_frontal_right",
+      "parent": "artery.anterior.callosomarginal_right",
+      "centreDistanceMm": -0.0,
+      "wallOverlapDistanceMm": -0.13897257168188995,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.precuneal_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "centreDistanceMm": -0.28264905292822395,
+      "wallOverlapDistanceMm": -0.20177111425731184,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.precuneal_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "centreDistanceMm": -0.28328984462955875,
+      "wallOverlapDistanceMm": -0.19648795602326422,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.recurrent_artery_of_heubner_left",
+      "parent": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "centreDistanceMm": -0.9373799466711472,
+      "wallOverlapDistanceMm": -0.9240533123045906,
+      "insideParent": true
+    },
+    {
+      "child": "artery.anterior.recurrent_artery_of_heubner_right",
+      "parent": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "centreDistanceMm": -0.9377115004704258,
+      "wallOverlapDistanceMm": -0.9038191602461223,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_falcine_mma_falcine.left",
+      "parent": "artery.amendment.aca_falcine_branch.left",
+      "distanceMm": -0.20015670853003764,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_falcine_mma_falcine.left",
+      "parent": "artery.amendment.mma_falcine_terminal.left",
+      "distanceMm": -0.1006413675356169,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_falcine_mma_falcine.right",
+      "parent": "artery.amendment.aca_falcine_branch.right",
+      "distanceMm": -0.19240753826381654,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_falcine_mma_falcine.right",
+      "parent": "artery.amendment.mma_falcine_terminal.right",
+      "distanceMm": -0.11173613470799178,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_frontal_border_zone.left",
+      "parent": "artery.anterior.anterior_internal_frontal_left",
+      "distanceMm": -0.34112679473992136,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_frontal_border_zone.left",
+      "parent": "artery.anterior.prefrontal_cortical_branch_left",
+      "distanceMm": -0.23974579187352518,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_frontal_border_zone.right",
+      "parent": "artery.anterior.anterior_internal_frontal_right",
+      "distanceMm": -0.36315845018557474,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_frontal_border_zone.right",
+      "parent": "artery.anterior.prefrontal_cortical_branch_right",
+      "distanceMm": -0.23806185603096847,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_parietal_border_zone.left",
+      "parent": "artery.anterior.paracentral_left",
+      "distanceMm": -0.0,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_parietal_border_zone.left",
+      "parent": "artery.anterior.anterior_parietal_cortical_branch_left",
+      "distanceMm": -0.0,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_parietal_border_zone.right",
+      "parent": "artery.anterior.paracentral_right",
+      "distanceMm": -9.147143288549218e-07,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.aca_mca_parietal_border_zone.right",
+      "parent": "artery.anterior.anterior_parietal_cortical_branch_right",
+      "distanceMm": -0.0,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.pericallosal_splenial.left",
+      "parent": "artery.anterior.aca_pericallosal_left",
+      "distanceMm": -0.24923836912430677,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.pericallosal_splenial.left",
+      "parent": "artery.posterior.pca_splenial_left",
+      "distanceMm": -0.10241246771201232,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.pericallosal_splenial.right",
+      "parent": "artery.anterior.aca_pericallosal_right",
+      "distanceMm": -0.24957887909215307,
+      "insideParent": true
+    },
+    {
+      "child": "artery.connection.pericallosal_splenial.right",
+      "parent": "artery.posterior.pca_splenial_right",
+      "distanceMm": -0.04199803666606689,
+      "insideParent": true
+    }
+  ],
+  "failed": []
+}

@@ -1,0 +1,60 @@
+[
+  {
+    "before": {
+      "triangles": 1883514,
+      "vertices": 938582,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 2849,
+      "disconnectedVertexFans": null,
+      "degenerateIndexTriangles": 160
+    },
+    "after": {
+      "triangles": 1883514,
+      "vertices": 941431,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "disconnectedVertexFans": 0,
+      "degenerateIndexTriangles": 0
+    },
+    "maximumVertexDisplacementMm": 8.225959027186036e-05,
+    "expectedBoundaryEdgesAfterRepair": 0,
+    "netVertexCountChange": 0,
+    "separatedCoincidentVertices": 2849,
+    "side": "right",
+    "components": 1,
+    "watertight": true,
+    "windingConsistent": true,
+    "positiveVolume": true,
+    "volumeMm3": 3305.527700518726,
+    "eulerNumber": -326
+  },
+  {
+    "before": {
+      "triangles": 1945774,
+      "vertices": 969297,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 3202,
+      "disconnectedVertexFans": null,
+      "degenerateIndexTriangles": 102
+    },
+    "after": {
+      "triangles": 1945774,
+      "vertices": 972499,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "disconnectedVertexFans": 0,
+      "degenerateIndexTriangles": 0
+    },
+    "maximumVertexDisplacementMm": 4.3326632294338197e-05,
+    "expectedBoundaryEdgesAfterRepair": 0,
+    "netVertexCountChange": 0,
+    "separatedCoincidentVertices": 3202,
+    "side": "left",
+    "components": 1,
+    "watertight": true,
+    "windingConsistent": true,
+    "positiveVolume": true,
+    "volumeMm3": 3350.7438339373116,
+    "eulerNumber": -388
+  }
+]

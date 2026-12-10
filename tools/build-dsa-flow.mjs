@@ -51,7 +51,7 @@ function projection(id) {
   row.extra.forEach((v,i)=>p.set(v,original.p.length+i*3));
   const f=[],removed=new Set(row.removed),flips=new Set(row.flips),index=original.index;
   for(let i=0;i<index.length/3;i++)if(!removed.has(i)){const a=index[i*3],b=index[i*3+1],c=index[i*3+2];f.push(...(row.reverse!==flips.has(i)?[a,c,b]:[a,b,c]));}
-  f.push(...row.caps);return {p,index:new Uint32Array(f)};
+  for(const v of row.caps)f.push(v);return {p,index:new Uint32Array(f)};
 }
 const orders=['cervical','petrous','cavernous','paraophthalmic','posterior-communicating','anterior-choroidal','terminus','v1','v2','v3','v4','a1','a2','a3','a4','a5','p1','p2','p3','p4','p5'];
 const groups=new Map();
@@ -73,9 +73,12 @@ for(const side of ['left','right']) {
 // Surface-geodesic level-set centroids give an automatic tubular course.
 // Inlet orientation comes from DECLARED parents, never inferred connections.
 function centreline(id) {
-  const {p,index}=meshes.get(id),n=p.length/3;
-  const points=[],canonical=new Uint32Array(n),keys=new Map();
-  for(let i=0;i<n;i++) {
+  const original=meshes.get(id),n=original.p.length/3;
+  // Fused named parts are exterior patches. Their closed DSA isolation
+  // surface supplies connectivity; field storage remains bound to raw vertices.
+  const {p,index}=byId.get(id)?.vesselCourse?.radiusPolicy==='fuse-reviewed-network-wall'?projection(id):original;
+  const points=[],canonical=new Uint32Array(p.length/3),keys=new Map();
+  for(let i=0;i<p.length/3;i++) {
     const q=Array.from(p.subarray(i*3,i*3+3)),key=q.map(v=>Math.round(v*1e4)).join(',');
     let v=keys.get(key);if(v===undefined){v=points.length;keys.set(key,v);points.push(q)}canonical[i]=v;
   }
@@ -126,7 +129,7 @@ function centreline(id) {
   line=line.map((p,i)=>i===0||i===line.length-1?p:p.map((_,k)=>(line[i-1][k]+2*p[k]+line[i+1][k])/4));
   const guide=byId.get(id)?.flowCourseGuide;
   if(guide){
-    const meshHash=hash(Buffer.concat([Buffer.from(p.buffer,p.byteOffset,p.byteLength),Buffer.from(index.buffer,index.byteOffset,index.byteLength)]));
+    const meshHash=hash(Buffer.concat([Buffer.from(original.p.buffer,original.p.byteOffset,original.p.byteLength),Buffer.from(original.index.buffer,original.index.byteOffset,original.index.byteLength)]));
     if(guide.geometrySha256!==meshHash||!Array.isArray(guide.points)||guide.points.length<2||guide.points.some(p=>p.length!==3||p.some(v=>!Number.isFinite(v))))throw Error('Invalid geometry-bound injection guide '+id);
     line=guide.points.map(p=>p.slice());
   }

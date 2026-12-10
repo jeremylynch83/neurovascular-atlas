@@ -1,0 +1,17 @@
+{
+  "exactRestoration": {
+    "restored": true,
+    "bytes": 154221028,
+    "sha256": "c7cae673d9f8e1c5554eb5dd49c54562bf222fee62cc993f1b1b12c3810de72f"
+  },
+  "editedSourceRoundTrip": true,
+  "missingDependencyRejected": true,
+  "unpublishedHistoryRepair": {
+    "repaired": true,
+    "backupBranch": "backup/atlas-before-size-fix-20261110-141916-0d84a9d57d32",
+    "removedOversizedBlobsFromPush": 2
+  },
+  "realPushWithBlobLimitHook": true,
+  "oversizedIndexRejected": true,
+  "remoteDivergenceProtected": true
+}

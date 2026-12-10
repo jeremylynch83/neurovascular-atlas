@@ -1,0 +1,463 @@
+{
+  "release": "0.9.167",
+  "method": "Smooth individual capped tubes with overlapping exterior junctions",
+  "ACAandAComParts": 48,
+  "connectionParts": 8,
+  "changed": [
+    {
+      "id": "artery.amendment.aca_falcine_branch.left",
+      "vertices": 1130,
+      "faces": 2256,
+      "radiusMm": 0.28664633251458155,
+      "distalRadiusRatio": 0.7200019002240639,
+      "maxTurnDegrees": 2.017077848731884
+    },
+    {
+      "id": "artery.amendment.aca_falcine_branch.right",
+      "vertices": 986,
+      "faces": 1968,
+      "radiusMm": 0.2737096875743683,
+      "distalRadiusRatio": 0.7200012920464922,
+      "maxTurnDegrees": 1.8214748821525106
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.left",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.08647347452003436,
+      "distalRadiusRatio": 0.11998533400615324,
+      "maxTurnDegrees": 0.3403603362144093
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.right",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.07796102231732466,
+      "distalRadiusRatio": 0.11999057772619781,
+      "maxTurnDegrees": 0.8265133381283889
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.left",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.09422449401744354,
+      "distalRadiusRatio": 0.1199970047987109,
+      "maxTurnDegrees": 0.4098776432984799
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.right",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.09238768129435593,
+      "distalRadiusRatio": 0.12000559998717825,
+      "maxTurnDegrees": 0.4269721914111085
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.left",
+      "vertices": 734,
+      "faces": 1464,
+      "radiusMm": 0.0971155136265089,
+      "distalRadiusRatio": 0.12000087420094609,
+      "maxTurnDegrees": 1.0461761869300505
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.right",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.10185814628918155,
+      "distalRadiusRatio": 0.12000238526504538,
+      "maxTurnDegrees": 0.7143842629776855
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.left",
+      "vertices": 1402,
+      "faces": 2800,
+      "radiusMm": 0.30701367278638075,
+      "distalRadiusRatio": 0.12000059660363262,
+      "maxTurnDegrees": 2.259933426384963
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.right",
+      "vertices": 1402,
+      "faces": 2800,
+      "radiusMm": 0.3083351292369912,
+      "distalRadiusRatio": 0.11999957318042835,
+      "maxTurnDegrees": 3.1813632020818847
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.left",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.10031982579141013,
+      "distalRadiusRatio": 0.1200099243107607,
+      "maxTurnDegrees": 0.569522866900918
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.right",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.13537233666495366,
+      "distalRadiusRatio": 0.12000327194864502,
+      "maxTurnDegrees": 0.5467952288045411
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.left",
+      "vertices": 434,
+      "faces": 864,
+      "radiusMm": 0.2945276816239002,
+      "distalRadiusRatio": 0.17774981668918186,
+      "maxTurnDegrees": 27.64541619473605
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.right",
+      "vertices": 434,
+      "faces": 864,
+      "radiusMm": 0.2936343484240301,
+      "distalRadiusRatio": 0.17670997912695086,
+      "maxTurnDegrees": 26.738738012073345
+    },
+    {
+      "id": "artery.amendment.subcallosal_artery.midline",
+      "vertices": 1154,
+      "faces": 2304,
+      "radiusMm": 0.1987611473124883,
+      "distalRadiusRatio": 0.12000226042517485,
+      "maxTurnDegrees": 1.9434239024672775
+    },
+    {
+      "id": "artery.anterior.aca_a1_left",
+      "vertices": 1722,
+      "faces": 3440,
+      "radiusMm": 1.2379477452806937,
+      "distalRadiusRatio": 0.720000403559356,
+      "maxTurnDegrees": 2.647049703067943
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "vertices": 1762,
+      "faces": 3520,
+      "radiusMm": 1.2219517715653931,
+      "distalRadiusRatio": 0.7199996462196786,
+      "maxTurnDegrees": 2.881829649933564
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_left",
+      "vertices": 4462,
+      "faces": 8920,
+      "radiusMm": 0.5222385939857443,
+      "distalRadiusRatio": 0.12000156863138094,
+      "maxTurnDegrees": 4.594306632305308
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_right",
+      "vertices": 4462,
+      "faces": 8920,
+      "radiusMm": 0.5363802351050553,
+      "distalRadiusRatio": 0.11999908027241897,
+      "maxTurnDegrees": 3.275087080268484
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_left",
+      "vertices": 3002,
+      "faces": 6000,
+      "radiusMm": 0.49281790212011456,
+      "distalRadiusRatio": 0.11999985542531069,
+      "maxTurnDegrees": 1.9325383585939861
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_right",
+      "vertices": 3002,
+      "faces": 6000,
+      "radiusMm": 0.498532719721521,
+      "distalRadiusRatio": 0.1200005038891977,
+      "maxTurnDegrees": 2.420279982481103
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "vertices": 2882,
+      "faces": 5760,
+      "radiusMm": 0.9500002804508167,
+      "distalRadiusRatio": 0.8895921267342031,
+      "maxTurnDegrees": 2.2193316620613643
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "vertices": 2502,
+      "faces": 5000,
+      "radiusMm": 0.8451126160904391,
+      "distalRadiusRatio": 0.7641340932470745,
+      "maxTurnDegrees": 0.6460530157376733
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "vertices": 3662,
+      "faces": 7320,
+      "radiusMm": 0.6457791397774837,
+      "distalRadiusRatio": 0.537278203258665,
+      "maxTurnDegrees": 0.5654963520089735
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "vertices": 2762,
+      "faces": 5520,
+      "radiusMm": 0.34696210309696884,
+      "distalRadiusRatio": 0.7205416377323952,
+      "maxTurnDegrees": 2.535395528793044
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "vertices": 3102,
+      "faces": 6200,
+      "radiusMm": 0.9499996676699404,
+      "distalRadiusRatio": 0.8793570751045683,
+      "maxTurnDegrees": 1.9358024563507539
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "vertices": 2482,
+      "faces": 4960,
+      "radiusMm": 0.8353887092476416,
+      "distalRadiusRatio": 0.7653332230732106,
+      "maxTurnDegrees": 0.586819388179623
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "vertices": 3682,
+      "faces": 7360,
+      "radiusMm": 0.6393524101744398,
+      "distalRadiusRatio": 0.5413305079977458,
+      "maxTurnDegrees": 0.5769561071239636
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "vertices": 2822,
+      "faces": 5640,
+      "radiusMm": 0.34610047346388334,
+      "distalRadiusRatio": 0.7223333609947412,
+      "maxTurnDegrees": 0.8229365981855139
+    },
+    {
+      "id": "artery.anterior.anterior_communicating",
+      "vertices": 1202,
+      "faces": 2400,
+      "radiusMm": 0.6236484445829867,
+      "distalRadiusRatio": 1.000000251153963,
+      "maxTurnDegrees": 1.1991650758064425
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_left",
+      "vertices": 2882,
+      "faces": 5760,
+      "radiusMm": 0.46262842066080606,
+      "distalRadiusRatio": 0.719997242441804,
+      "maxTurnDegrees": 4.154613527841125
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_right",
+      "vertices": 2942,
+      "faces": 5880,
+      "radiusMm": 0.6201451491051376,
+      "distalRadiusRatio": 0.14399941541130687,
+      "maxTurnDegrees": 4.002666524023086
+    },
+    {
+      "id": "artery.anterior.callosomarginal_left",
+      "vertices": 5522,
+      "faces": 11040,
+      "radiusMm": 0.6658659725248741,
+      "distalRadiusRatio": 0.7199999190835303,
+      "maxTurnDegrees": 2.5854674635473813
+    },
+    {
+      "id": "artery.anterior.callosomarginal_right",
+      "vertices": 5502,
+      "faces": 11000,
+      "radiusMm": 0.6606042841880762,
+      "distalRadiusRatio": 0.7200037138787333,
+      "maxTurnDegrees": 2.549728768500673
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_left",
+      "vertices": 4282,
+      "faces": 8560,
+      "radiusMm": 0.4034270413303063,
+      "distalRadiusRatio": 0.11999908031267811,
+      "maxTurnDegrees": 1.0191894585564416
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_right",
+      "vertices": 4302,
+      "faces": 8600,
+      "radiusMm": 0.4008365815766372,
+      "distalRadiusRatio": 0.12000007055627403,
+      "maxTurnDegrees": 1.027543436688684
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_left",
+      "vertices": 1130,
+      "faces": 2256,
+      "radiusMm": 0.15210512002359514,
+      "distalRadiusRatio": 0.14399829261590213,
+      "maxTurnDegrees": 0.653865332563422
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_right",
+      "vertices": 1142,
+      "faces": 2280,
+      "radiusMm": 0.1536544521427964,
+      "distalRadiusRatio": 0.14399335629281682,
+      "maxTurnDegrees": 0.7608108144429526
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_left",
+      "vertices": 2742,
+      "faces": 5480,
+      "radiusMm": 0.47337872601048236,
+      "distalRadiusRatio": 0.11999690791153422,
+      "maxTurnDegrees": 2.9083720458892537
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_right",
+      "vertices": 2722,
+      "faces": 5440,
+      "radiusMm": 0.47152838349048637,
+      "distalRadiusRatio": 0.12000215622683155,
+      "maxTurnDegrees": 3.722291887667153
+    },
+    {
+      "id": "artery.anterior.paracentral_left",
+      "vertices": 4722,
+      "faces": 9440,
+      "radiusMm": 0.5048327936092927,
+      "distalRadiusRatio": 0.7200008427943753,
+      "maxTurnDegrees": 4.149639073510775
+    },
+    {
+      "id": "artery.anterior.paracentral_right",
+      "vertices": 4742,
+      "faces": 9480,
+      "radiusMm": 0.506483339647557,
+      "distalRadiusRatio": 0.7199982492031022,
+      "maxTurnDegrees": 4.565263973930883
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_left",
+      "vertices": 2562,
+      "faces": 5120,
+      "radiusMm": 0.4404196651925675,
+      "distalRadiusRatio": 0.11999921323892446,
+      "maxTurnDegrees": 6.3880973292770635
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_right",
+      "vertices": 2582,
+      "faces": 5160,
+      "radiusMm": 0.42873589865350736,
+      "distalRadiusRatio": 0.12000609678456778,
+      "maxTurnDegrees": 6.340950262070683
+    },
+    {
+      "id": "artery.anterior.precuneal_left",
+      "vertices": 4582,
+      "faces": 9160,
+      "radiusMm": 0.47469176023329085,
+      "distalRadiusRatio": 0.1200024633758404,
+      "maxTurnDegrees": 1.0631336553965611
+    },
+    {
+      "id": "artery.anterior.precuneal_right",
+      "vertices": 4682,
+      "faces": 9360,
+      "radiusMm": 0.4697935336208138,
+      "distalRadiusRatio": 0.11999973095335947,
+      "maxTurnDegrees": 1.0143455047839414
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_left",
+      "vertices": 1118,
+      "faces": 2232,
+      "radiusMm": 0.25773127109240207,
+      "distalRadiusRatio": 0.1199997274384056,
+      "maxTurnDegrees": 1.3381662454272358
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_right",
+      "vertices": 1166,
+      "faces": 2328,
+      "radiusMm": 0.23280927470269938,
+      "distalRadiusRatio": 0.11998975720552098,
+      "maxTurnDegrees": 2.8106412255380264
+    },
+    {
+      "id": "artery.connection.aca_falcine_mma_falcine.left",
+      "vertices": 2606,
+      "faces": 5208,
+      "radiusMm": 0.09999934751452151,
+      "distalRadiusRatio": 0.7200124690486999,
+      "maxTurnDegrees": 0.6752113439591408
+    },
+    {
+      "id": "artery.connection.aca_falcine_mma_falcine.right",
+      "vertices": 2594,
+      "faces": 5184,
+      "radiusMm": 0.10000038654645273,
+      "distalRadiusRatio": 0.7199882736438631,
+      "maxTurnDegrees": 0.7140205054355933
+    },
+    {
+      "id": "artery.connection.aca_mca_frontal_border_zone.left",
+      "vertices": 1490,
+      "faces": 2976,
+      "radiusMm": 0.1000041571422739,
+      "distalRadiusRatio": 0.7199505561932084,
+      "maxTurnDegrees": 4.662732755525511
+    },
+    {
+      "id": "artery.connection.aca_mca_frontal_border_zone.right",
+      "vertices": 1430,
+      "faces": 2856,
+      "radiusMm": 0.09999997608547793,
+      "distalRadiusRatio": 0.7199870049445455,
+      "maxTurnDegrees": 2.0643233101508933
+    },
+    {
+      "id": "artery.connection.aca_mca_parietal_border_zone.left",
+      "vertices": 1022,
+      "faces": 2040,
+      "radiusMm": 0.09999969389360829,
+      "distalRadiusRatio": 0.720009492551982,
+      "maxTurnDegrees": 3.40434864501616
+    },
+    {
+      "id": "artery.connection.aca_mca_parietal_border_zone.right",
+      "vertices": 938,
+      "faces": 1872,
+      "radiusMm": 0.1000013904398915,
+      "distalRadiusRatio": 0.7199512242777341,
+      "maxTurnDegrees": 4.862419548214031
+    },
+    {
+      "id": "artery.connection.pericallosal_splenial.left",
+      "vertices": 722,
+      "faces": 1440,
+      "radiusMm": 0.10000004729728906,
+      "distalRadiusRatio": 0.7200031764715551,
+      "maxTurnDegrees": 1.7370535417443755
+    },
+    {
+      "id": "artery.connection.pericallosal_splenial.right",
+      "vertices": 434,
+      "faces": 864,
+      "radiusMm": 0.09966115387343018,
+      "distalRadiusRatio": 0.8017435029063713,
+      "maxTurnDegrees": 5.2615400918859825
+    }
+  ],
+  "MCAmeshChanges": 0,
+  "verification": {
+    "exactUnchangedNodes": 718,
+    "MCAunchanged": true,
+    "outsideEnvelope": {},
+    "degenerateFaces": {}
+  }
+}

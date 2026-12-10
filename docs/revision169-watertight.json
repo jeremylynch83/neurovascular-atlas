@@ -1,0 +1,1447 @@
+{
+  "release": "0.9.169",
+  "namedPartsRetained": 132,
+  "decodedAppSurface": {
+    "watertight": true,
+    "windingConsistent": true,
+    "positiveVolume": true,
+    "components": 1,
+    "vertices": 480432,
+    "triangles": 960864,
+    "volumeMm3": 7633.503008886854,
+    "eulerNumber": 0
+  },
+  "STLroundtripWatertight": true,
+  "ICA_T_clearance": [
+    {
+      "id": "artery.anterior.aca_a1_left",
+      "inletInteriorClearanceMm": 0.9585459705220789
+    },
+    {
+      "id": "artery.anterior.mca_m1_left",
+      "inletInteriorClearanceMm": 1.3244012343919505
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "inletInteriorClearanceMm": 0.8911249862255993
+    },
+    {
+      "id": "artery.anterior.mca_m1_right",
+      "inletInteriorClearanceMm": 1.3671203024450553
+    }
+  ],
+  "outsideCentrelineSamples": [],
+  "localChanges": [
+    {
+      "type": "local volume-compensated wall fairing",
+      "region": "both ICA termini",
+      "radiusMm": 9,
+      "preserve": "distal courses, calibre and perforator surfaces"
+    }
+  ],
+  "parts": [
+    {
+      "id": "artery.amendment.aca_falcine_branch.left",
+      "exteriorTriangles": 2270,
+      "vertices": 1182,
+      "DSAextraVertices": 1119,
+      "DSAisolationFaces": 2254
+    },
+    {
+      "id": "artery.amendment.aca_falcine_branch.right",
+      "exteriorTriangles": 1893,
+      "vertices": 993,
+      "DSAextraVertices": 897,
+      "DSAisolationFaces": 1947
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.left",
+      "exteriorTriangles": 1332,
+      "vertices": 685,
+      "DSAextraVertices": 682,
+      "DSAisolationFaces": 1438
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.right",
+      "exteriorTriangles": 1258,
+      "vertices": 646,
+      "DSAextraVertices": 740,
+      "DSAisolationFaces": 1440
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.left",
+      "exteriorTriangles": 1398,
+      "vertices": 733,
+      "DSAextraVertices": 621,
+      "DSAisolationFaces": 1392
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.right",
+      "exteriorTriangles": 1289,
+      "vertices": 667,
+      "DSAextraVertices": 746,
+      "DSAisolationFaces": 1440
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.left",
+      "exteriorTriangles": 1406,
+      "vertices": 753,
+      "DSAextraVertices": 726,
+      "DSAisolationFaces": 1452
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.right",
+      "exteriorTriangles": 1346,
+      "vertices": 693,
+      "DSAextraVertices": 741,
+      "DSAisolationFaces": 1439
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.left",
+      "exteriorTriangles": 2238,
+      "vertices": 1186,
+      "DSAextraVertices": 148,
+      "DSAisolationFaces": 356
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.right",
+      "exteriorTriangles": 2246,
+      "vertices": 1191,
+      "DSAextraVertices": 145,
+      "DSAisolationFaces": 346
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.left",
+      "exteriorTriangles": 1474,
+      "vertices": 833,
+      "DSAextraVertices": 199,
+      "DSAisolationFaces": 461
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.right",
+      "exteriorTriangles": 2654,
+      "vertices": 1487,
+      "DSAextraVertices": 293,
+      "DSAisolationFaces": 697
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.left",
+      "exteriorTriangles": 4874,
+      "vertices": 2489,
+      "DSAextraVertices": 115,
+      "DSAisolationFaces": 302
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.right",
+      "exteriorTriangles": 4394,
+      "vertices": 2275,
+      "DSAextraVertices": 261,
+      "DSAisolationFaces": 590
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.left",
+      "exteriorTriangles": 1469,
+      "vertices": 761,
+      "DSAextraVertices": 12,
+      "DSAisolationFaces": 54
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.right",
+      "exteriorTriangles": 1464,
+      "vertices": 758,
+      "DSAextraVertices": 14,
+      "DSAisolationFaces": 60
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.left",
+      "exteriorTriangles": 2786,
+      "vertices": 1436,
+      "DSAextraVertices": 1056,
+      "DSAisolationFaces": 2701
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.right",
+      "exteriorTriangles": 2780,
+      "vertices": 1432,
+      "DSAextraVertices": 1092,
+      "DSAisolationFaces": 2749
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.left",
+      "exteriorTriangles": 1398,
+      "vertices": 726,
+      "DSAextraVertices": 79,
+      "DSAisolationFaces": 303
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.right",
+      "exteriorTriangles": 1492,
+      "vertices": 794,
+      "DSAextraVertices": 57,
+      "DSAisolationFaces": 234
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.left",
+      "exteriorTriangles": 2292,
+      "vertices": 1196,
+      "DSAextraVertices": 104,
+      "DSAisolationFaces": 251
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.right",
+      "exteriorTriangles": 1374,
+      "vertices": 739,
+      "DSAextraVertices": 85,
+      "DSAisolationFaces": 203
+    },
+    {
+      "id": "artery.amendment.polar_temporal.left",
+      "exteriorTriangles": 5467,
+      "vertices": 2778,
+      "DSAextraVertices": 151,
+      "DSAisolationFaces": 472
+    },
+    {
+      "id": "artery.amendment.polar_temporal.right",
+      "exteriorTriangles": 5517,
+      "vertices": 2806,
+      "DSAextraVertices": 169,
+      "DSAisolationFaces": 536
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.left",
+      "exteriorTriangles": 2412,
+      "vertices": 1273,
+      "DSAextraVertices": 181,
+      "DSAisolationFaces": 418
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.right",
+      "exteriorTriangles": 2502,
+      "vertices": 1312,
+      "DSAextraVertices": 150,
+      "DSAisolationFaces": 353
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.left",
+      "exteriorTriangles": 1914,
+      "vertices": 1129,
+      "DSAextraVertices": 415,
+      "DSAisolationFaces": 957
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.right",
+      "exteriorTriangles": 1294,
+      "vertices": 799,
+      "DSAextraVertices": 225,
+      "DSAisolationFaces": 548
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.left",
+      "exteriorTriangles": 2532,
+      "vertices": 1335,
+      "DSAextraVertices": 203,
+      "DSAisolationFaces": 470
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.right",
+      "exteriorTriangles": 2560,
+      "vertices": 1353,
+      "DSAextraVertices": 193,
+      "DSAisolationFaces": 466
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.left",
+      "exteriorTriangles": 2368,
+      "vertices": 1223,
+      "DSAextraVertices": 55,
+      "DSAisolationFaces": 152
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.right",
+      "exteriorTriangles": 2412,
+      "vertices": 1245,
+      "DSAextraVertices": 53,
+      "DSAisolationFaces": 144
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.left",
+      "exteriorTriangles": 834,
+      "vertices": 443,
+      "DSAextraVertices": 386,
+      "DSAisolationFaces": 848
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.right",
+      "exteriorTriangles": 836,
+      "vertices": 444,
+      "DSAextraVertices": 388,
+      "DSAisolationFaces": 852
+    },
+    {
+      "id": "artery.amendment.subcallosal_artery.midline",
+      "exteriorTriangles": 2337,
+      "vertices": 1240,
+      "DSAextraVertices": 1095,
+      "DSAisolationFaces": 2274
+    },
+    {
+      "id": "artery.anterior.aca_a1_left",
+      "exteriorTriangles": 6428,
+      "vertices": 3347,
+      "DSAextraVertices": 877,
+      "DSAisolationFaces": 2261
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "exteriorTriangles": 6273,
+      "vertices": 3268,
+      "DSAextraVertices": 996,
+      "DSAisolationFaces": 2282
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_left",
+      "exteriorTriangles": 8690,
+      "vertices": 4381,
+      "DSAextraVertices": 2616,
+      "DSAisolationFaces": 8095
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_right",
+      "exteriorTriangles": 8734,
+      "vertices": 4403,
+      "DSAextraVertices": 1063,
+      "DSAisolationFaces": 3701
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_left",
+      "exteriorTriangles": 5840,
+      "vertices": 2955,
+      "DSAextraVertices": 1670,
+      "DSAisolationFaces": 4855
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_right",
+      "exteriorTriangles": 5844,
+      "vertices": 2957,
+      "DSAextraVertices": 1841,
+      "DSAisolationFaces": 5075
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "exteriorTriangles": 6078,
+      "vertices": 3236,
+      "DSAextraVertices": 2371,
+      "DSAisolationFaces": 5533
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "exteriorTriangles": 5177,
+      "vertices": 2705,
+      "DSAextraVertices": 2078,
+      "DSAisolationFaces": 4924
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "exteriorTriangles": 7341,
+      "vertices": 3814,
+      "DSAextraVertices": 3077,
+      "DSAisolationFaces": 7242
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "exteriorTriangles": 5614,
+      "vertices": 3053,
+      "DSAextraVertices": 2547,
+      "DSAisolationFaces": 5460
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "exteriorTriangles": 6571,
+      "vertices": 3527,
+      "DSAextraVertices": 2601,
+      "DSAisolationFaces": 5977
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "exteriorTriangles": 5124,
+      "vertices": 2669,
+      "DSAextraVertices": 2096,
+      "DSAisolationFaces": 4905
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "exteriorTriangles": 7353,
+      "vertices": 3803,
+      "DSAextraVertices": 3039,
+      "DSAisolationFaces": 7265
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "exteriorTriangles": 5539,
+      "vertices": 2972,
+      "DSAextraVertices": 2510,
+      "DSAisolationFaces": 5577
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_left",
+      "exteriorTriangles": 6140,
+      "vertices": 3106,
+      "DSAextraVertices": 46,
+      "DSAisolationFaces": 140
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_right",
+      "exteriorTriangles": 6138,
+      "vertices": 3107,
+      "DSAextraVertices": 49,
+      "DSAisolationFaces": 147
+    },
+    {
+      "id": "artery.anterior.angular_left",
+      "exteriorTriangles": 11538,
+      "vertices": 5930,
+      "DSAextraVertices": 155,
+      "DSAisolationFaces": 441
+    },
+    {
+      "id": "artery.anterior.angular_right",
+      "exteriorTriangles": 11687,
+      "vertices": 6015,
+      "DSAextraVertices": 169,
+      "DSAisolationFaces": 495
+    },
+    {
+      "id": "artery.anterior.anterior_communicating",
+      "exteriorTriangles": 1645,
+      "vertices": 1052,
+      "DSAextraVertices": 1654,
+      "DSAisolationFaces": 2400
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_left",
+      "exteriorTriangles": 5666,
+      "vertices": 2873,
+      "DSAextraVertices": 766,
+      "DSAisolationFaces": 2588
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_right",
+      "exteriorTriangles": 5826,
+      "vertices": 2965,
+      "DSAextraVertices": 759,
+      "DSAisolationFaces": 2556
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_left",
+      "exteriorTriangles": 5928,
+      "vertices": 3003,
+      "DSAextraVertices": 95,
+      "DSAisolationFaces": 340
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_right",
+      "exteriorTriangles": 5974,
+      "vertices": 3028,
+      "DSAextraVertices": 94,
+      "DSAisolationFaces": 342
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_left",
+      "exteriorTriangles": 13298,
+      "vertices": 6829,
+      "DSAextraVertices": 135,
+      "DSAisolationFaces": 437
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_right",
+      "exteriorTriangles": 13656,
+      "vertices": 7074,
+      "DSAextraVertices": 202,
+      "DSAisolationFaces": 598
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_left",
+      "exteriorTriangles": 6316,
+      "vertices": 3201,
+      "DSAextraVertices": 205,
+      "DSAisolationFaces": 546
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_right",
+      "exteriorTriangles": 6323,
+      "vertices": 3207,
+      "DSAextraVertices": 224,
+      "DSAisolationFaces": 639
+    },
+    {
+      "id": "artery.anterior.callosomarginal_left",
+      "exteriorTriangles": 10653,
+      "vertices": 5507,
+      "DSAextraVertices": 2807,
+      "DSAisolationFaces": 8642
+    },
+    {
+      "id": "artery.anterior.callosomarginal_right",
+      "exteriorTriangles": 10727,
+      "vertices": 5552,
+      "DSAextraVertices": 2244,
+      "DSAisolationFaces": 7247
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_left",
+      "exteriorTriangles": 5242,
+      "vertices": 2662,
+      "DSAextraVertices": 212,
+      "DSAisolationFaces": 844
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_right",
+      "exteriorTriangles": 5460,
+      "vertices": 2772,
+      "DSAextraVertices": 92,
+      "DSAisolationFaces": 298
+    },
+    {
+      "id": "artery.anterior.central_left",
+      "exteriorTriangles": 15427,
+      "vertices": 7827,
+      "DSAextraVertices": 303,
+      "DSAisolationFaces": 974
+    },
+    {
+      "id": "artery.anterior.central_right",
+      "exteriorTriangles": 15602,
+      "vertices": 7940,
+      "DSAextraVertices": 417,
+      "DSAisolationFaces": 1486
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_left",
+      "exteriorTriangles": 8556,
+      "vertices": 4336,
+      "DSAextraVertices": 1543,
+      "DSAisolationFaces": 4637
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_right",
+      "exteriorTriangles": 8634,
+      "vertices": 4374,
+      "DSAextraVertices": 1511,
+      "DSAisolationFaces": 4439
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.anterior-choroidal",
+      "exteriorTriangles": 1838,
+      "vertices": 1041,
+      "DSAextraVertices": 265,
+      "DSAisolationFaces": 1045
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cavernous",
+      "exteriorTriangles": 49434,
+      "vertices": 24894,
+      "DSAextraVertices": 5706,
+      "DSAisolationFaces": 21486
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cervical",
+      "exteriorTriangles": 53673,
+      "vertices": 26873,
+      "DSAextraVertices": 4736,
+      "DSAisolationFaces": 15088
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.paraophthalmic",
+      "exteriorTriangles": 11457,
+      "vertices": 5910,
+      "DSAextraVertices": 798,
+      "DSAisolationFaces": 3512
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.petrous",
+      "exteriorTriangles": 15200,
+      "vertices": 7697,
+      "DSAextraVertices": 230,
+      "DSAisolationFaces": 1263
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.posterior-communicating",
+      "exteriorTriangles": 4156,
+      "vertices": 2201,
+      "DSAextraVertices": 191,
+      "DSAisolationFaces": 1300
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.terminus",
+      "exteriorTriangles": 3977,
+      "vertices": 2189,
+      "DSAextraVertices": 1111,
+      "DSAisolationFaces": 2097
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.anterior-choroidal",
+      "exteriorTriangles": 1886,
+      "vertices": 1016,
+      "DSAextraVertices": 125,
+      "DSAisolationFaces": 725
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cavernous",
+      "exteriorTriangles": 48741,
+      "vertices": 24554,
+      "DSAextraVertices": 4023,
+      "DSAisolationFaces": 16042
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cervical",
+      "exteriorTriangles": 54027,
+      "vertices": 27048,
+      "DSAextraVertices": 4705,
+      "DSAisolationFaces": 15059
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.paraophthalmic",
+      "exteriorTriangles": 11884,
+      "vertices": 6081,
+      "DSAextraVertices": 476,
+      "DSAisolationFaces": 2609
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.petrous",
+      "exteriorTriangles": 15176,
+      "vertices": 7700,
+      "DSAextraVertices": 172,
+      "DSAisolationFaces": 1097
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.posterior-communicating",
+      "exteriorTriangles": 4393,
+      "vertices": 2265,
+      "DSAextraVertices": 354,
+      "DSAisolationFaces": 1490
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.terminus",
+      "exteriorTriangles": 4040,
+      "vertices": 2201,
+      "DSAextraVertices": 1167,
+      "DSAisolationFaces": 1792
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_left",
+      "exteriorTriangles": 1387,
+      "vertices": 734,
+      "DSAextraVertices": 81,
+      "DSAisolationFaces": 201
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_right",
+      "exteriorTriangles": 1404,
+      "vertices": 742,
+      "DSAextraVertices": 84,
+      "DSAisolationFaces": 211
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_left",
+      "exteriorTriangles": 1314,
+      "vertices": 672,
+      "DSAextraVertices": 78,
+      "DSAisolationFaces": 188
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_right",
+      "exteriorTriangles": 1318,
+      "vertices": 675,
+      "DSAextraVertices": 77,
+      "DSAisolationFaces": 182
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_left",
+      "exteriorTriangles": 1362,
+      "vertices": 697,
+      "DSAextraVertices": 67,
+      "DSAisolationFaces": 165
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_right",
+      "exteriorTriangles": 1378,
+      "vertices": 705,
+      "DSAextraVertices": 71,
+      "DSAisolationFaces": 174
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_left",
+      "exteriorTriangles": 7449,
+      "vertices": 4003,
+      "DSAextraVertices": 422,
+      "DSAisolationFaces": 1408
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_right",
+      "exteriorTriangles": 7478,
+      "vertices": 4019,
+      "DSAextraVertices": 429,
+      "DSAisolationFaces": 1434
+    },
+    {
+      "id": "artery.anterior.mca_m1_left",
+      "exteriorTriangles": 9181,
+      "vertices": 4812,
+      "DSAextraVertices": 194,
+      "DSAisolationFaces": 459
+    },
+    {
+      "id": "artery.anterior.mca_m1_right",
+      "exteriorTriangles": 9347,
+      "vertices": 4904,
+      "DSAextraVertices": 170,
+      "DSAisolationFaces": 372
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_left",
+      "exteriorTriangles": 7282,
+      "vertices": 3679,
+      "DSAextraVertices": 97,
+      "DSAisolationFaces": 265
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_right",
+      "exteriorTriangles": 7202,
+      "vertices": 3639,
+      "DSAextraVertices": 97,
+      "DSAisolationFaces": 271
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_left",
+      "exteriorTriangles": 7857,
+      "vertices": 4119,
+      "DSAextraVertices": 148,
+      "DSAisolationFaces": 450
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_right",
+      "exteriorTriangles": 7825,
+      "vertices": 4099,
+      "DSAextraVertices": 141,
+      "DSAisolationFaces": 423
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_left",
+      "exteriorTriangles": 2172,
+      "vertices": 1128,
+      "DSAextraVertices": 182,
+      "DSAisolationFaces": 572
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_right",
+      "exteriorTriangles": 2216,
+      "vertices": 1174,
+      "DSAextraVertices": 155,
+      "DSAisolationFaces": 530
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_left",
+      "exteriorTriangles": 5468,
+      "vertices": 2786,
+      "DSAextraVertices": 137,
+      "DSAisolationFaces": 568
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_right",
+      "exteriorTriangles": 5423,
+      "vertices": 2761,
+      "DSAextraVertices": 125,
+      "DSAisolationFaces": 499
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_left",
+      "exteriorTriangles": 4610,
+      "vertices": 2344,
+      "DSAextraVertices": 54,
+      "DSAisolationFaces": 166
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_right",
+      "exteriorTriangles": 4760,
+      "vertices": 2420,
+      "DSAextraVertices": 60,
+      "DSAisolationFaces": 176
+    },
+    {
+      "id": "artery.anterior.middle_temporal_left",
+      "exteriorTriangles": 9732,
+      "vertices": 4994,
+      "DSAextraVertices": 146,
+      "DSAisolationFaces": 399
+    },
+    {
+      "id": "artery.anterior.middle_temporal_right",
+      "exteriorTriangles": 10012,
+      "vertices": 5135,
+      "DSAextraVertices": 167,
+      "DSAisolationFaces": 461
+    },
+    {
+      "id": "artery.anterior.paracentral_left",
+      "exteriorTriangles": 9523,
+      "vertices": 4825,
+      "DSAextraVertices": 1120,
+      "DSAisolationFaces": 3544
+    },
+    {
+      "id": "artery.anterior.paracentral_right",
+      "exteriorTriangles": 9575,
+      "vertices": 4849,
+      "DSAextraVertices": 1128,
+      "DSAisolationFaces": 3524
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_left",
+      "exteriorTriangles": 5139,
+      "vertices": 2617,
+      "DSAextraVertices": 147,
+      "DSAisolationFaces": 579
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_right",
+      "exteriorTriangles": 5172,
+      "vertices": 2633,
+      "DSAextraVertices": 144,
+      "DSAisolationFaces": 593
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_left",
+      "exteriorTriangles": 5218,
+      "vertices": 2649,
+      "DSAextraVertices": 71,
+      "DSAisolationFaces": 227
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_right",
+      "exteriorTriangles": 5158,
+      "vertices": 2617,
+      "DSAextraVertices": 99,
+      "DSAisolationFaces": 353
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_left",
+      "exteriorTriangles": 11486,
+      "vertices": 5906,
+      "DSAextraVertices": 203,
+      "DSAisolationFaces": 648
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_right",
+      "exteriorTriangles": 11522,
+      "vertices": 5923,
+      "DSAextraVertices": 266,
+      "DSAisolationFaces": 901
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_left",
+      "exteriorTriangles": 7546,
+      "vertices": 3819,
+      "DSAextraVertices": 113,
+      "DSAisolationFaces": 357
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_right",
+      "exteriorTriangles": 7424,
+      "vertices": 3761,
+      "DSAextraVertices": 177,
+      "DSAisolationFaces": 588
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_left",
+      "exteriorTriangles": 10502,
+      "vertices": 5507,
+      "DSAextraVertices": 249,
+      "DSAisolationFaces": 662
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_right",
+      "exteriorTriangles": 10414,
+      "vertices": 5444,
+      "DSAextraVertices": 274,
+      "DSAisolationFaces": 871
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_left",
+      "exteriorTriangles": 4044,
+      "vertices": 2061,
+      "DSAextraVertices": 77,
+      "DSAisolationFaces": 219
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_right",
+      "exteriorTriangles": 4156,
+      "vertices": 2118,
+      "DSAextraVertices": 62,
+      "DSAisolationFaces": 184
+    },
+    {
+      "id": "artery.anterior.precentral_left",
+      "exteriorTriangles": 12260,
+      "vertices": 6276,
+      "DSAextraVertices": 320,
+      "DSAisolationFaces": 830
+    },
+    {
+      "id": "artery.anterior.precentral_right",
+      "exteriorTriangles": 12416,
+      "vertices": 6359,
+      "DSAextraVertices": 327,
+      "DSAisolationFaces": 880
+    },
+    {
+      "id": "artery.anterior.precuneal_left",
+      "exteriorTriangles": 9151,
+      "vertices": 4635,
+      "DSAextraVertices": 1941,
+      "DSAisolationFaces": 5794
+    },
+    {
+      "id": "artery.anterior.precuneal_right",
+      "exteriorTriangles": 9355,
+      "vertices": 4768,
+      "DSAextraVertices": 1642,
+      "DSAisolationFaces": 5156
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_left",
+      "exteriorTriangles": 7212,
+      "vertices": 3658,
+      "DSAextraVertices": 126,
+      "DSAisolationFaces": 360
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_right",
+      "exteriorTriangles": 7410,
+      "vertices": 3756,
+      "DSAextraVertices": 146,
+      "DSAisolationFaces": 441
+    },
+    {
+      "id": "artery.anterior.prefrontal_left",
+      "exteriorTriangles": 10496,
+      "vertices": 5377,
+      "DSAextraVertices": 365,
+      "DSAisolationFaces": 915
+    },
+    {
+      "id": "artery.anterior.prefrontal_right",
+      "exteriorTriangles": 10814,
+      "vertices": 5534,
+      "DSAextraVertices": 304,
+      "DSAisolationFaces": 808
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_left",
+      "exteriorTriangles": 2104,
+      "vertices": 1072,
+      "DSAextraVertices": 374,
+      "DSAisolationFaces": 1076
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_right",
+      "exteriorTriangles": 2196,
+      "vertices": 1117,
+      "DSAextraVertices": 390,
+      "DSAisolationFaces": 1092
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_left",
+      "exteriorTriangles": 12646,
+      "vertices": 6376,
+      "DSAextraVertices": 150,
+      "DSAisolationFaces": 499
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_right",
+      "exteriorTriangles": 12712,
+      "vertices": 6403,
+      "DSAextraVertices": 211,
+      "DSAisolationFaces": 723
+    }
+  ],
+  "clearance": [
+    {
+      "id": "artery.amendment.aca_falcine_branch.left",
+      "minimumInteriorClearanceMm": 0.1995572582282898
+    },
+    {
+      "id": "artery.amendment.aca_falcine_branch.right",
+      "minimumInteriorClearanceMm": 0.19065244525132596
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.left",
+      "minimumInteriorClearanceMm": 0.010270430563315603
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.right",
+      "minimumInteriorClearanceMm": 0.009242952977925113
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.left",
+      "minimumInteriorClearanceMm": 0.011190605938623805
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.right",
+      "minimumInteriorClearanceMm": 0.010971041408664724
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.left",
+      "minimumInteriorClearanceMm": 0.0115244179955695
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.right",
+      "minimumInteriorClearanceMm": 0.012054905404351208
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.04101105547457561
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.040270143953269534
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.03589482156515357
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.03733132872900495
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.037434655374022734
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.03672158200181775
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.left",
+      "minimumInteriorClearanceMm": 0.016697809956200384
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.right",
+      "minimumInteriorClearanceMm": 0.016597453727770363
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.left",
+      "minimumInteriorClearanceMm": 0.03785060770695233
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.right",
+      "minimumInteriorClearanceMm": 0.038018060653467356
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.left",
+      "minimumInteriorClearanceMm": 0.011907849318291848
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.right",
+      "minimumInteriorClearanceMm": 0.016061078226833357
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.039601510782282814
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.03456652015430418
+    },
+    {
+      "id": "artery.amendment.polar_temporal.left",
+      "minimumInteriorClearanceMm": 0.059094220012918246
+    },
+    {
+      "id": "artery.amendment.polar_temporal.right",
+      "minimumInteriorClearanceMm": 0.05852007694060311
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.03724568528637265
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.037276275411860446
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.03737415198075742
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.032383445271066125
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.03993471811096847
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.04039760166655826
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.left",
+      "minimumInteriorClearanceMm": 0.038500818631501434
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.right",
+      "minimumInteriorClearanceMm": 0.038656826802440224
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.left",
+      "minimumInteriorClearanceMm": 0.06455611433488784
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.right",
+      "minimumInteriorClearanceMm": 0.06382333117725457
+    },
+    {
+      "id": "artery.amendment.subcallosal_artery.midline",
+      "minimumInteriorClearanceMm": 0.02353249543565713
+    },
+    {
+      "id": "artery.anterior.aca_a1_left",
+      "minimumInteriorClearanceMm": 0.4547656490294485
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "minimumInteriorClearanceMm": 0.47711818227289793
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_left",
+      "minimumInteriorClearanceMm": 0.06315321951674792
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_right",
+      "minimumInteriorClearanceMm": 0.0649055528339639
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_left",
+      "minimumInteriorClearanceMm": 0.05981944464133132
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_right",
+      "minimumInteriorClearanceMm": 0.06051166753058189
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "minimumInteriorClearanceMm": 0.8411280915594105
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "minimumInteriorClearanceMm": 0.6094479473453479
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "minimumInteriorClearanceMm": 0.3503810993219852
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "minimumInteriorClearanceMm": 0.24705239138268206
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "minimumInteriorClearanceMm": 0.8315866236814965
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "minimumInteriorClearanceMm": 0.5691294383125649
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "minimumInteriorClearanceMm": 0.34933593713664374
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "minimumInteriorClearanceMm": 0.24704128651641494
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.25196265273485285
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.25507370621817466
+    },
+    {
+      "id": "artery.anterior.angular_left",
+      "minimumInteriorClearanceMm": 0.097419403537649
+    },
+    {
+      "id": "artery.anterior.angular_right",
+      "minimumInteriorClearanceMm": 0.09614700925510951
+    },
+    {
+      "id": "artery.anterior.anterior_communicating",
+      "minimumInteriorClearanceMm": 0.07481986041733979
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_left",
+      "minimumInteriorClearanceMm": 0.32940077798526746
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_right",
+      "minimumInteriorClearanceMm": 0.1302931108215376
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.24937725726743953
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.2513560742510879
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_left",
+      "minimumInteriorClearanceMm": 0.0977675187467317
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_right",
+      "minimumInteriorClearanceMm": 0.09606781486639895
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_left",
+      "minimumInteriorClearanceMm": 0.06864243513505063
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_right",
+      "minimumInteriorClearanceMm": 0.06941898560684914
+    },
+    {
+      "id": "artery.anterior.callosomarginal_left",
+      "minimumInteriorClearanceMm": 0.47408265819890344
+    },
+    {
+      "id": "artery.anterior.callosomarginal_right",
+      "minimumInteriorClearanceMm": 0.47033160914131067
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.04179625919451159
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.040926792689607916
+    },
+    {
+      "id": "artery.anterior.central_left",
+      "minimumInteriorClearanceMm": 0.08966108632307576
+    },
+    {
+      "id": "artery.anterior.central_right",
+      "minimumInteriorClearanceMm": 0.0876632781856878
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_left",
+      "minimumInteriorClearanceMm": 0.04892608201149461
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_right",
+      "minimumInteriorClearanceMm": 0.04859879914978515
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_left",
+      "minimumInteriorClearanceMm": 0.01955753080551746
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_right",
+      "minimumInteriorClearanceMm": 0.020995155600118158
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_left",
+      "minimumInteriorClearanceMm": 0.015255802486648946
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_right",
+      "minimumInteriorClearanceMm": 0.015003764934980665
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_left",
+      "minimumInteriorClearanceMm": 0.01579657491982029
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_right",
+      "minimumInteriorClearanceMm": 0.015747820409486208
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_left",
+      "minimumInteriorClearanceMm": 0.6238555384360935
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_right",
+      "minimumInteriorClearanceMm": 0.6274750547248874
+    },
+    {
+      "id": "artery.anterior.mca_m1_left",
+      "minimumInteriorClearanceMm": 0.8839918914727187
+    },
+    {
+      "id": "artery.anterior.mca_m1_right",
+      "minimumInteriorClearanceMm": 0.8925935599318235
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_left",
+      "minimumInteriorClearanceMm": 0.06623257937447155
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_right",
+      "minimumInteriorClearanceMm": 0.0655322384546359
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_left",
+      "minimumInteriorClearanceMm": 0.6351697057814542
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_right",
+      "minimumInteriorClearanceMm": 0.640446945948716
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_left",
+      "minimumInteriorClearanceMm": 0.022680976687113344
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_right",
+      "minimumInteriorClearanceMm": 0.02283807558566416
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_left",
+      "minimumInteriorClearanceMm": 0.05714736129288433
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_right",
+      "minimumInteriorClearanceMm": 0.05693668229049335
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.044843046526140524
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.04493088282838978
+    },
+    {
+      "id": "artery.anterior.middle_temporal_left",
+      "minimumInteriorClearanceMm": 0.09134083509152531
+    },
+    {
+      "id": "artery.anterior.middle_temporal_right",
+      "minimumInteriorClearanceMm": 0.09061018906652205
+    },
+    {
+      "id": "artery.anterior.paracentral_left",
+      "minimumInteriorClearanceMm": 0.3593629706292071
+    },
+    {
+      "id": "artery.anterior.paracentral_right",
+      "minimumInteriorClearanceMm": 0.3605338672718124
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_left",
+      "minimumInteriorClearanceMm": 0.05330998009054601
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_right",
+      "minimumInteriorClearanceMm": 0.051882128185643146
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.0438684804545463
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.04272906227165984
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_left",
+      "minimumInteriorClearanceMm": 0.09543728311033288
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_right",
+      "minimumInteriorClearanceMm": 0.09407383940004714
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.2371389797206073
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.23726291259658258
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_left",
+      "minimumInteriorClearanceMm": 0.08852239195355843
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_right",
+      "minimumInteriorClearanceMm": 0.08826810921992406
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.04172383038269655
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.04290285153146045
+    },
+    {
+      "id": "artery.anterior.precentral_left",
+      "minimumInteriorClearanceMm": 0.09701007551408286
+    },
+    {
+      "id": "artery.anterior.precentral_right",
+      "minimumInteriorClearanceMm": 0.09634772734017208
+    },
+    {
+      "id": "artery.anterior.precuneal_left",
+      "minimumInteriorClearanceMm": 0.05740263318152479
+    },
+    {
+      "id": "artery.anterior.precuneal_right",
+      "minimumInteriorClearanceMm": 0.05676393398826383
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_left",
+      "minimumInteriorClearanceMm": 0.23726564088244836
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_right",
+      "minimumInteriorClearanceMm": 0.23708691046797667
+    },
+    {
+      "id": "artery.anterior.prefrontal_left",
+      "minimumInteriorClearanceMm": 0.09180047479303645
+    },
+    {
+      "id": "artery.anterior.prefrontal_right",
+      "minimumInteriorClearanceMm": 0.09185010107059145
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_left",
+      "minimumInteriorClearanceMm": 0.03055667411044674
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_right",
+      "minimumInteriorClearanceMm": 0.027550212386205888
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_left",
+      "minimumInteriorClearanceMm": 0.06455397807573675
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_right",
+      "minimumInteriorClearanceMm": 0.06370812603262568
+    }
+  ],
+  "limitations": [
+    "Potential anastomotic channels retain their separate catalogue classification and original geometry.",
+    "Closed DSA isolation proxies are separate from the fused display and export surface.",
+    "Other vascular territories are outside this fusion."
+  ]
+}

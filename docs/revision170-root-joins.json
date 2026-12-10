@@ -1,0 +1,920 @@
+[
+  {
+    "id": "artery.anterior.posterior_communicating_left",
+    "parent": "artery.anterior.internal_carotid_left.segment.posterior-communicating",
+    "overlapMm3": 0.00044541488995757155,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.anterior.posterior_communicating_right",
+    "parent": "artery.anterior.internal_carotid_right.segment.posterior-communicating",
+    "overlapMm3": 0.0008558616324876507,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.anterior_thalamoperforating_branch.left",
+    "parent": "artery.anterior.posterior_communicating_left",
+    "overlapMm3": 0.008402215332713205,
+    "rootExtensionMm": 0.5576125160384529
+  },
+  {
+    "id": "artery.amendment.anterior_thalamoperforating_branch.right",
+    "parent": "artery.anterior.posterior_communicating_right",
+    "overlapMm3": 0.003358285684852147,
+    "rootExtensionMm": 0.40852522484055886
+  },
+  {
+    "id": "artery.amendment.tuberothalamic_artery.left",
+    "parent": "artery.anterior.posterior_communicating_left",
+    "overlapMm3": 0.024205643059759176,
+    "rootExtensionMm": 0.6391532074246978
+  },
+  {
+    "id": "artery.amendment.tuberothalamic_artery.right",
+    "parent": "artery.anterior.posterior_communicating_right",
+    "overlapMm3": 0.02232532720707154,
+    "rootExtensionMm": 0.6326613372200622
+  },
+  {
+    "id": "artery.posterior.pcom_perforator_left",
+    "parent": "artery.anterior.posterior_communicating_left",
+    "overlapMm3": 0.013411057524612472,
+    "rootExtensionMm": 0.7549516222668999
+  },
+  {
+    "id": "artery.posterior.pcom_perforator_right",
+    "parent": "artery.anterior.posterior_communicating_right",
+    "overlapMm3": 0.01379357636989907,
+    "rootExtensionMm": 0.7792176431456798
+  },
+  {
+    "id": "artery.posterior.vertebral_left.segment.v2",
+    "parent": "artery.posterior.vertebral_left.segment.v1",
+    "overlapMm3": 1.821008199052745,
+    "rootExtensionMm": 2.392046389678229
+  },
+  {
+    "id": "artery.posterior.vertebral_right.segment.v2",
+    "parent": "artery.posterior.vertebral_right.segment.v1",
+    "overlapMm3": 0.21444421766562352,
+    "rootExtensionMm": 1.0414592786446382
+  },
+  {
+    "id": "artery.amendment.va_anterior_meningeal.left",
+    "parent": "artery.posterior.vertebral_left.segment.v2",
+    "overlapMm3": 3.0520272126572957e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.va_anterior_meningeal.right",
+    "parent": "artery.posterior.vertebral_right.segment.v2",
+    "overlapMm3": 1.5979841897752485e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.va_muscular_c2_left",
+    "parent": "artery.posterior.vertebral_left.segment.v2",
+    "overlapMm3": 2.854748678852821e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.va_muscular_c2_right",
+    "parent": "artery.posterior.vertebral_right.segment.v2",
+    "overlapMm3": 9.297096489679007e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.va_odontoid_contribution_left",
+    "parent": "artery.posterior.vertebral_left.segment.v2",
+    "overlapMm3": 2.5985636890893302e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.va_odontoid_contribution_right",
+    "parent": "artery.posterior.vertebral_right.segment.v2",
+    "overlapMm3": 4.404141681979514e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.vertebral_left.segment.v3",
+    "parent": "artery.posterior.vertebral_left.segment.v2",
+    "overlapMm3": 2.774504660116746,
+    "rootExtensionMm": 2.422152358572124
+  },
+  {
+    "id": "artery.posterior.vertebral_right.segment.v3",
+    "parent": "artery.posterior.vertebral_right.segment.v2",
+    "overlapMm3": 2.620039470624043,
+    "rootExtensionMm": 2.2528673324264945
+  },
+  {
+    "id": "artery.posterior.posterior_meningeal_va_left",
+    "parent": "artery.posterior.vertebral_left.segment.v3",
+    "overlapMm3": 0.14880335908226575,
+    "rootExtensionMm": 1.4297601201337902
+  },
+  {
+    "id": "artery.posterior.posterior_meningeal_va_right",
+    "parent": "artery.posterior.vertebral_right.segment.v3",
+    "overlapMm3": 0.2953224189811945,
+    "rootExtensionMm": 1.7829814591406359
+  },
+  {
+    "id": "artery.posterior.va_muscular_c1_left",
+    "parent": "artery.posterior.vertebral_left.segment.v3",
+    "overlapMm3": 0.0006482801547712622,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.va_muscular_c1_right",
+    "parent": "artery.posterior.vertebral_right.segment.v3",
+    "overlapMm3": 0.0004781385658296906,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.vertebral_left.segment.v4",
+    "parent": "artery.posterior.vertebral_left.segment.v3",
+    "overlapMm3": 0.43626596705887705,
+    "rootExtensionMm": 1.2177235597630531
+  },
+  {
+    "id": "artery.posterior.vertebral_right.segment.v4",
+    "parent": "artery.posterior.vertebral_right.segment.v3",
+    "overlapMm3": 0.8223207125911204,
+    "rootExtensionMm": 2.106879817946201
+  },
+  {
+    "id": "artery.amendment.va_medullary_perforator_1.left",
+    "parent": "artery.posterior.vertebral_left.segment.v4",
+    "overlapMm3": 0.04050335857821202,
+    "rootExtensionMm": 1.7384402361951448
+  },
+  {
+    "id": "artery.amendment.va_medullary_perforator_1.right",
+    "parent": "artery.posterior.vertebral_right.segment.v4",
+    "overlapMm3": 0.03903978374652742,
+    "rootExtensionMm": 1.6711495250010384
+  },
+  {
+    "id": "artery.amendment.va_medullary_perforator_2.left",
+    "parent": "artery.posterior.vertebral_left.segment.v4",
+    "overlapMm3": 0.033957189719776876,
+    "rootExtensionMm": 1.7055441922990473
+  },
+  {
+    "id": "artery.amendment.va_medullary_perforator_2.right",
+    "parent": "artery.posterior.vertebral_right.segment.v4",
+    "overlapMm3": 0.025759092718460178,
+    "rootExtensionMm": 1.7395698897880885
+  },
+  {
+    "id": "artery.posterior.anterior_spinal_root_left",
+    "parent": "artery.posterior.vertebral_left.segment.v4",
+    "overlapMm3": 0.17502853445252226,
+    "rootExtensionMm": 1.568400650836183
+  },
+  {
+    "id": "artery.posterior.anterior_spinal_root_right",
+    "parent": "artery.posterior.vertebral_right.segment.v4",
+    "overlapMm3": 0.08675738083640197,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.basilar",
+    "parent": "artery.posterior.vertebral_right.segment.v4",
+    "overlapMm3": 0.0017921235588616192,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_left.segment.p1",
+    "parent": "artery.posterior.vertebral_left.segment.v4",
+    "overlapMm3": 0.11737557076238159,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_right.segment.p1",
+    "parent": "artery.posterior.vertebral_right.segment.v4",
+    "overlapMm3": 0.0015432060038999605,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.pontine_long_circumflex.left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.08435565208417826,
+    "rootExtensionMm": 1.9450118029789367
+  },
+  {
+    "id": "artery.amendment.pontine_long_circumflex.right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.0971544232895677,
+    "rootExtensionMm": 1.9444005860444225
+  },
+  {
+    "id": "artery.amendment.pontine_median_perforator.midline",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.02567718778408864,
+    "rootExtensionMm": 1.4709162113269407
+  },
+  {
+    "id": "artery.amendment.pontine_short_circumflex.left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.08069168148353859,
+    "rootExtensionMm": 1.9549580380809082
+  },
+  {
+    "id": "artery.amendment.pontine_short_circumflex.right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.07298380722607473,
+    "rootExtensionMm": 1.7920858938375883
+  },
+  {
+    "id": "artery.posterior.aica_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 1.4440036261329003,
+    "rootExtensionMm": 1.90819307449948
+  },
+  {
+    "id": "artery.posterior.aica_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 1.7545441558348678,
+    "rootExtensionMm": 1.9107052961199993
+  },
+  {
+    "id": "artery.posterior.anterior_spinal",
+    "parent": "artery.posterior.anterior_spinal_root_right",
+    "overlapMm3": 0.025193904128828874,
+    "rootExtensionMm": 0.674978651177945
+  },
+  {
+    "id": "artery.posterior.pca_p1_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.20413330757864678,
+    "rootExtensionMm": 0.8874551225143724
+  },
+  {
+    "id": "artery.posterior.pca_p1_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.6086008127121457,
+    "rootExtensionMm": 1.6172236638243045
+  },
+  {
+    "id": "artery.posterior.pica_left.segment.p2",
+    "parent": "artery.posterior.pica_left.segment.p1",
+    "overlapMm3": 0.0029062938063381797,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_right.segment.p2",
+    "parent": "artery.posterior.pica_right.segment.p1",
+    "overlapMm3": 0.00017269929541260674,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pontine_circumferential_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.03127844925686558,
+    "rootExtensionMm": 2.026825477436178
+  },
+  {
+    "id": "artery.posterior.pontine_circumferential_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.07067443587254033,
+    "rootExtensionMm": 1.8809124102461672
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_1_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.024695021458445123,
+    "rootExtensionMm": 1.7670710560013991
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_1_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.03733673832483048,
+    "rootExtensionMm": 1.8070270759864997
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_2_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.023326848892389687,
+    "rootExtensionMm": 1.5849489317462238
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_2_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.028882505870840142,
+    "rootExtensionMm": 1.6370634098493644
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_3_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.028754940437160505,
+    "rootExtensionMm": 1.900917621617408
+  },
+  {
+    "id": "artery.posterior.pontine_paramedian_3_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.030466101954614928,
+    "rootExtensionMm": 1.9263045466378619
+  },
+  {
+    "id": "artery.posterior.sca_left",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 7.839309966755317e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_right",
+    "parent": "artery.posterior.basilar",
+    "overlapMm3": 0.00030328593556536306,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.aica_subarcuate.left",
+    "parent": "artery.posterior.aica_left",
+    "overlapMm3": 0.055111455983679496,
+    "rootExtensionMm": 1.2126921229858592
+  },
+  {
+    "id": "artery.amendment.aica_subarcuate.right",
+    "parent": "artery.posterior.aica_right",
+    "overlapMm3": 0.0016027088667776705,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.pca_long_circumflex.left",
+    "parent": "artery.posterior.pca_p1_left",
+    "overlapMm3": 0.049388793393477674,
+    "rootExtensionMm": 1.1350223846158107
+  },
+  {
+    "id": "artery.amendment.pca_long_circumflex.right",
+    "parent": "artery.posterior.pca_p1_right",
+    "overlapMm3": 0.011458558260797756,
+    "rootExtensionMm": 2.013705605903737
+  },
+  {
+    "id": "artery.amendment.pca_short_circumflex.left",
+    "parent": "artery.posterior.pca_p1_left",
+    "overlapMm3": 0.005678620525038449,
+    "rootExtensionMm": 1.21025273547563
+  },
+  {
+    "id": "artery.amendment.pca_short_circumflex.right",
+    "parent": "artery.posterior.pca_p1_right",
+    "overlapMm3": 0.0008694669270385143,
+    "rootExtensionMm": 2.4795169503449963
+  },
+  {
+    "id": "artery.amendment.sca_proximal_perforator.left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 0.020160786424614673,
+    "rootExtensionMm": 0.959780958500638
+  },
+  {
+    "id": "artery.amendment.sca_proximal_perforator.right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 4.342709770248328e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.sca_tectal_branch.left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 0.0007494958948562518,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.sca_tectal_branch.right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 0.0009988040793461866,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.wollschlaeger_and_wollschlaeger_artery.left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 0.000884499566106591,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.wollschlaeger_and_wollschlaeger_artery.right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 1.184335611362256e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.aica_caudal_branch_left",
+    "parent": "artery.posterior.aica_left",
+    "overlapMm3": 0.11302280113589044,
+    "rootExtensionMm": 0.9363117437931701
+  },
+  {
+    "id": "artery.posterior.aica_caudal_branch_right",
+    "parent": "artery.posterior.aica_right",
+    "overlapMm3": 0.00013043670297898814,
+    "rootExtensionMm": 0.36928585226082733
+  },
+  {
+    "id": "artery.posterior.aica_rostral_branch_left",
+    "parent": "artery.posterior.aica_left",
+    "overlapMm3": 0.056170995329499325,
+    "rootExtensionMm": 0.9850316242832038
+  },
+  {
+    "id": "artery.posterior.aica_rostral_branch_right",
+    "parent": "artery.posterior.aica_right",
+    "overlapMm3": 0.009810588129903878,
+    "rootExtensionMm": 0.7744342657333859
+  },
+  {
+    "id": "artery.posterior.labyrinthine_left",
+    "parent": "artery.posterior.aica_left",
+    "overlapMm3": 0.058786598104619586,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.labyrinthine_right",
+    "parent": "artery.posterior.aica_right",
+    "overlapMm3": 0.061250821610129486,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_p2_p3_left",
+    "parent": "artery.posterior.pca_p1_left",
+    "overlapMm3": 1.3993368985722832e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_p2_p3_right",
+    "parent": "artery.posterior.pca_p1_right",
+    "overlapMm3": 1.0650614959778823e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_left.segment.p3",
+    "parent": "artery.posterior.pica_left.segment.p2",
+    "overlapMm3": 0.014452855690558881,
+    "rootExtensionMm": 4.489085170524392e-07
+  },
+  {
+    "id": "artery.posterior.pica_medullary_perforator_left",
+    "parent": "artery.posterior.pica_left.segment.p2",
+    "overlapMm3": 0.039743693087178456,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_medullary_perforator_right",
+    "parent": "artery.posterior.pica_right.segment.p2",
+    "overlapMm3": 0.06189134552436087,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_right.segment.p3",
+    "parent": "artery.posterior.pica_right.segment.p2",
+    "overlapMm3": 1.9723935615960982e-05,
+    "rootExtensionMm": 1.432144669219779e-14
+  },
+  {
+    "id": "artery.posterior.posterior_spinal_left",
+    "parent": "artery.posterior.pica_left.segment.p2",
+    "overlapMm3": 0.04199877325011845,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.posterior_spinal_right",
+    "parent": "artery.posterior.pica_right.segment.p2",
+    "overlapMm3": 0.06994819568027777,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_lateral_hemispheric_left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 0.19307606601058486,
+    "rootExtensionMm": 0.762556856291682
+  },
+  {
+    "id": "artery.posterior.sca_lateral_hemispheric_right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 0.2066973607802271,
+    "rootExtensionMm": 0.774067531944684
+  },
+  {
+    "id": "artery.posterior.sca_medial_hemispheric_left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 2.3608712802355052e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_medial_hemispheric_right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 0.026188176214629582,
+    "rootExtensionMm": 0.5633629064040377
+  },
+  {
+    "id": "artery.posterior.sca_vermian_left",
+    "parent": "artery.posterior.sca_left",
+    "overlapMm3": 0.0058808781036488785,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_vermian_right",
+    "parent": "artery.posterior.sca_right",
+    "overlapMm3": 0.0016017054098649208,
+    "rootExtensionMm": 0.4195934500036917
+  },
+  {
+    "id": "artery.posterior.thalamoperforator_1_left",
+    "parent": "artery.posterior.pca_p1_left",
+    "overlapMm3": 0.037146126991268534,
+    "rootExtensionMm": 1.4091942574343708
+  },
+  {
+    "id": "artery.posterior.thalamoperforator_1_right",
+    "parent": "artery.posterior.pca_p1_right",
+    "overlapMm3": 0.03608004315722709,
+    "rootExtensionMm": 1.226918746183018
+  },
+  {
+    "id": "artery.posterior.thalamoperforator_2_left",
+    "parent": "artery.posterior.pca_p1_left",
+    "overlapMm3": 0.03408792420834594,
+    "rootExtensionMm": 1.5768288177716818
+  },
+  {
+    "id": "artery.posterior.thalamoperforator_2_right",
+    "parent": "artery.posterior.pca_p1_right",
+    "overlapMm3": 0.028215703342494815,
+    "rootExtensionMm": 1.4328141105891188
+  },
+  {
+    "id": "artery.amendment.aica_fourth_ventricular_choroidal.left",
+    "parent": "artery.posterior.aica_rostral_branch_left",
+    "overlapMm3": 0.0002012772760793495,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.aica_fourth_ventricular_choroidal.right",
+    "parent": "artery.posterior.aica_rostral_branch_right",
+    "overlapMm3": 0.00015012081034750417,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.anterior_vestibular.left",
+    "parent": "artery.posterior.labyrinthine_left",
+    "overlapMm3": 0.0006288616714923107,
+    "rootExtensionMm": 0.47247120346104593
+  },
+  {
+    "id": "artery.amendment.anterior_vestibular.right",
+    "parent": "artery.posterior.labyrinthine_right",
+    "overlapMm3": 0.0005781543645434722,
+    "rootExtensionMm": 0.4878133907508198
+  },
+  {
+    "id": "artery.amendment.common_cochlear.left",
+    "parent": "artery.posterior.labyrinthine_left",
+    "overlapMm3": 6.734324574288127e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.common_cochlear.right",
+    "parent": "artery.posterior.labyrinthine_right",
+    "overlapMm3": 0.0002490669430355875,
+    "rootExtensionMm": 0.3218033348319969
+  },
+  {
+    "id": "artery.amendment.davidoff_and_schechter_artery.left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.004637651600014168,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.davidoff_and_schechter_artery.right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.004880098349032465,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.pca_collicular.left",
+    "parent": "artery.amendment.pca_long_circumflex.left",
+    "overlapMm3": 0.002542162518028695,
+    "rootExtensionMm": 0.1431461238652869
+  },
+  {
+    "id": "artery.amendment.pca_collicular.right",
+    "parent": "artery.amendment.pca_long_circumflex.right",
+    "overlapMm3": 0.0023694713418370493,
+    "rootExtensionMm": 0.14017267901280725
+  },
+  {
+    "id": "artery.posterior.lateral_posterior_choroidal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.13632612043322107,
+    "rootExtensionMm": 1.0717210975038216
+  },
+  {
+    "id": "artery.posterior.lateral_posterior_choroidal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 2.6931624124467386e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.medial_posterior_choroidal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 1.4111301583806963e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.medial_posterior_choroidal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.0001467920631602061,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_anterior_inferior_temporal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.002752108986846102,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_anterior_inferior_temporal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.010285862210003039,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_calcarine_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.07850283756003731,
+    "rootExtensionMm": 0.6562291328869612
+  },
+  {
+    "id": "artery.posterior.pca_calcarine_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.09530078151683585,
+    "rootExtensionMm": 0.989314475183794
+  },
+  {
+    "id": "artery.posterior.pca_hippocampal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.04946130506723585,
+    "rootExtensionMm": 1.4012824259217036
+  },
+  {
+    "id": "artery.posterior.pca_hippocampal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.0633347623285759,
+    "rootExtensionMm": 1.3774928768220238
+  },
+  {
+    "id": "artery.posterior.pca_middle_inferior_temporal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.010207387485161104,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_middle_inferior_temporal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.0036447770731480554,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_parieto_occipital_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.12561150585827519,
+    "rootExtensionMm": 0.5059821875840333
+  },
+  {
+    "id": "artery.posterior.pca_parieto_occipital_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.07614140614079071,
+    "rootExtensionMm": 0.19194452887177893
+  },
+  {
+    "id": "artery.posterior.pca_posterior_inferior_temporal_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.5579874764216622,
+    "rootExtensionMm": 1.0134990655861802
+  },
+  {
+    "id": "artery.posterior.pca_posterior_inferior_temporal_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.468710077938564,
+    "rootExtensionMm": 1.0021902594666254
+  },
+  {
+    "id": "artery.posterior.pca_splenial_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 1.8955475826296144e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_splenial_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 7.758712156506464e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.peduncular_perforator_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.018632036279673227,
+    "rootExtensionMm": 1.2439761197151733
+  },
+  {
+    "id": "artery.posterior.peduncular_perforator_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.0157470568971268,
+    "rootExtensionMm": 1.0869498680397298
+  },
+  {
+    "id": "artery.posterior.pica_left.segment.p4",
+    "parent": "artery.posterior.pica_left.segment.p3",
+    "overlapMm3": 0.02649201322431263,
+    "rootExtensionMm": 1.4212589332811784e-14
+  },
+  {
+    "id": "artery.posterior.pica_right.segment.p4",
+    "parent": "artery.posterior.pica_right.segment.p3",
+    "overlapMm3": 1.0020709333895673e-05,
+    "rootExtensionMm": 1.4210854715202004e-14
+  },
+  {
+    "id": "artery.posterior.pica_tonsillar_left",
+    "parent": "artery.posterior.pica_left.segment.p3",
+    "overlapMm3": 2.861042841291389e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_tonsillar_right",
+    "parent": "artery.posterior.pica_right.segment.p3",
+    "overlapMm3": 1.3832782631097508e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_caudal_hemispheric_left",
+    "parent": "artery.posterior.sca_lateral_hemispheric_left",
+    "overlapMm3": 0.08908169503512377,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_caudal_hemispheric_right",
+    "parent": "artery.posterior.sca_lateral_hemispheric_right",
+    "overlapMm3": 4.59276405522978e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_rostral_hemispheric_left",
+    "parent": "artery.posterior.sca_medial_hemispheric_left",
+    "overlapMm3": 7.164804871185843e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.sca_rostral_hemispheric_right",
+    "parent": "artery.posterior.sca_medial_hemispheric_right",
+    "overlapMm3": 2.657671351242407e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.thalamogeniculate_left",
+    "parent": "artery.posterior.pca_p2_p3_left",
+    "overlapMm3": 0.0362675137790303,
+    "rootExtensionMm": 1.174542680429307
+  },
+  {
+    "id": "artery.posterior.thalamogeniculate_right",
+    "parent": "artery.posterior.pca_p2_p3_right",
+    "overlapMm3": 0.03226557642842497,
+    "rootExtensionMm": 1.0677365632884834
+  },
+  {
+    "id": "artery.amendment.lateral_posterior_choroidal_plexal_representative.left",
+    "parent": "artery.posterior.lateral_posterior_choroidal_left",
+    "overlapMm3": 4.203690781795639e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.amendment.lateral_posterior_choroidal_plexal_representative.right",
+    "parent": "artery.posterior.lateral_posterior_choroidal_right",
+    "overlapMm3": 0.0004886107451308629,
+    "rootExtensionMm": 0.3313111052597769
+  },
+  {
+    "id": "artery.amendment.medial_posterior_choroidal_plexal_representative.left",
+    "parent": "artery.posterior.medial_posterior_choroidal_left",
+    "overlapMm3": 0.001534642040552888,
+    "rootExtensionMm": 0.3250145446764626
+  },
+  {
+    "id": "artery.amendment.medial_posterior_choroidal_plexal_representative.right",
+    "parent": "artery.posterior.medial_posterior_choroidal_right",
+    "overlapMm3": 0.0010580965546099915,
+    "rootExtensionMm": 0.3253289029919731
+  },
+  {
+    "id": "artery.posterior.calcarine_inferior_cortical_left",
+    "parent": "artery.posterior.pca_calcarine_left",
+    "overlapMm3": 0.0691390694630984,
+    "rootExtensionMm": 0.6249144573851533
+  },
+  {
+    "id": "artery.posterior.calcarine_inferior_cortical_right",
+    "parent": "artery.posterior.pca_calcarine_right",
+    "overlapMm3": 0.07263247575523736,
+    "rootExtensionMm": 0.5727859653132651
+  },
+  {
+    "id": "artery.posterior.calcarine_superior_cortical_left",
+    "parent": "artery.posterior.pca_calcarine_left",
+    "overlapMm3": 2.5537620352981284e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.calcarine_superior_cortical_right",
+    "parent": "artery.posterior.pca_calcarine_right",
+    "overlapMm3": 9.900750508465556e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.parieto_occipital_cuneal_left",
+    "parent": "artery.posterior.pca_parieto_occipital_left",
+    "overlapMm3": 3.0041732602518467e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.parieto_occipital_cuneal_right",
+    "parent": "artery.posterior.pca_parieto_occipital_right",
+    "overlapMm3": 6.5312358538891345e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_lateral_occipital_left",
+    "parent": "artery.posterior.pca_posterior_inferior_temporal_left",
+    "overlapMm3": 1.1945693403762094e-05,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pca_lateral_occipital_right",
+    "parent": "artery.posterior.pca_posterior_inferior_temporal_right",
+    "overlapMm3": 0.052683875135650725,
+    "rootExtensionMm": 0.2552045947928358
+  },
+  {
+    "id": "artery.posterior.pica_choroidal_left",
+    "parent": "artery.posterior.pica_left.segment.p4",
+    "overlapMm3": 0.04633281918308758,
+    "rootExtensionMm": 0.07337348030039738
+  },
+  {
+    "id": "artery.posterior.pica_choroidal_right",
+    "parent": "artery.posterior.pica_right.segment.p4",
+    "overlapMm3": 1.2136883475862502e-06,
+    "rootExtensionMm": 0
+  },
+  {
+    "id": "artery.posterior.pica_left.segment.p5",
+    "parent": "artery.posterior.pica_left.segment.p4",
+    "overlapMm3": 0.011890139073152525,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_right.segment.p5",
+    "parent": "artery.posterior.pica_right.segment.p4",
+    "overlapMm3": 0.005739562989745738,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_hemispheric_left",
+    "parent": "artery.posterior.pica_left.segment.p5",
+    "overlapMm3": 0.07631883903521919,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_hemispheric_right",
+    "parent": "artery.posterior.pica_right.segment.p5",
+    "overlapMm3": 0.07237658145651023,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_vermian_left",
+    "parent": "artery.posterior.pica_left.segment.p5",
+    "overlapMm3": 0.05876354990041342,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_vermian_right",
+    "parent": "artery.posterior.pica_right.segment.p5",
+    "overlapMm3": 0.05347092601673977,
+    "rootExtensionMm": 0.0
+  },
+  {
+    "id": "artery.posterior.pica_lateral_hemispheric_left",
+    "parent": "artery.posterior.pica_hemispheric_left",
+    "overlapMm3": 0.05663780930983777,
+    "rootExtensionMm": 0.006303971998871813
+  },
+  {
+    "id": "artery.posterior.pica_lateral_hemispheric_right",
+    "parent": "artery.posterior.pica_hemispheric_right",
+    "overlapMm3": 0.062457051724137874,
+    "rootExtensionMm": 0.0012806613391196826
+  }
+]

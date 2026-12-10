@@ -2,7 +2,7 @@
 from pathlib import Path
 import sys,json,hashlib
 import numpy as np
-from scipy.interpolate import splprep,splev
+from scipy.interpolate import splprep,splev,CubicSpline
 from scipy.ndimage import gaussian_filter1d
 from scipy.spatial import cKDTree
 A=Path(__file__).resolve().parents[1];B=A.parent/'inr-anatomy-atlas-v0.9.160';sys.path.insert(0,str(A/'tools/foramina'))
@@ -20,19 +20,25 @@ for i,r in rr.items():
     delta=old[0 if j==0 else -1]-q[0 if j==0 else -1];u=np.linspace(0,1,len(q));q+=((1-u) if j==0 else u)[:,None]*delta
  if 'mca_m1_' in i:
   delta=old[0]-q[0];u=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()];q+=np.clip(1-u/5,0,1)[:,None]*delta
- # Smooth source-derived small-course noise; approved parent course remains close.
+ # Smooth in physical millimetres, then fit sparse C2 anchors.
  keep=np.r_[True,np.linalg.norm(np.diff(q,axis=0),axis=1)>1e-6];q=q[keep]
- if not r['mainFramework']:
-  ends=q[[0,-1]].copy();q=gaussian_filter1d(q,sigma=max(2,len(q)/35),axis=0,mode='nearest');q[0]=ends[0];q[-1]=ends[1]
- u=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()];u/=u[-1];tck,_=splprep(q.T,u=u,s=.02 if r['mainFramework'] else 2.,k=min(3,len(q)-1));count=max(35,int(np.linalg.norm(np.diff(q,axis=0),axis=1).sum()/.35));q=np.array(splev(np.linspace(0,1,count),tck)).T
- delta=q-centre;d=np.linalg.norm(delta,axis=1);cap=np.min(limits[tree.query(delta/d[:,None],k=3)[1]],axis=1)-radius-1.;q=centre+delta*np.minimum(1,cap/d)[:,None]
+ arc=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()];length=arc[-1];u=np.linspace(0,length,max(80,int(length/.25)));q=np.column_stack([np.interp(u,arc,q[:,k]) for k in range(3)])
+ ends=q[[0,-1]].copy();q=gaussian_filter1d(q,sigma=(1.4 if r['mainFramework'] else 2.3)/max(u[1]-u[0],.01),axis=0,mode='nearest');q[0]=ends[0];q[-1]=ends[1]
+ step=4.5 if r['mainFramework'] else 5.5;v=np.linspace(0,1,max(6,int(length/step)+1));anchors=np.column_stack([np.interp(v,np.linspace(0,1,len(q)),q[:,k]) for k in range(3)])
+ delta=anchors-centre;d=np.linalg.norm(delta,axis=1);cap=np.min(limits[tree.query(delta/d[:,None],k=6)[1]],axis=1)-radius-2.;anchors=centre+delta*np.minimum(1,cap/d)[:,None]
+ q=CubicSpline(v,anchors,bc_type='natural')(np.linspace(0,1,max(60,int(length/.22))))
  new[i]=q
+# Local separation of the central/anterior parietal pair in the right lateral view.
+for sid,posterior in [('artery.anterior.central_right',-.7),('artery.anterior.anterior_parietal_right',2.3)]:
+ q=new[sid];arc=np.r_[0,np.linalg.norm(np.diff(q,axis=0),axis=1).cumsum()]
+ window=np.exp(-.5*((q[:,2]-121)/8.)**2)*(np.clip(arc/7,0,1)**2*(3-2*np.clip(arc/7,0,1)))
+ q[:,1]-=posterior*window;new[sid]=q
 # Reattach each daughter to the final parent curve, with a short smooth blend.
 for _ in range(3):
  for i,r in rr.items():
   parent=r['physicalParent']
   if parent in new and not r['potential']:
-   p=new[i];target=new[parent][cKDTree(new[parent]).query(p[0])[1]];u=np.r_[0,np.linalg.norm(np.diff(p,axis=0),axis=1).cumsum()];delta=target-p[0];new[i]=p+np.clip(1-u/3,0,1)[:,None]*delta
+   p=new[i];target=new[parent][cKDTree(new[parent]).query(p[0])[1]];u=np.r_[0,np.linalg.norm(np.diff(p,axis=0),axis=1).cumsum()];delta=target-p[0];new[i]=p+(1-(np.clip(u/5,0,1)**2*(3-2*np.clip(u/5,0,1))))[:,None]*delta
 for i,r in rr.items():
  if not r['potential']:continue
  old=np.array(r['originalPoints']);old[:,1]*=-1
@@ -47,7 +53,16 @@ for i,q in new.items():
  r=rr[i];s=rows[i];radius=radii[i];n=len(q);t=np.gradient(q,axis=0);t/=np.linalg.norm(t,axis=1)[:,None];a=np.zeros_like(t);a[0]=np.cross(t[0],[0,0,1] if abs(t[0,2])<.9 else [1,0,0]);a[0]/=np.linalg.norm(a[0])
  for k in range(1,n):
   v=a[k-1]-t[k]*np.dot(a[k-1],t[k]);a[k]=v/np.linalg.norm(v)
- b=np.cross(t,a);sides=12 if radius<.3 else 20;ang=np.arange(sides)*2*np.pi/sides;profile=radius*(1-.25*np.linspace(0,1,n));p=(q[:,None,:]+profile[:,None,None]*(a[:,None,:]*np.cos(ang)[None,:,None]+b[:,None,:]*np.sin(ang)[None,:,None])).reshape(-1,3);f=[]
+ b=np.cross(t,a);sides=12 if radius<.3 else 20;ang=np.arange(sides)*2*np.pi/sides;u=np.linspace(0,1,n)
+ children=[j for j in rr if rr[j]['physicalParent']==i and not rr[j]['potential']]
+ at_connection=any(i in x['connection']['endpoints'] for x in rr.values() if x['potential'])
+ ratio=.72 if children or at_connection or r['potential'] else .12
+ profile=radius*(1-(1-ratio)*(u*u*(3-2*u)))
+ if children:
+  ats=[int(cKDTree(q).query(new[j][0])[1])/(n-1) for j in children];last=max(ats)
+  if last<.85 and not at_connection:
+   tail=np.clip((u-last)/(1-last),0,1);profile*=1-.80*tail*tail*(3-2*tail)
+ p=(q[:,None,:]+profile[:,None,None]*(a[:,None,:]*np.cos(ang)[None,:,None]+b[:,None,:]*np.sin(ang)[None,:,None])).reshape(-1,3);f=[]
  for k in range(n-1):
   for j in range(sides):
    x=k*sides+j;y=k*sides+(j+1)%sides;f.extend([[x,y,y+sides],[x,y+sides,x+sides]])
@@ -57,9 +72,9 @@ for i,q in new.items():
  if vol<0:f=f[:,[0,2,1]];vol=-vol
  glbs[s['asset']['file']].replace(s['asset']['node'],p,f)
  if i in surface['entries']:surface['entries'][i]={'vertexCount':len(p),'extra':[],'reverse':False,'flips':[],'removed':[],'caps':[],'faces':len(f),'volumeMm3':float(vol)}
- c=s['vesselCourse'];c['radiusPolicy']='reconstruct-illustrative-tube';c['reviewStatus']='requires-anatomical-target' if c.get('missingTargets') else 'requires-anatomical-review';c['fitting']={'radiusProfile':{'method':'Illustrative circular profile from baseline wall-to-guide distances; deliberate 0.5 lenticulostriate diameter multiplier; smooth distal taper','node':i,'measuredPatientProfile':False,'tubeRadiusP05MedianP95':np.percentile(profile,[5,50,95]).tolist()},'mca161':{'brainIntersections':'accepted for approximate regional fit','source':'complete course scaffold version 3','externalConnections':'MCA ends follow revised parents; external endpoints retained'}};c['meshQuality']={'watertightScope':'individual branch exterior','parentJoinType':'overlapping exteriors'}
+ c=s['vesselCourse'];c['radiusPolicy']='reconstruct-illustrative-tube';c['reviewStatus']='requires-anatomical-target' if c.get('missingTargets') else 'requires-anatomical-review';c['fitting']={'radiusProfile':{'method':'Illustrative circular profile from baseline wall-to-guide distances; deliberate 0.5 lenticulostriate diameter multiplier; smooth distal taper','node':i,'measuredPatientProfile':False,'tubeRadiusP05MedianP95':np.percentile(profile,[5,50,95]).tolist()},'mca162':{'brainIntersections':'accepted for approximate regional fit','source':'complete course scaffold version 3','externalConnections':'MCA ends follow revised parents; external endpoints retained'}};c['meshQuality']={'watertightScope':'individual branch exterior','parentJoinType':'overlapping exteriors'}
  if not r['potential']:s['flowCourseGuide']={'geometrySha256':'pending','points':q.tolist()}
- report.append({'id':i,'vertices':len(p),'faces':len(f),'radiusMm':radius})
+ report.append({'id':i,'vertices':len(p),'faces':len(f),'radiusMm':radius,'distalRadiusRatio':float(profile[-1]/profile[0]),'maxTurnDegrees':float(np.degrees(np.arccos(np.clip((t[:-1]*t[1:]).sum(1),-1,1))).max())})
 for file,g in glbs.items():
  h=g.save();surface['sourceHashes'][file]=h;surface.setdefault('assetRevisions',{})[file]=h[:20];actual=Glb(A/'public/anatomy'/file)
  for s in rows.values():
@@ -67,4 +82,4 @@ for file,g in glbs.items():
   if s.get('vesselCourse'):s['vesselCourse']['geometrySha256']=h
   if s['id'] in new and s.get('flowCourseGuide'):
    p,f,_=actual.mesh(s['asset']['node']);s['flowCourseGuide']['geometrySha256']=hashlib.sha256(np.asarray(p,'<f4').tobytes()+np.asarray(f,'<u4').tobytes()).hexdigest()
-M['release']='0.9.161';(A/'anatomy/generated/complete_manifest.json').write_text(json.dumps(M,indent=2));(A/'public/anatomy/dsa-surfaces.json').write_text(json.dumps(surface));v=json.loads((B/'public/anatomy/vessel-courses.json').read_text());v['release']='0.9.161';v['courses']=[s['vesselCourse'] for s in M['structures'] if s.get('vesselCourse')];(A/'public/anatomy/vessel-courses.json').write_text(json.dumps(v));(A/'docs/revision161-mca.json').write_text(json.dumps({'release':'0.9.161','method':'Smooth individual capped tubes with overlapping exterior junctions','MCAparts':70,'connectionParts':8,'changed':report,'ACAmeshChanges':0},indent=2));print('Saved smooth MCA meshes',len(new),flush=True)
+M['release']='0.9.162';(A/'anatomy/generated/complete_manifest.json').write_text(json.dumps(M,indent=2));(A/'public/anatomy/dsa-surfaces.json').write_text(json.dumps(surface));v=json.loads((B/'public/anatomy/vessel-courses.json').read_text());v['release']='0.9.162';v['courses']=[s['vesselCourse'] for s in M['structures'] if s.get('vesselCourse')];(A/'public/anatomy/vessel-courses.json').write_text(json.dumps(v));(A/'docs/revision162-mca.json').write_text(json.dumps({'release':'0.9.162','method':'Smooth individual capped tubes with overlapping exterior junctions','MCAparts':70,'connectionParts':8,'changed':report,'ACAmeshChanges':0},indent=2));print('Saved smooth MCA meshes',len(new),flush=True)

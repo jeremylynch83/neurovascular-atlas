@@ -1,0 +1,152 @@
+{
+  "sourceAtlas": "0.9.178",
+  "historicalSimulator": "0.021",
+  "sourceSimulator": "0.070",
+  "release": "0.9.179",
+  "scope": "Local surface fits that retain the existing atlas face connectivity and fixed shared borders.",
+  "repairs": [
+    {
+      "id": "artery.posterior.basilar",
+      "name": "Basilar",
+      "group": "Basilar bifurcation",
+      "movedVertices": 1084,
+      "maxDisplacementMm": 0.0655,
+      "meanSurfaceDistanceBeforeMm": 0.0794,
+      "meanSurfaceDistanceAfterMm": 0.0679,
+      "boundaryEdges": 2535,
+      "lockedVertices": 2535,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 343.68608,
+      "dsaVolumeAfterMm3": 343.99233,
+      "enclosedCourseSamples": 141,
+      "totalCourseSamples": 141
+    },
+    {
+      "id": "artery.posterior.pca_p1_right",
+      "name": "PCA P1 right",
+      "group": "Basilar bifurcation",
+      "movedVertices": 2659,
+      "maxDisplacementMm": 0.0221,
+      "meanSurfaceDistanceBeforeMm": 0.1372,
+      "meanSurfaceDistanceAfterMm": 0.126,
+      "boundaryEdges": 1089,
+      "lockedVertices": 1089,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 46.00816,
+      "dsaVolumeAfterMm3": 46.31759,
+      "enclosedCourseSamples": 41,
+      "totalCourseSamples": 41
+    },
+    {
+      "id": "artery.posterior.pca_p2_p3_right",
+      "name": "PCA P2-P3 right",
+      "group": "Basilar bifurcation",
+      "movedVertices": 2230,
+      "maxDisplacementMm": 0.0776,
+      "meanSurfaceDistanceBeforeMm": 0.0902,
+      "meanSurfaceDistanceAfterMm": 0.0613,
+      "boundaryEdges": 3512,
+      "lockedVertices": 3511,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 137.4435,
+      "dsaVolumeAfterMm3": 138.62189,
+      "enclosedCourseSamples": 221,
+      "totalCourseSamples": 221
+    },
+    {
+      "id": "artery.carotid.external.right",
+      "name": "External carotid artery right",
+      "group": "right carotid bifurcation",
+      "movedVertices": 1156,
+      "maxDisplacementMm": 0.1489,
+      "meanSurfaceDistanceBeforeMm": 0.3196,
+      "meanSurfaceDistanceAfterMm": 0.2288,
+      "boundaryEdges": 2118,
+      "lockedVertices": 2113,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 912.64434,
+      "dsaVolumeAfterMm3": 915.66893,
+      "enclosedCourseSamples": 381,
+      "totalCourseSamples": 381
+    },
+    {
+      "id": "artery.eca.superficial_temporal.right",
+      "name": "Superficial temporal artery right",
+      "group": "right STA origin",
+      "movedVertices": 961,
+      "maxDisplacementMm": 0.1364,
+      "meanSurfaceDistanceBeforeMm": 0.155,
+      "meanSurfaceDistanceAfterMm": 0.0849,
+      "boundaryEdges": 1612,
+      "lockedVertices": 1612,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 153.69248,
+      "dsaVolumeAfterMm3": 156.46295,
+      "enclosedCourseSamples": 205,
+      "totalCourseSamples": 205
+    },
+    {
+      "id": "artery.carotid.external.right.left",
+      "name": "External carotid artery left",
+      "group": "left carotid bifurcation",
+      "movedVertices": 1229,
+      "maxDisplacementMm": 0.0372,
+      "boundaryEdges": 1812,
+      "lockedVertices": 1809,
+      "retainedDisplacementFraction": 0.25,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 941.71706,
+      "dsaVolumeAfterMm3": 942.55215,
+      "enclosedCourseSamples": 377,
+      "totalCourseSamples": 377
+    },
+    {
+      "id": "artery.eca.superficial_temporal.right.left",
+      "name": "Superficial temporal artery left",
+      "group": "left STA origin",
+      "movedVertices": 1163,
+      "maxDisplacementMm": 0.1377,
+      "meanSurfaceDistanceBeforeMm": 0.1819,
+      "meanSurfaceDistanceAfterMm": 0.108,
+      "boundaryEdges": 1655,
+      "lockedVertices": 1651,
+      "retainedDisplacementFraction": 1.0,
+      "dsaWatertight": true,
+      "dsaVolumeBeforeMm3": 158.66621,
+      "dsaVolumeAfterMm3": 161.44257,
+      "enclosedCourseSamples": 205,
+      "totalCourseSamples": 205
+    }
+  ],
+  "deferred": [
+    {
+      "region": "Left PCA and remaining basilar/PCA junction",
+      "reason": "The existing atlas has densely interleaved shared borders. The tested fit did not recover enough of the left side while preserving them."
+    },
+    {
+      "region": "MMA and maxillary junctions",
+      "reason": "The simulator widened the stems for device clearance and later tapered them after the foramen spinosum. An atlas fit should recover the taper and ostial shape separately from that calibre change."
+    },
+    {
+      "region": "Right A1–A2/ACom",
+      "reason": "Existing named atlas surfaces match most nearby source faces. The simulator bridge includes new faces spanning several segments, whose ownership needs explicit reconstruction."
+    },
+    {
+      "region": "Vertebral V1 and subclavian access",
+      "reason": "The simulator uses a wider device-access reconstruction that extends below the named atlas V1 meshes. No subclavian mesh exists in the atlas catalogue."
+    },
+    {
+      "region": "Lower right CCA",
+      "reason": "The simulator edit is chiefly below the atlas CCA mesh."
+    },
+    {
+      "region": "58 restored branches",
+      "reason": "Atlas 0.9.178 already contains all 58 mesh entries with matching IDs, names and parents. Any distinct simulator ostial joins require local review."
+    }
+  ]
+}

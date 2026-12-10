@@ -1,0 +1,14 @@
+DSA flow data written: 605 arterial courses.
+{
+  changedCourses: [
+    'artery.anterior.internal_carotid_left.segment.anterior-choroidal',
+    'artery.anterior.internal_carotid_right.segment.anterior-choroidal',
+    'artery.anterior.internal_carotid_right.segment.posterior-communicating',
+    'artery.anterior.internal_carotid_left.segment.terminus',
+    'artery.anterior.internal_carotid_right.segment.terminus',
+    'artery.posterior.sca_right',
+    'artery.posterior.vertebral_left.segment.v4'
+  ],
+  exactUnchangedCourses: 598,
+  method: 'Exact decoded position/index, guide, surface-entry and graph comparison; unchanged flow entries retained byte-equivalently.'
+}

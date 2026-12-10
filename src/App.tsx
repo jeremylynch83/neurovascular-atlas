@@ -17,7 +17,11 @@ const DEFAULT_VISIBILITY: Record<SystemId, LayerState> = { bone: 'ghost', artery
 const NEXT: Record<LayerState, LayerState> = { on: 'ghost', ghost: 'off', off: 'on' };
 const STATE_LABEL = { on: 'fully visible', ghost: 'translucent', off: 'absent' };
 
-export function App({ manifest }: { manifest: AnatomyManifest }) {
+export function App({ manifest, importedGeometry = false, geometryLink }: {
+  manifest: AnatomyManifest;
+  importedGeometry?: boolean;
+  geometryLink?: string;
+}) {
   const app = useRef<HTMLDivElement>(null);
   const header = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -296,6 +300,11 @@ export function App({ manifest }: { manifest: AnatomyManifest }) {
         </div>}
       </div>
       <button className="icon-btn" disabled={dsa} onClick={()=>setDark(!dark)} title="Toggle theme">{dark?'☀':'◐'}</button>
+      {geometryLink && <a className="geometry-switch icon-btn" href={geometryLink}
+        title={importedGeometry ? 'Switch to reference geometry and DSA' : 'View the imported simulator geometry'}
+        aria-label={importedGeometry ? 'Switch to reference geometry and DSA' : 'View the imported simulator geometry'}>
+        {importedGeometry ? 'DSA' : 'Sim'}
+      </a>}
       <button className="icon-btn" onClick={()=>setAbout(true)} title={`About v${manifest.release}`}>i</button>
     </div>
     <button className="mobile-layers panel panel-title" hidden={dsa} aria-label="Layers" title="Layers" aria-expanded={controlsOpen} aria-controls="anatomy-panel-body" onClick={()=>{setSearchOpen(false);toggleLayers();}}><span className="layers-label">Layers</span><svg className="layers-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4"/></svg></button>
@@ -336,7 +345,7 @@ export function App({ manifest }: { manifest: AnatomyManifest }) {
       </div>}
       <div className="views"><button onClick={()=>{cancelPending();engine.current?.setView('front')}}>AP</button><button onClick={()=>{cancelPending();engine.current?.setView('left')}}>L</button><button onClick={()=>{cancelPending();engine.current?.setView('right')}}>R</button><button onClick={()=>{cancelPending();engine.current?.setView('superior')}}>Sup</button><button onClick={()=>{cancelPending();engine.current?.setView('inferior')}}>Inf</button></div>
       <button className="bookmark-button" data-focus-control disabled={!ready} aria-label="Anatomical presets" aria-haspopup="dialog" aria-expanded={presetsOpen} onClick={() => setPresetsOpen(true)}><BookmarkIcon /></button>
-      <button className="bookmark-button dsa-button" data-focus-control disabled={!ready || !vascularReady || dsaBusy} aria-label="DSA mode" title={dsaBusy ? 'Preparing DSA…' : !vascularReady ? 'Loading vascular anatomy for DSA…' : 'DSA mode'} aria-pressed={dsa} onClick={toggleDsa}><DsaIcon /></button>
+      {!importedGeometry && <button className="bookmark-button dsa-button" data-focus-control disabled={!ready || !vascularReady || dsaBusy} aria-label="DSA mode" title={dsaBusy ? 'Preparing DSA…' : !vascularReady ? 'Loading vascular anatomy for DSA…' : 'DSA mode'} aria-pressed={dsa} onClick={toggleDsa}><DsaIcon /></button>}
       {!dsa && <div className="clip-tools"><label><input type="checkbox" checked={clip.enabled} onChange={(e)=>changeClip({...clip,enabled:e.target.checked})}/> Section</label><select value={clip.axis} onChange={(e)=>changeClip({...clip,axis:e.target.value as typeof clip.axis})}><option value="sagittal">Sagittal</option><option value="coronal">Coronal</option><option value="axial">Axial</option></select><input type="range" min="-1" max="1" step="0.01" value={clip.offset} onChange={(e)=>changeClip({...clip,offset:Number(e.target.value)})}/></div>}
     </div>
     {dsa && (placing?<InjectionControls name={placementVessel?byId.get(placementVessel)?.name??null:null} busy={dsaBusy} onChange={changeArtery} onCancel={cancelPlacement}/>:<DsaControls time={dsaTime} playing={playing} onTime={setDsaTime} onPlaying={setPlaying} onPlacement={()=>startPlacement(null)} busy={dsaBusy}/>)}
@@ -390,6 +399,7 @@ function Detail({open,onOpenChange,structure,manifest,byId,onSelect}:{open:boole
     <button className="panel-title" aria-expanded={open} aria-controls="structure-panel-body" onClick={()=>onOpenChange(!open)}><span className="structure-title">{structure.name}</span></button>
     <div className="detail-body" id="structure-panel-body" hidden={!open}>
     <h2 className="detail-name">{structure.name}</h2>
+    {structure.system === 'artery' && structure.asset && <small className="structure-id">{structure.id}</small>}
     {structure.aliases.length>0&&<section><h3>Alternate names</h3><p>{structure.aliases.join(' · ')}</p></section>}
     {structure.description?.trim()&&<Description text={structure.description} byId={byId} onSelect={onSelect} />}
     {groups.size>0&&<section><h3>Relationships</h3>{[...groups].map(([type,ids])=><div className="relationship" key={type}><b>{type.replaceAll('_',' ').replace(/^./,letter=>letter.toUpperCase())}: </b>{[...ids].map((id,i)=><span key={id}>{i>0?', ':''}<a href={`#structure-${id}`} onClick={e=>{e.preventDefault();onSelect(byId.get(id)!);}}>{byId.get(id)!.name}</a></span>)}</div>)}</section>}

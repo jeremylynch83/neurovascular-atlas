@@ -1,3 +1,45 @@
+## InterventionSim arterial geometry in 0.9.181
+
+The atlas opens with the arterial surface from the normal InterventionSim 0.073 scene, registered in atlas RAS millimetres. The lower carotid and subclavian access are excluded. Search or select an artery to see its atlas name and ID. The **DSA** link opens the reference geometry with the original atlas contrast tools. **Sim** returns to the imported surface.
+
+The import contains 7,818,789 triangles. Of those, 476 were cut at the neck or vertebral entry planes and all other triangles preserve the source faces. The source vessel lookup binds 764 named parts. The remaining 125,670 triangles are shown under **Unresolved vessel surface**. The import is a teaching display mesh with open cut planes and inherits overlapping surfaces from the simulator.
+
+## v0.9.169: smooth ICA-T wall blending
+
+Both ICA termini have broad geometric fillets into A1 and M1. A local 9 mm fairing region rounds the abrupt Boolean collars and the old ICA stump corners, with a gentle A1 calibre compensation. Dense folded seam facets are repaired after fairing. The distal vessel courses, taper and small branch surfaces are retained. The complete exterior remains one connected watertight surface; named parts retain shared boundaries and normals.
+
+DSA isolation proxies follow the local deformation and subdivision and remain separately closed for injections. Closure, centreline enclosure and inlet-clearance checks are repeated on the exact decoded app geometry and the standalone STL. Normal builds use saved geometry. Offline authoring uses tools/smooth-ica-termini169.py followed by tools/write-smoothed169.py with v0.9.168 alongside this folder and numpy/scipy/trimesh/vtk/pymeshfix installed.
+
+## v0.9.168: joined watertight ICA / ACA / MCA exterior
+
+The 132 named ICA, ACA/ACom and MCA parts form one connected closed exterior. Both ICA-T junctions have internal inlet clearance, and internal overlapping branch caps are removed by Boolean union. Native ICA walls are repaired as continuous surfaces before fusion. The v0.9.167 curves and taper are retained, with four small local branch separations and short A1/M1 inlet extensions. Catalogue identities, parent relationships and selection remain in place.
+
+Individual named display parts are exterior patches sharing exactly matching borders and normals. They must be combined to recover the complete watertight surface. DSA retains separately closed per-part isolation proxies for selective injections. Potential anastomotic channels retain their separate classification and original geometry; other vascular territories are outside this fusion.
+
+The complete fused surface is also available in anatomy/generated/anterior-circulation-watertight.stl. Decoded-app and STL closure, winding, positive volume, one-component continuity, centreline enclosure and ICA-T clearance are checked in docs/revision168-watertight.json. Source geometry and source-storage checks accompany this release.
+
+Normal builds use the saved geometry and do not run Boolean fusion. Offline fusion uses tools/fuse-anterior-circulation.py with v0.9.167 alongside this folder and Python numpy, scipy, vtk, manifold3d, trimesh and networkx. Further course editing should use the pre-fusion v0.9.167 tube source and rerun fusion; named fused patches do not retain the original ring indexing. No deployment was performed.
+
+## v0.9.167: ACA regional placement correction
+
+The reviewed v0.9.166 curves are transported using broad, smooth displacements. The A2-A3 sweep moves posteriorly towards the callosal genu, and the middle/distal pericallosal course lifts above the callosal body. Daughter origins and potential-channel attachments follow their parents. All radius profiles, including AR09 enlargement and fine terminal taper, are retained. The small perforators, existing graph and external endpoints persist. MCA and ICA geometry are unchanged. Exact brain-triangle avoidance is not attempted.
+
+The anatomical review shows the actual saved meshes in sagittal projection, with the corpus callosum and right cingulate structures displayed behind the vessels for clarity. The dashed line is the previous pericallosal course. The authoring script is tools/reposition-aca.py and requires v0.9.166 alongside this folder. ICA-T junctions remain overlapping surfaces, not fused lumens.
+
+## v0.9.166: broad ACA sweeps and anterior AR09
+
+Both ACA trees now use broad, continuous spline sweeps in a shared anatomical frame. This avoids compressing every planned branch independently into its previous endpoint direction. The pericallosal backbone is continuous across A2-A5; callosomarginal and cortical branches use longer arcs. AR09 (right anterior internal frontal) leaves the retained callosomarginal parent earlier, initially travels anteriorly with little lateral displacement, and has 1.30 times its previous radius profile. The corresponding left branch also has a forward course. Other branch radii, small perforators and distal taper are retained. All 48 ACA/ACom parts, eight related potential channels and catalogue relationships persist; the accepted MCA meshes are unchanged.
+
+The oblique plan guides contour motifs rather than calibrated patient geometry. Brain intersections are accepted. Individual branch walls overlap at junctions; this release is not a fused lumen for physics export. See docs/revision166-* for checks and the saved mesh review. Ordinary builds use the saved source. The offline authoring command is `python3 tools/apply-aca-sweeps.py`; it requires v0.9.165 beside this folder and always rebuilds from that fixed baseline.
+
+## v0.9.165: ACA and ACom course refinement
+
+Both ACA trees use the new angiographic contour motifs, fitted to retained model depth, branch territories and the conservative inner-skull envelope. A1 and proximal A2 bows are more pronounced. The ACom remains short; full per-ring vessel-radius profiles preserve fine perforators and distal taper. All 48 ACA/ACom parts, eight related potential channels and their endpoint relationships are retained. The accepted MCA refinements remain in place.
+
+The oblique angiogram is used for contour guidance, not a calibrated recovery of patient 3D geometry. Brain mesh intersections are accepted in the approximate regional fit. Junctions use overlapping individually closed vessel surfaces; this is an anatomy-viewer/DSA model, not a fused lumen for simulator physics export.
+
+Use the included inr-anatomy.sh with this standard-named ZIP. Check docs/revision165-* for geometry, joins, DSA and build verification. Offline authoring scripts require the stated earlier baseline beside this folder; ordinary builds restore and package the already edited source automatically.
+
 ## v0.9.161: MCA morphology
 
 Both MCA trees are rebuilt as smooth, tapered illustrative tubes along the reviewed courses. All 70 MCA parts and eight MCA-related potential connection channels are retained. Small lenticulostriate diameters are reduced. ACA meshes are retained for a subsequent revision. Brain intersections are accepted in this approximate fit; the final vessel walls pass the conservative inner-skull envelope check.

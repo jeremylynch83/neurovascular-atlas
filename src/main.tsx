@@ -11,8 +11,13 @@ async function boot() {
   root.render(<div className="atlas-app"><header className="identity"><h1>Neurovascular Atlas</h1></header></div>);
   try {
     const [{App}, {loadCatalogue}] = await Promise.all([import('./App'), import('./catalogue')]);
-    const manifest = await loadCatalogue();
-    root.render(<StrictMode><ViewerBoundary><App manifest={manifest}/></ViewerBoundary></StrictMode>);
+    const base = await loadCatalogue();
+    const url = new URL(location.href);
+    const imported = url.searchParams.get('geometry') !== 'atlas';
+    const manifest = imported ? await (await import('./simulatorAnatomy')).loadSimulatorAnatomy(base) : base;
+    if (imported) url.searchParams.set('geometry', 'atlas');
+    else url.searchParams.delete('geometry');
+    root.render(<StrictMode><ViewerBoundary><App manifest={manifest} importedGeometry={imported} geometryLink={url.href}/></ViewerBoundary></StrictMode>);
   } catch(error) { reportStartupFailure(error); root.render(null); }
 }
 void boot();

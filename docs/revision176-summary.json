@@ -1,0 +1,99 @@
+{
+  "release": "0.9.176",
+  "baseline": "0.9.175",
+  "targetReductionPercent": 25,
+  "oldNativeMeshBytes": 135148932,
+  "newNativeMeshBytes": 117857632,
+  "nativeMeshReductionPercent": 12.794255747429805,
+  "targetMet": false,
+  "meshFiles": [
+    {
+      "file": "brain-context.glb",
+      "oldBytes": 27190208,
+      "newBytes": 22785440,
+      "reductionPercent": 16.19983193949822
+    },
+    {
+      "file": "complete-anastomoses.glb",
+      "oldBytes": 8339100,
+      "newBytes": 8339100,
+      "reductionPercent": 0.0
+    },
+    {
+      "file": "complete-circulation.glb",
+      "oldBytes": 72949852,
+      "newBytes": 60495080,
+      "reductionPercent": 17.073059997434946
+    },
+    {
+      "file": "craniofacial.glb",
+      "oldBytes": 8136688,
+      "newBytes": 7704928,
+      "reductionPercent": 5.306335944059793
+    },
+    {
+      "file": "venous.glb",
+      "oldBytes": 18533084,
+      "newBytes": 18533084,
+      "reductionPercent": 0.0
+    }
+  ],
+  "decodedNetworks": [
+    {
+      "network": "cerebral",
+      "triangles": 2037918,
+      "vertices": 1018603,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "disconnectedVertexFans": 0,
+      "degenerateIndexTriangles": 0,
+      "watertight": true,
+      "positiveVolume": true,
+      "windingConsistent": true
+    },
+    {
+      "network": "eca-right",
+      "triangles": 1575448,
+      "vertices": 787398,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "disconnectedVertexFans": 0,
+      "degenerateIndexTriangles": 0,
+      "watertight": true,
+      "positiveVolume": true,
+      "windingConsistent": true
+    },
+    {
+      "network": "eca-left",
+      "triangles": 1709820,
+      "vertices": 854522,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "disconnectedVertexFans": 0,
+      "degenerateIndexTriangles": 0,
+      "watertight": true,
+      "positiveVolume": true,
+      "windingConsistent": true
+    }
+  ],
+  "retainedJoins": 25,
+  "brainAnchorsValidated": 181,
+  "arterialSurfaceErrorLimitMm": 0.03,
+  "brainSurfaceErrorLimitMm": 0.04,
+  "skullSurfaceErrorLimitMm": 0.025,
+  "closedProxyVolumeChangeLimitPercent": 1,
+  "errorMeasurement": "Bidirectional sampled vertices and face centres; not an exhaustive Hausdorff bound",
+  "methodsTrialled": [
+    "VTK DecimatePro with topology and boundary protection",
+    "VTK QuadricDecimation",
+    "Whole-tree VTK decimation",
+    "Meshoptimizer with exact border locks, fold protection and iterative local topology locks"
+  ],
+  "checks": [
+    "Exact decoded cerebral and bilateral ECA manifold walls",
+    "Independent decoded closed DSA isolation proxies",
+    "Brain landmark anchors and course bindings",
+    "DSA selection, full safe ranges, closed splits and downstream flow",
+    "TypeScript and production build"
+  ]
+}

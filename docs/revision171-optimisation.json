@@ -1,0 +1,2036 @@
+{
+  "release": "0.9.171",
+  "parts": [
+    {
+      "id": "artery.amendment.aca_falcine_branch.left",
+      "oldTriangles": 2270,
+      "newTriangles": 640,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.aca_falcine_branch.right",
+      "oldTriangles": 1893,
+      "newTriangles": 615,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.left",
+      "oldTriangles": 1332,
+      "newTriangles": 292,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_chiasmatic_perforator.right",
+      "oldTriangles": 1256,
+      "newTriangles": 276,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.left",
+      "oldTriangles": 1396,
+      "newTriangles": 306,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_hypothalamic_perforator.right",
+      "oldTriangles": 1287,
+      "newTriangles": 283,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.left",
+      "oldTriangles": 1406,
+      "newTriangles": 350,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.acom_septal_perforator.right",
+      "oldTriangles": 1346,
+      "newTriangles": 328,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.aica_fourth_ventricular_choroidal.left",
+      "oldTriangles": 30657,
+      "newTriangles": 8457,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.aica_fourth_ventricular_choroidal.right",
+      "oldTriangles": 31671,
+      "newTriangles": 31671,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.aica_subarcuate.left",
+      "oldTriangles": 10117,
+      "newTriangles": 10117,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.aica_subarcuate.right",
+      "oldTriangles": 9450,
+      "newTriangles": 2740,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.left",
+      "oldTriangles": 2238,
+      "newTriangles": 726,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.angular_distal_ramus.right",
+      "oldTriangles": 2246,
+      "newTriangles": 936,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.left",
+      "oldTriangles": 1474,
+      "newTriangles": 552,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_parietal_distal_ramus.right",
+      "oldTriangles": 2654,
+      "newTriangles": 988,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_thalamoperforating_branch.left",
+      "oldTriangles": 3952,
+      "newTriangles": 3952,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_thalamoperforating_branch.right",
+      "oldTriangles": 3984,
+      "newTriangles": 3984,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_vestibular.left",
+      "oldTriangles": 1855,
+      "newTriangles": 1247,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.anterior_vestibular.right",
+      "oldTriangles": 1973,
+      "newTriangles": 1307,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.left",
+      "oldTriangles": 4870,
+      "newTriangles": 1524,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.central_distal_ramus.right",
+      "oldTriangles": 4394,
+      "newTriangles": 1708,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.common_cochlear.left",
+      "oldTriangles": 1958,
+      "newTriangles": 1186,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.common_cochlear.right",
+      "oldTriangles": 2156,
+      "newTriangles": 1254,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.davidoff_and_schechter_artery.left",
+      "oldTriangles": 26875,
+      "newTriangles": 26875,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.davidoff_and_schechter_artery.right",
+      "oldTriangles": 26377,
+      "newTriangles": 26377,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.left",
+      "oldTriangles": 1469,
+      "newTriangles": 401,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.lateral_lenticulostriate_anterior_representative.right",
+      "oldTriangles": 1464,
+      "newTriangles": 412,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.lateral_posterior_choroidal_plexal_representative.left",
+      "oldTriangles": 4582,
+      "newTriangles": 1858,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.lateral_posterior_choroidal_plexal_representative.right",
+      "oldTriangles": 4694,
+      "newTriangles": 1690,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.left",
+      "oldTriangles": 2786,
+      "newTriangles": 1002,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.long_callosal_branch.right",
+      "oldTriangles": 2780,
+      "newTriangles": 1032,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.left",
+      "oldTriangles": 1398,
+      "newTriangles": 342,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.medial_lenticulostriate_superior_representative.right",
+      "oldTriangles": 1491,
+      "newTriangles": 391,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.medial_posterior_choroidal_plexal_representative.left",
+      "oldTriangles": 4185,
+      "newTriangles": 1615,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.medial_posterior_choroidal_plexal_representative.right",
+      "oldTriangles": 4185,
+      "newTriangles": 1681,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.left",
+      "oldTriangles": 2292,
+      "newTriangles": 1082,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.middle_temporal_distal_ramus.right",
+      "oldTriangles": 1374,
+      "newTriangles": 722,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_collicular.left",
+      "oldTriangles": 10521,
+      "newTriangles": 2717,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_collicular.right",
+      "oldTriangles": 10652,
+      "newTriangles": 2852,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_long_circumflex.left",
+      "oldTriangles": 10926,
+      "newTriangles": 10926,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_long_circumflex.right",
+      "oldTriangles": 11739,
+      "newTriangles": 11739,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_short_circumflex.left",
+      "oldTriangles": 4842,
+      "newTriangles": 4842,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pca_short_circumflex.right",
+      "oldTriangles": 5195,
+      "newTriangles": 5195,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.polar_temporal.left",
+      "oldTriangles": 5467,
+      "newTriangles": 1403,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.polar_temporal.right",
+      "oldTriangles": 5515,
+      "newTriangles": 1365,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pontine_long_circumflex.left",
+      "oldTriangles": 6705,
+      "newTriangles": 6705,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pontine_long_circumflex.right",
+      "oldTriangles": 6753,
+      "newTriangles": 6753,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pontine_median_perforator.midline",
+      "oldTriangles": 4624,
+      "newTriangles": 4624,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pontine_short_circumflex.left",
+      "oldTriangles": 2712,
+      "newTriangles": 2712,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.pontine_short_circumflex.right",
+      "oldTriangles": 3301,
+      "newTriangles": 3301,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.left",
+      "oldTriangles": 2412,
+      "newTriangles": 852,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.posterior_parietal_distal_ramus.right",
+      "oldTriangles": 2502,
+      "newTriangles": 960,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.left",
+      "oldTriangles": 1914,
+      "newTriangles": 688,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.posterior_temporal_distal_ramus.right",
+      "oldTriangles": 1294,
+      "newTriangles": 562,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.left",
+      "oldTriangles": 2532,
+      "newTriangles": 642,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.precentral_distal_ramus.right",
+      "oldTriangles": 2560,
+      "newTriangles": 672,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.left",
+      "oldTriangles": 2368,
+      "newTriangles": 618,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.prefrontal_distal_ramus.right",
+      "oldTriangles": 2412,
+      "newTriangles": 962,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.sca_proximal_perforator.left",
+      "oldTriangles": 1843,
+      "newTriangles": 1843,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.sca_proximal_perforator.right",
+      "oldTriangles": 2109,
+      "newTriangles": 2109,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.sca_tectal_branch.left",
+      "oldTriangles": 10642,
+      "newTriangles": 10642,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.sca_tectal_branch.right",
+      "oldTriangles": 10795,
+      "newTriangles": 10795,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.left",
+      "oldTriangles": 834,
+      "newTriangles": 780,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.short_callosal_branch.right",
+      "oldTriangles": 836,
+      "newTriangles": 782,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.subcallosal_artery.midline",
+      "oldTriangles": 2336,
+      "newTriangles": 790,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.tuberothalamic_artery.left",
+      "oldTriangles": 5928,
+      "newTriangles": 5928,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.tuberothalamic_artery.right",
+      "oldTriangles": 6013,
+      "newTriangles": 6013,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_anterior_meningeal.left",
+      "oldTriangles": 6294,
+      "newTriangles": 6294,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_anterior_meningeal.right",
+      "oldTriangles": 6342,
+      "newTriangles": 6342,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_medullary_perforator_1.left",
+      "oldTriangles": 4917,
+      "newTriangles": 4917,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_medullary_perforator_1.right",
+      "oldTriangles": 4861,
+      "newTriangles": 4861,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_medullary_perforator_2.left",
+      "oldTriangles": 4778,
+      "newTriangles": 4778,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.va_medullary_perforator_2.right",
+      "oldTriangles": 4795,
+      "newTriangles": 4795,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.wollschlaeger_and_wollschlaeger_artery.left",
+      "oldTriangles": 10100,
+      "newTriangles": 10100,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.amendment.wollschlaeger_and_wollschlaeger_artery.right",
+      "oldTriangles": 10112,
+      "newTriangles": 10112,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_a1_left",
+      "oldTriangles": 6428,
+      "newTriangles": 6428,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "oldTriangles": 6271,
+      "newTriangles": 6271,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_left",
+      "oldTriangles": 8690,
+      "newTriangles": 8690,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_frontopolar_right",
+      "oldTriangles": 8734,
+      "newTriangles": 1930,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_left",
+      "oldTriangles": 5840,
+      "newTriangles": 1634,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_orbitofrontal_right",
+      "oldTriangles": 5844,
+      "newTriangles": 1650,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a2",
+      "oldTriangles": 6078,
+      "newTriangles": 2424,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a3",
+      "oldTriangles": 5177,
+      "newTriangles": 1269,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a4",
+      "oldTriangles": 7334,
+      "newTriangles": 1612,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_left.segment.a5",
+      "oldTriangles": 5613,
+      "newTriangles": 1371,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a2",
+      "oldTriangles": 6571,
+      "newTriangles": 2557,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a3",
+      "oldTriangles": 5124,
+      "newTriangles": 1256,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a4",
+      "oldTriangles": 7347,
+      "newTriangles": 1615,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.aca_pericallosal_right.segment.a5",
+      "oldTriangles": 5531,
+      "newTriangles": 1215,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_left",
+      "oldTriangles": 6140,
+      "newTriangles": 1968,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.angular_cortical_branch_right",
+      "oldTriangles": 6138,
+      "newTriangles": 1880,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.angular_left",
+      "oldTriangles": 11538,
+      "newTriangles": 11538,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.angular_right",
+      "oldTriangles": 11685,
+      "newTriangles": 3533,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_communicating",
+      "oldTriangles": 1638,
+      "newTriangles": 564,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_left",
+      "oldTriangles": 5666,
+      "newTriangles": 1956,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_internal_frontal_right",
+      "oldTriangles": 5826,
+      "newTriangles": 5826,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_left",
+      "oldTriangles": 5928,
+      "newTriangles": 5928,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_cortical_branch_right",
+      "oldTriangles": 5974,
+      "newTriangles": 1514,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_left",
+      "oldTriangles": 13295,
+      "newTriangles": 13295,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_parietal_right",
+      "oldTriangles": 13656,
+      "newTriangles": 13656,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_left",
+      "oldTriangles": 6316,
+      "newTriangles": 1602,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.anterior_temporal_right",
+      "oldTriangles": 6319,
+      "newTriangles": 6319,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.callosomarginal_left",
+      "oldTriangles": 10651,
+      "newTriangles": 10651,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.callosomarginal_right",
+      "oldTriangles": 10724,
+      "newTriangles": 10724,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_left",
+      "oldTriangles": 5236,
+      "newTriangles": 1150,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.central_cortical_branch_right",
+      "oldTriangles": 5460,
+      "newTriangles": 1200,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.central_left",
+      "oldTriangles": 15425,
+      "newTriangles": 15425,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.central_right",
+      "oldTriangles": 15594,
+      "newTriangles": 15594,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_left",
+      "oldTriangles": 8556,
+      "newTriangles": 1998,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.inferior_internal_parietal_right",
+      "oldTriangles": 8630,
+      "newTriangles": 2074,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.anterior-choroidal",
+      "oldTriangles": 1830,
+      "newTriangles": 566,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cavernous",
+      "oldTriangles": 49434,
+      "newTriangles": 49434,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cervical",
+      "oldTriangles": 53645,
+      "newTriangles": 53645,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.paraophthalmic",
+      "oldTriangles": 11457,
+      "newTriangles": 11457,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.petrous",
+      "oldTriangles": 15198,
+      "newTriangles": 15198,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.posterior-communicating",
+      "oldTriangles": 4320,
+      "newTriangles": 4320,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.terminus",
+      "oldTriangles": 3937,
+      "newTriangles": 3937,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.anterior-choroidal",
+      "oldTriangles": 1876,
+      "newTriangles": 1876,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cavernous",
+      "oldTriangles": 48741,
+      "newTriangles": 10723,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cervical",
+      "oldTriangles": 54001,
+      "newTriangles": 54001,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.paraophthalmic",
+      "oldTriangles": 11882,
+      "newTriangles": 2780,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.petrous",
+      "oldTriangles": 15176,
+      "newTriangles": 15176,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.posterior-communicating",
+      "oldTriangles": 4427,
+      "newTriangles": 4427,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.terminus",
+      "oldTriangles": 4004,
+      "newTriangles": 4004,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_left",
+      "oldTriangles": 1387,
+      "newTriangles": 447,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_1_right",
+      "oldTriangles": 1404,
+      "newTriangles": 442,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_left",
+      "oldTriangles": 1314,
+      "newTriangles": 370,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_2_right",
+      "oldTriangles": 1318,
+      "newTriangles": 368,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_left",
+      "oldTriangles": 1362,
+      "newTriangles": 388,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.lateral_lenticulostriate_3_right",
+      "oldTriangles": 1378,
+      "newTriangles": 386,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_left",
+      "oldTriangles": 7442,
+      "newTriangles": 2004,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_inferior_division_right",
+      "oldTriangles": 7468,
+      "newTriangles": 1988,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_m1_left",
+      "oldTriangles": 9177,
+      "newTriangles": 9177,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_m1_right",
+      "oldTriangles": 9333,
+      "newTriangles": 9333,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_left",
+      "oldTriangles": 7276,
+      "newTriangles": 2094,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_orbitofrontal_right",
+      "oldTriangles": 7202,
+      "newTriangles": 7202,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_left",
+      "oldTriangles": 7852,
+      "newTriangles": 2262,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.mca_superior_division_right",
+      "oldTriangles": 7819,
+      "newTriangles": 7819,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_left",
+      "oldTriangles": 2170,
+      "newTriangles": 512,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.medial_lenticulostriate_right",
+      "oldTriangles": 2211,
+      "newTriangles": 559,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_left",
+      "oldTriangles": 5468,
+      "newTriangles": 2288,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_internal_frontal_right",
+      "oldTriangles": 5423,
+      "newTriangles": 5423,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_left",
+      "oldTriangles": 4610,
+      "newTriangles": 4610,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_temporal_cortical_branch_right",
+      "oldTriangles": 4760,
+      "newTriangles": 1858,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_temporal_left",
+      "oldTriangles": 9732,
+      "newTriangles": 9732,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.middle_temporal_right",
+      "oldTriangles": 10012,
+      "newTriangles": 10012,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.paracentral_left",
+      "oldTriangles": 9523,
+      "newTriangles": 9523,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.paracentral_right",
+      "oldTriangles": 9575,
+      "newTriangles": 9575,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_communicating_left",
+      "oldTriangles": 11014,
+      "newTriangles": 11014,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_communicating_right",
+      "oldTriangles": 10682,
+      "newTriangles": 10682,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_left",
+      "oldTriangles": 5139,
+      "newTriangles": 5139,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_internal_frontal_right",
+      "oldTriangles": 5171,
+      "newTriangles": 2319,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_left",
+      "oldTriangles": 5217,
+      "newTriangles": 5217,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_cortical_branch_right",
+      "oldTriangles": 5156,
+      "newTriangles": 5156,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_left",
+      "oldTriangles": 11479,
+      "newTriangles": 11479,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_parietal_right",
+      "oldTriangles": 11516,
+      "newTriangles": 3474,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_left",
+      "oldTriangles": 7546,
+      "newTriangles": 7546,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_cortical_branch_right",
+      "oldTriangles": 7424,
+      "newTriangles": 1632,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_left",
+      "oldTriangles": 10502,
+      "newTriangles": 10502,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.posterior_temporal_right",
+      "oldTriangles": 10412,
+      "newTriangles": 2830,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_left",
+      "oldTriangles": 4044,
+      "newTriangles": 1004,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precentral_cortical_branch_right",
+      "oldTriangles": 4150,
+      "newTriangles": 1004,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precentral_left",
+      "oldTriangles": 12260,
+      "newTriangles": 12260,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precentral_right",
+      "oldTriangles": 12416,
+      "newTriangles": 3560,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precuneal_left",
+      "oldTriangles": 9149,
+      "newTriangles": 9149,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.precuneal_right",
+      "oldTriangles": 9341,
+      "newTriangles": 2301,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_left",
+      "oldTriangles": 7212,
+      "newTriangles": 1588,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.prefrontal_cortical_branch_right",
+      "oldTriangles": 7410,
+      "newTriangles": 1800,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.prefrontal_left",
+      "oldTriangles": 10495,
+      "newTriangles": 3239,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.prefrontal_right",
+      "oldTriangles": 10814,
+      "newTriangles": 3278,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_left",
+      "oldTriangles": 2104,
+      "newTriangles": 612,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.recurrent_artery_of_heubner_right",
+      "oldTriangles": 2196,
+      "newTriangles": 696,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_left",
+      "oldTriangles": 12642,
+      "newTriangles": 2874,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.anterior.temporo_occipital_right",
+      "oldTriangles": 12710,
+      "newTriangles": 2944,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_caudal_branch_left",
+      "oldTriangles": 17386,
+      "newTriangles": 17386,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_caudal_branch_right",
+      "oldTriangles": 18552,
+      "newTriangles": 18552,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_left",
+      "oldTriangles": 49337,
+      "newTriangles": 49337,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_right",
+      "oldTriangles": 53405,
+      "newTriangles": 53405,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_rostral_branch_left",
+      "oldTriangles": 15043,
+      "newTriangles": 15043,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.aica_rostral_branch_right",
+      "oldTriangles": 16232,
+      "newTriangles": 16232,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.anterior_spinal",
+      "oldTriangles": 38865,
+      "newTriangles": 38865,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.anterior_spinal_root_left",
+      "oldTriangles": 15049,
+      "newTriangles": 15049,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.anterior_spinal_root_right",
+      "oldTriangles": 12157,
+      "newTriangles": 12157,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.basilar",
+      "oldTriangles": 27135,
+      "newTriangles": 27135,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.calcarine_inferior_cortical_left",
+      "oldTriangles": 6890,
+      "newTriangles": 6890,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.calcarine_inferior_cortical_right",
+      "oldTriangles": 6475,
+      "newTriangles": 6475,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.calcarine_superior_cortical_left",
+      "oldTriangles": 5804,
+      "newTriangles": 5804,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.calcarine_superior_cortical_right",
+      "oldTriangles": 5792,
+      "newTriangles": 5792,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.labyrinthine_left",
+      "oldTriangles": 19461,
+      "newTriangles": 8135,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.labyrinthine_right",
+      "oldTriangles": 18217,
+      "newTriangles": 7175,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.lateral_posterior_choroidal_left",
+      "oldTriangles": 10451,
+      "newTriangles": 4327,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.lateral_posterior_choroidal_right",
+      "oldTriangles": 10226,
+      "newTriangles": 10226,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.medial_posterior_choroidal_left",
+      "oldTriangles": 18103,
+      "newTriangles": 18103,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.medial_posterior_choroidal_right",
+      "oldTriangles": 18313,
+      "newTriangles": 18313,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.parieto_occipital_cuneal_left",
+      "oldTriangles": 5986,
+      "newTriangles": 5986,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.parieto_occipital_cuneal_right",
+      "oldTriangles": 5976,
+      "newTriangles": 5976,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_anterior_inferior_temporal_left",
+      "oldTriangles": 12609,
+      "newTriangles": 12609,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_anterior_inferior_temporal_right",
+      "oldTriangles": 12270,
+      "newTriangles": 12270,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_calcarine_left",
+      "oldTriangles": 12443,
+      "newTriangles": 12443,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_calcarine_right",
+      "oldTriangles": 12689,
+      "newTriangles": 12689,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_hippocampal_left",
+      "oldTriangles": 7095,
+      "newTriangles": 7095,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_hippocampal_right",
+      "oldTriangles": 6773,
+      "newTriangles": 6773,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_lateral_occipital_left",
+      "oldTriangles": 6547,
+      "newTriangles": 6547,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_lateral_occipital_right",
+      "oldTriangles": 7132,
+      "newTriangles": 7132,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_middle_inferior_temporal_left",
+      "oldTriangles": 13700,
+      "newTriangles": 13700,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_middle_inferior_temporal_right",
+      "oldTriangles": 13628,
+      "newTriangles": 13628,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_p1_left",
+      "oldTriangles": 10599,
+      "newTriangles": 10599,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_p1_right",
+      "oldTriangles": 9423,
+      "newTriangles": 9423,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_p2_p3_left",
+      "oldTriangles": 43177,
+      "newTriangles": 43177,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_p2_p3_right",
+      "oldTriangles": 41712,
+      "newTriangles": 41712,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_parieto_occipital_left",
+      "oldTriangles": 15497,
+      "newTriangles": 15497,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_parieto_occipital_right",
+      "oldTriangles": 15313,
+      "newTriangles": 15313,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_posterior_inferior_temporal_left",
+      "oldTriangles": 14992,
+      "newTriangles": 14992,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_posterior_inferior_temporal_right",
+      "oldTriangles": 15178,
+      "newTriangles": 15178,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_splenial_left",
+      "oldTriangles": 10030,
+      "newTriangles": 10030,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pca_splenial_right",
+      "oldTriangles": 10302,
+      "newTriangles": 10302,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pcom_perforator_left",
+      "oldTriangles": 3015,
+      "newTriangles": 2263,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pcom_perforator_right",
+      "oldTriangles": 2960,
+      "newTriangles": 2244,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.peduncular_perforator_left",
+      "oldTriangles": 2571,
+      "newTriangles": 2571,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.peduncular_perforator_right",
+      "oldTriangles": 3028,
+      "newTriangles": 1594,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_choroidal_left",
+      "oldTriangles": 1421,
+      "newTriangles": 1073,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_choroidal_right",
+      "oldTriangles": 1285,
+      "newTriangles": 1071,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_hemispheric_left",
+      "oldTriangles": 15446,
+      "newTriangles": 15446,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_hemispheric_right",
+      "oldTriangles": 15315,
+      "newTriangles": 15315,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_lateral_hemispheric_left",
+      "oldTriangles": 7074,
+      "newTriangles": 7074,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_lateral_hemispheric_right",
+      "oldTriangles": 7033,
+      "newTriangles": 4723,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_left.segment.p1",
+      "oldTriangles": 12683,
+      "newTriangles": 12683,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_left.segment.p2",
+      "oldTriangles": 15919,
+      "newTriangles": 15919,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_left.segment.p3",
+      "oldTriangles": 21088,
+      "newTriangles": 8632,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_left.segment.p4",
+      "oldTriangles": 19209,
+      "newTriangles": 19209,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_left.segment.p5",
+      "oldTriangles": 4050,
+      "newTriangles": 4050,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_medullary_perforator_left",
+      "oldTriangles": 2817,
+      "newTriangles": 2817,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_medullary_perforator_right",
+      "oldTriangles": 2477,
+      "newTriangles": 2477,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_right.segment.p1",
+      "oldTriangles": 11486,
+      "newTriangles": 11486,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_right.segment.p2",
+      "oldTriangles": 12193,
+      "newTriangles": 5203,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_right.segment.p3",
+      "oldTriangles": 18582,
+      "newTriangles": 18582,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": true
+    },
+    {
+      "id": "artery.posterior.pica_right.segment.p4",
+      "oldTriangles": 20505,
+      "newTriangles": 20505,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_right.segment.p5",
+      "oldTriangles": 3738,
+      "newTriangles": 1936,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_tonsillar_left",
+      "oldTriangles": 3751,
+      "newTriangles": 3751,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_tonsillar_right",
+      "oldTriangles": 3664,
+      "newTriangles": 3664,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_vermian_left",
+      "oldTriangles": 9861,
+      "newTriangles": 9861,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pica_vermian_right",
+      "oldTriangles": 9783,
+      "newTriangles": 6305,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_circumferential_left",
+      "oldTriangles": 10069,
+      "newTriangles": 10069,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_circumferential_right",
+      "oldTriangles": 14535,
+      "newTriangles": 14535,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_1_left",
+      "oldTriangles": 3249,
+      "newTriangles": 1505,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_1_right",
+      "oldTriangles": 3553,
+      "newTriangles": 3553,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_2_left",
+      "oldTriangles": 3953,
+      "newTriangles": 1419,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_2_right",
+      "oldTriangles": 4103,
+      "newTriangles": 4103,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_3_left",
+      "oldTriangles": 3312,
+      "newTriangles": 3312,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.pontine_paramedian_3_right",
+      "oldTriangles": 3451,
+      "newTriangles": 3451,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.posterior_meningeal_va_left",
+      "oldTriangles": 16074,
+      "newTriangles": 16074,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.posterior_meningeal_va_right",
+      "oldTriangles": 16156,
+      "newTriangles": 16156,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": true
+    },
+    {
+      "id": "artery.posterior.posterior_spinal_left",
+      "oldTriangles": 48119,
+      "newTriangles": 14199,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.posterior_spinal_right",
+      "oldTriangles": 46889,
+      "newTriangles": 46889,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_caudal_hemispheric_left",
+      "oldTriangles": 9109,
+      "newTriangles": 9109,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_caudal_hemispheric_right",
+      "oldTriangles": 9707,
+      "newTriangles": 9707,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_lateral_hemispheric_left",
+      "oldTriangles": 19741,
+      "newTriangles": 19741,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_lateral_hemispheric_right",
+      "oldTriangles": 19736,
+      "newTriangles": 19736,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_left",
+      "oldTriangles": 38777,
+      "newTriangles": 38777,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_medial_hemispheric_left",
+      "oldTriangles": 12685,
+      "newTriangles": 12685,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_medial_hemispheric_right",
+      "oldTriangles": 14036,
+      "newTriangles": 14036,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_right",
+      "oldTriangles": 38321,
+      "newTriangles": 38321,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_rostral_hemispheric_left",
+      "oldTriangles": 6398,
+      "newTriangles": 6398,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_rostral_hemispheric_right",
+      "oldTriangles": 6321,
+      "newTriangles": 6321,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_vermian_left",
+      "oldTriangles": 14257,
+      "newTriangles": 14257,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.sca_vermian_right",
+      "oldTriangles": 14808,
+      "newTriangles": 14808,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamogeniculate_left",
+      "oldTriangles": 5904,
+      "newTriangles": 5904,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamogeniculate_right",
+      "oldTriangles": 5761,
+      "newTriangles": 5761,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_1_left",
+      "oldTriangles": 5912,
+      "newTriangles": 5912,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_1_right",
+      "oldTriangles": 6160,
+      "newTriangles": 6160,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_2_left",
+      "oldTriangles": 5140,
+      "newTriangles": 5140,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_2_right",
+      "oldTriangles": 5716,
+      "newTriangles": 5716,
+      "validatedSampleErrorUpperBoundMm": 0.003,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_muscular_c1_left",
+      "oldTriangles": 3456,
+      "newTriangles": 3456,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_muscular_c1_right",
+      "oldTriangles": 3644,
+      "newTriangles": 3644,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_muscular_c2_left",
+      "oldTriangles": 4810,
+      "newTriangles": 4810,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_muscular_c2_right",
+      "oldTriangles": 4920,
+      "newTriangles": 4920,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_odontoid_contribution_left",
+      "oldTriangles": 4046,
+      "newTriangles": 4046,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.va_odontoid_contribution_right",
+      "oldTriangles": 4060,
+      "newTriangles": 4060,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v1",
+      "oldTriangles": 12112,
+      "newTriangles": 12112,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v2",
+      "oldTriangles": 36418,
+      "newTriangles": 36418,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v3",
+      "oldTriangles": 19609,
+      "newTriangles": 19609,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v4",
+      "oldTriangles": 24205,
+      "newTriangles": 24205,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v1",
+      "oldTriangles": 11957,
+      "newTriangles": 11957,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v2",
+      "oldTriangles": 36135,
+      "newTriangles": 36135,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v3",
+      "oldTriangles": 18332,
+      "newTriangles": 18332,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v4",
+      "oldTriangles": 25210,
+      "newTriangles": 25210,
+      "validatedSampleErrorUpperBoundMm": 0.0225,
+      "retainedForJoinedClosure": false
+    }
+  ],
+  "oldTriangles": 2856374,
+  "newTriangles": 2366016,
+  "watertight": true,
+  "windingConsistent": true,
+  "positiveVolume": true,
+  "eulerNumberPreserved": true,
+  "oldContainerBytes": 211290772,
+  "newContainerBytes": 74193408,
+  "method": "Topology-preserving decimation with fixed patch borders; obsolete accessor and buffer removal",
+  "samplingLimitation": "Distances checked bidirectionally at up to about 1200 vertices and 1200 face centres per part; not an exhaustive Hausdorff proof.",
+  "validation": {
+    "DSACoursesRetained": 605,
+    "lostSelectability": 0,
+    "lostFullSafeRanges": 0,
+    "affectedCoursesTested": 287,
+    "structuralErrors": 0,
+    "closedSplitSections": 1212,
+    "productionBuild": "passed",
+    "losslessSourceRestoration": "passed",
+    "viewerCatalogue": "passed",
+    "unchangedOtherMeshes": 320
+  }
+}

@@ -1,0 +1,602 @@
+{
+  "release": "0.9.173",
+  "flows": [
+    {
+      "id": "artery.eca.maxillary.inferior_alveolar.right",
+      "selectable": true,
+      "lengthMm": 100.199784,
+      "safeRanges": [
+        [
+          0,
+          100.199784
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 3,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 5
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.eca.incisive.right",
+      "selectable": true,
+      "lengthMm": 6.192451,
+      "safeRanges": [
+        [
+          0,
+          6.192451
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.eca.maxillary.mma.petrosquamosal.right",
+      "selectable": true,
+      "lengthMm": 100.215035,
+      "safeRanges": [
+        [
+          0,
+          100.215035
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 3,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 5
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.superior_hypophyseal_right",
+      "selectable": true,
+      "lengthMm": 6.827808,
+      "safeRanges": [
+        [
+          0,
+          6.410539
+        ],
+        [
+          6.485815,
+          6.827808
+        ]
+      ],
+      "fullSafe": false,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [
+        38,
+        58,
+        77,
+        96,
+        115,
+        134,
+        154,
+        173,
+        192,
+        211,
+        230,
+        249,
+        269,
+        288
+      ],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [
+        38,
+        58,
+        77,
+        96,
+        115,
+        134,
+        154,
+        173,
+        192,
+        211,
+        230,
+        249,
+        269,
+        288
+      ],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.meningohypophyseal_trunk_right",
+      "selectable": false,
+      "lengthMm": 0.655747,
+      "safeRanges": [
+        [
+          0,
+          0.655747
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0
+    },
+    {
+      "id": "artery.anterior.inferior_hypophyseal_right",
+      "selectable": false,
+      "lengthMm": 35.509214,
+      "safeRanges": [
+        [
+          0,
+          1.220185
+        ],
+        [
+          1.820361,
+          1.854342
+        ],
+        [
+          3.414004,
+          3.616944
+        ],
+        [
+          12.077556,
+          12.609769
+        ]
+      ],
+      "fullSafe": false,
+      "closedProjectionError": 0
+    },
+    {
+      "id": "artery.anterior.meningohypophyseal_trunk_left",
+      "selectable": false,
+      "lengthMm": 1.479016,
+      "safeRanges": [
+        [
+          0,
+          1.479016
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0
+    },
+    {
+      "id": "artery.anterior.tentorial_marginal_left",
+      "selectable": true,
+      "lengthMm": 58.526666,
+      "safeRanges": [
+        [
+          0,
+          58.526666
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 2,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 3
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.dorsal_meningeal_left",
+      "selectable": true,
+      "lengthMm": 29.907844,
+      "safeRanges": [
+        [
+          0,
+          29.907844
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 2
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.inferior_hypophyseal_left",
+      "selectable": false,
+      "lengthMm": 23.643556,
+      "safeRanges": [
+        [
+          0,
+          2.771573
+        ],
+        [
+          5.007989,
+          5.136851
+        ]
+      ],
+      "fullSafe": false,
+      "closedProjectionError": 0
+    },
+    {
+      "id": "artery.posterior.sca_right",
+      "selectable": true,
+      "lengthMm": 63.382953,
+      "safeRanges": [
+        [
+          0,
+          63.382953
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 2,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 3
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.eca.maxillary.sphenopalatine.right.left",
+      "selectable": true,
+      "lengthMm": 24.359229,
+      "safeRanges": [
+        [
+          0,
+          24.359229
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 2
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.eca.posterior_septal.right.left",
+      "selectable": true,
+      "lengthMm": 27.622225,
+      "safeRanges": [
+        [
+          0,
+          27.622225
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 2
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.amendment.artery_of_superior_orbital_fissure.right",
+      "selectable": true,
+      "lengthMm": 47.209958,
+      "safeRanges": [
+        [
+          0,
+          47.209958
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 2,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 3
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.amendment.occipital_mastoid_dural_branch.left",
+      "selectable": true,
+      "lengthMm": 21.646684,
+      "safeRanges": [
+        [
+          0,
+          21.646684
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 2
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.posterior-communicating",
+      "selectable": true,
+      "lengthMm": 6.373811,
+      "safeRanges": [
+        [
+          0,
+          6.373811
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.anterior-choroidal",
+      "selectable": true,
+      "lengthMm": 8.403568,
+      "safeRanges": [
+        [
+          0,
+          8.403568
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.terminus",
+      "selectable": true,
+      "lengthMm": 3.962932,
+      "safeRanges": [
+        [
+          0,
+          3.962932
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.anterior-choroidal",
+      "selectable": true,
+      "lengthMm": 3.981133,
+      "safeRanges": [
+        [
+          0,
+          3.981133
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.terminus",
+      "selectable": true,
+      "lengthMm": 4.867423,
+      "safeRanges": [
+        [
+          0,
+          4.867423
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 1,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 1
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v4",
+      "selectable": true,
+      "lengthMm": 39.77053,
+      "safeRanges": [
+        [
+          0,
+          39.77053
+        ]
+      ],
+      "fullSafe": true,
+      "closedProjectionError": 0,
+      "splitSections": 2,
+      "openSplitSections": 0,
+      "sampledOutsideGuideIndices": [],
+      "precisionOnlyEndpointIndices": [],
+      "excludedUnsafeGuideIndices": [],
+      "injectionGateChecked": true,
+      "additionalSections": [
+        {
+          "fraction": 0.15,
+          "sections": 2
+        },
+        {
+          "fraction": 0.85,
+          "sections": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "closedSplitSections": 78
+}

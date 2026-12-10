@@ -1,0 +1,638 @@
+{
+  "release": "0.9.180",
+  "previousAtlas": "0.9.179",
+  "sourceSimulator": "0.071",
+  "registrationAtlasToSimulatorMm": [
+    2.2797963596147035,
+    79.19766570152355,
+    244.0582299796221
+  ],
+  "exactPatch": {
+    "id": "artery.anterior.aca_a1_right",
+    "faces": 8,
+    "method": "Simulator faces with identical oriented boundary and existing right A1 vertices."
+  },
+  "regionalFits": {
+    "right ECA ostium": {
+      "verticesMoved": 1145,
+      "maximumDisplacementMm": 0.6938847535281693,
+      "medianMovedDisplacementMm": 0.2052485677229375,
+      "scale": 1.0
+    },
+    "left ECA ostium": {
+      "verticesMoved": 1318,
+      "maximumDisplacementMm": 0.6946130305874354,
+      "medianMovedDisplacementMm": 0.24257995288618328,
+      "scale": 1.0
+    },
+    "right STA ostium": {
+      "verticesMoved": 2787,
+      "maximumDisplacementMm": 0.5966535543619089,
+      "medianMovedDisplacementMm": 0.03885811625016303,
+      "scale": 1.0
+    },
+    "left STA ostium": {
+      "verticesMoved": 2318,
+      "maximumDisplacementMm": 0.5650004095933773,
+      "medianMovedDisplacementMm": 0.03889602526412311,
+      "scale": 1.0
+    },
+    "right MMA taper": {
+      "verticesMoved": 9243,
+      "maximumDisplacementMm": 0.2543982023046453,
+      "medianMovedDisplacementMm": 0.08482344420541309,
+      "scale": 1.0
+    },
+    "left MMA taper": {
+      "verticesMoved": 9249,
+      "maximumDisplacementMm": 0.2433397605447022,
+      "medianMovedDisplacementMm": 0.08822329849217247,
+      "scale": 1.0
+    },
+    "right MMA ostium": {
+      "verticesMoved": 2440,
+      "maximumDisplacementMm": 0.144128163721344,
+      "medianMovedDisplacementMm": 0.017307189184893768,
+      "scale": 0.25
+    },
+    "left MMA ostium": {
+      "verticesMoved": 3010,
+      "maximumDisplacementMm": 0.6580091007570493,
+      "medianMovedDisplacementMm": 0.061835101384654756,
+      "scale": 1.0
+    },
+    "basilar apex": {
+      "verticesMoved": 1747,
+      "maximumDisplacementMm": 0.10916006369685102,
+      "medianMovedDisplacementMm": 0.009830646186331561,
+      "scale": 0.25
+    },
+    "right proximal PCA": {
+      "verticesMoved": 9230,
+      "maximumDisplacementMm": 0.49486707848219,
+      "medianMovedDisplacementMm": 0.07294414837500338,
+      "scale": 0.5
+    },
+    "left proximal PCA": {
+      "verticesMoved": 10567,
+      "maximumDisplacementMm": 0.41046626526895547,
+      "medianMovedDisplacementMm": 0.0664327311014893,
+      "scale": 1.0
+    },
+    "right V1 and proximal V2": {
+      "verticesMoved": 1388,
+      "maximumDisplacementMm": 0.4998634385231514,
+      "medianMovedDisplacementMm": 0.03497470078654061,
+      "scale": 0.125
+    },
+    "left V1 and proximal V2": {
+      "verticesMoved": 1599,
+      "maximumDisplacementMm": 1.6882531184935552,
+      "medianMovedDisplacementMm": 0.29927855252672325,
+      "scale": 1.0
+    }
+  },
+  "editedSegments": [
+    {
+      "id": "artery.amendment.pca_long_circumflex.left",
+      "name": "PCA long circumflex left",
+      "movedVertices": 107,
+      "maxDisplacementMm": 0.12021,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 1049,
+      "contrastVolumeChangePercent": 0.0
+    },
+    {
+      "id": "artery.amendment.pca_long_circumflex.right",
+      "name": "PCA long circumflex right",
+      "movedVertices": 151,
+      "maxDisplacementMm": 0.03286,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 1109,
+      "contrastVolumeChangePercent": -0.0732
+    },
+    {
+      "id": "artery.amendment.pca_short_circumflex.left",
+      "name": "PCA short circumflex left",
+      "movedVertices": 369,
+      "maxDisplacementMm": 0.11814,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 385,
+      "contrastVolumeChangePercent": 0.0252
+    },
+    {
+      "id": "artery.amendment.pca_short_circumflex.right",
+      "name": "PCA short circumflex right",
+      "movedVertices": 102,
+      "maxDisplacementMm": 0.01426,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 469,
+      "contrastVolumeChangePercent": -0.0153
+    },
+    {
+      "id": "artery.anterior.aca_a1_right",
+      "name": "ACA A1 right",
+      "movedVertices": 0,
+      "maxDisplacementMm": 0.0,
+      "replacedFaces": 8,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 349,
+      "contrastVolumeChangePercent": 0.0
+    },
+    {
+      "id": "artery.anterior.common_carotid_left",
+      "name": "Common carotid left",
+      "movedVertices": 340,
+      "maxDisplacementMm": 0.65878,
+      "replacedFaces": 0
+    },
+    {
+      "id": "artery.anterior.common_carotid_right",
+      "name": "Common carotid right",
+      "movedVertices": 192,
+      "maxDisplacementMm": 0.61391,
+      "replacedFaces": 0
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cervical",
+      "name": "ICA cervical left",
+      "movedVertices": 81,
+      "maxDisplacementMm": 0.44095,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 277,
+      "contrastVolumeChangePercent": 0.0285
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cervical",
+      "name": "ICA cervical right",
+      "movedVertices": 144,
+      "maxDisplacementMm": 0.66553,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 273,
+      "contrastVolumeChangePercent": 0.0778
+    },
+    {
+      "id": "artery.anterior.posterior_communicating_left",
+      "name": "Posterior communicating left",
+      "movedVertices": 25,
+      "maxDisplacementMm": 0.05086,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.25,
+      "contrastCourseSamples": 97,
+      "contrastVolumeChangePercent": -0.0001
+    },
+    {
+      "id": "artery.anterior.posterior_communicating_right",
+      "name": "Posterior communicating right",
+      "movedVertices": 39,
+      "maxDisplacementMm": 0.00706,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 85,
+      "contrastVolumeChangePercent": 0.0001
+    },
+    {
+      "id": "artery.carotid.external.right",
+      "name": "External carotid artery right",
+      "movedVertices": 2945,
+      "maxDisplacementMm": 0.69389,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.0625,
+      "contrastCourseSamples": 381,
+      "contrastVolumeChangePercent": 0.0612
+    },
+    {
+      "id": "artery.carotid.external.right.left",
+      "name": "External carotid artery left",
+      "movedVertices": 2331,
+      "maxDisplacementMm": 0.69461,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.03125,
+      "contrastCourseSamples": 377,
+      "contrastVolumeChangePercent": 0.0237
+    },
+    {
+      "id": "artery.eca.maxillary.accessory_meningeal.right",
+      "name": "Accessory meningeal artery right",
+      "movedVertices": 268,
+      "maxDisplacementMm": 0.03647,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 109,
+      "contrastVolumeChangePercent": -0.0082
+    },
+    {
+      "id": "artery.eca.maxillary.accessory_meningeal.right.left",
+      "name": "Accessory meningeal artery left",
+      "movedVertices": 412,
+      "maxDisplacementMm": 0.40995,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.03125,
+      "contrastCourseSamples": 109,
+      "contrastVolumeChangePercent": -0.0006
+    },
+    {
+      "id": "artery.eca.maxillary.anterior_tympanic.right",
+      "name": "Anterior tympanic artery right",
+      "movedVertices": 79,
+      "maxDisplacementMm": 0.07168,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 1097,
+      "contrastVolumeChangePercent": -0.0686
+    },
+    {
+      "id": "artery.eca.maxillary.anterior_tympanic.right.left",
+      "name": "Anterior tympanic artery left",
+      "movedVertices": 101,
+      "maxDisplacementMm": 0.1455,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.25,
+      "contrastCourseSamples": 1049,
+      "contrastVolumeChangePercent": -0.0306
+    },
+    {
+      "id": "artery.eca.maxillary.deep_auricular.right.left",
+      "name": "Deep auricular artery left",
+      "movedVertices": 3,
+      "maxDisplacementMm": 0.00518,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 65,
+      "contrastVolumeChangePercent": 0.0007
+    },
+    {
+      "id": "artery.eca.maxillary.inferior_alveolar.right",
+      "name": "Inferior alveolar artery right",
+      "movedVertices": 102,
+      "maxDisplacementMm": 0.02685,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 3081,
+      "contrastVolumeChangePercent": -0.0056
+    },
+    {
+      "id": "artery.eca.maxillary.inferior_alveolar.right.left",
+      "name": "Inferior alveolar artery left",
+      "movedVertices": 127,
+      "maxDisplacementMm": 0.13653,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.25,
+      "contrastCourseSamples": 3065,
+      "contrastVolumeChangePercent": -0.0043
+    },
+    {
+      "id": "artery.eca.maxillary.mma.petrosal.right",
+      "name": "MMA petrosal artery right",
+      "movedVertices": 16,
+      "maxDisplacementMm": 0.00258,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 53,
+      "contrastVolumeChangePercent": 0.0037
+    },
+    {
+      "id": "artery.eca.maxillary.mma.petrosal.right.left",
+      "name": "MMA petrosal artery left",
+      "movedVertices": 27,
+      "maxDisplacementMm": 0.0025,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 57,
+      "contrastVolumeChangePercent": 0.0044
+    },
+    {
+      "id": "artery.eca.maxillary.mma.petrosquamosal.right",
+      "name": "MMA petrosquamosal artery right",
+      "movedVertices": 124,
+      "maxDisplacementMm": 0.08387,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 393,
+      "contrastVolumeChangePercent": 0.0448
+    },
+    {
+      "id": "artery.eca.maxillary.mma.petrosquamosal.right.left",
+      "name": "MMA petrosquamosal artery left",
+      "movedVertices": 124,
+      "maxDisplacementMm": 0.08725,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 385,
+      "contrastVolumeChangePercent": 0.0718
+    },
+    {
+      "id": "artery.eca.maxillary.mma.posterior_convexity.right",
+      "name": "MMA posterior convexity artery right",
+      "movedVertices": 135,
+      "maxDisplacementMm": 0.11667,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 465,
+      "contrastVolumeChangePercent": 0.0215
+    },
+    {
+      "id": "artery.eca.maxillary.mma.posterior_convexity.right.left",
+      "name": "MMA posterior convexity artery left",
+      "movedVertices": 134,
+      "maxDisplacementMm": 0.18875,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 457,
+      "contrastVolumeChangePercent": 0.0206
+    },
+    {
+      "id": "artery.eca.maxillary.mma.right",
+      "name": "Middle meningeal artery right",
+      "movedVertices": 10346,
+      "maxDisplacementMm": 0.2544,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 225,
+      "contrastVolumeChangePercent": -2.0412
+    },
+    {
+      "id": "artery.eca.maxillary.mma.right.left",
+      "name": "Middle meningeal artery left",
+      "movedVertices": 10560,
+      "maxDisplacementMm": 0.65801,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 225,
+      "contrastVolumeChangePercent": -0.7595
+    },
+    {
+      "id": "artery.eca.maxillary.right",
+      "name": "Maxillary artery right",
+      "movedVertices": 2147,
+      "maxDisplacementMm": 0.20451,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 453,
+      "contrastVolumeChangePercent": 0.51
+    },
+    {
+      "id": "artery.eca.maxillary.right.left",
+      "name": "Maxillary artery left",
+      "movedVertices": 2349,
+      "maxDisplacementMm": 0.43961,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 453,
+      "contrastVolumeChangePercent": 0.4551
+    },
+    {
+      "id": "artery.eca.mma_cavernous.right",
+      "name": "MMA cavernous artery right",
+      "movedVertices": 144,
+      "maxDisplacementMm": 0.00448,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 65,
+      "contrastVolumeChangePercent": 0.0157
+    },
+    {
+      "id": "artery.eca.mma_cavernous.right.left",
+      "name": "MMA cavernous artery left",
+      "movedVertices": 108,
+      "maxDisplacementMm": 0.00396,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 61,
+      "contrastVolumeChangePercent": 0.0176
+    },
+    {
+      "id": "artery.eca.mma_orbital.right",
+      "name": "MMA orbital artery right",
+      "movedVertices": 121,
+      "maxDisplacementMm": 0.14796,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 61,
+      "contrastVolumeChangePercent": 0.0169
+    },
+    {
+      "id": "artery.eca.mma_orbital.right.left",
+      "name": "MMA orbital artery left",
+      "movedVertices": 119,
+      "maxDisplacementMm": 0.13333,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.25,
+      "contrastCourseSamples": 69,
+      "contrastVolumeChangePercent": 0.0694
+    },
+    {
+      "id": "artery.eca.superficial_temporal.right",
+      "name": "Superficial temporal artery right",
+      "movedVertices": 520,
+      "maxDisplacementMm": 0.41272,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 205,
+      "contrastVolumeChangePercent": 1.0778
+    },
+    {
+      "id": "artery.eca.superficial_temporal.right.left",
+      "name": "Superficial temporal artery left",
+      "movedVertices": 670,
+      "maxDisplacementMm": 0.565,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 205,
+      "contrastVolumeChangePercent": 0.2332
+    },
+    {
+      "id": "artery.posterior.basilar",
+      "name": "Basilar",
+      "movedVertices": 343,
+      "maxDisplacementMm": 0.08529,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 141,
+      "contrastVolumeChangePercent": 0.0013
+    },
+    {
+      "id": "artery.posterior.medial_posterior_choroidal_left",
+      "name": "Medial posterior choroidal left",
+      "movedVertices": 70,
+      "maxDisplacementMm": 0.05841,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 229,
+      "contrastVolumeChangePercent": 0.0003
+    },
+    {
+      "id": "artery.posterior.medial_posterior_choroidal_right",
+      "name": "Medial posterior choroidal right",
+      "movedVertices": 25,
+      "maxDisplacementMm": 0.01806,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 317,
+      "contrastVolumeChangePercent": 0.0003
+    },
+    {
+      "id": "artery.posterior.pca_anterior_inferior_temporal_left",
+      "name": "PCA anterior inferior temporal left",
+      "movedVertices": 224,
+      "maxDisplacementMm": 0.00403,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 149,
+      "contrastVolumeChangePercent": 0.0
+    },
+    {
+      "id": "artery.posterior.pca_p1_left",
+      "name": "PCA P1 left",
+      "movedVertices": 5312,
+      "maxDisplacementMm": 0.25409,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 41,
+      "contrastVolumeChangePercent": 0.1627
+    },
+    {
+      "id": "artery.posterior.pca_p1_right",
+      "name": "PCA P1 right",
+      "movedVertices": 4415,
+      "maxDisplacementMm": 0.31869,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 41,
+      "contrastVolumeChangePercent": 0.5228
+    },
+    {
+      "id": "artery.posterior.pca_p2_p3_left",
+      "name": "PCA P2-P3 left",
+      "movedVertices": 5506,
+      "maxDisplacementMm": 0.41047,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 213,
+      "contrastVolumeChangePercent": -0.0928
+    },
+    {
+      "id": "artery.posterior.pca_p2_p3_right",
+      "name": "PCA P2-P3 right",
+      "movedVertices": 5034,
+      "maxDisplacementMm": 0.49487,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 221,
+      "contrastVolumeChangePercent": -0.0125
+    },
+    {
+      "id": "artery.posterior.peduncular_perforator_left",
+      "name": "Peduncular perforator left",
+      "movedVertices": 76,
+      "maxDisplacementMm": 0.01839,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 213,
+      "contrastVolumeChangePercent": -0.0459
+    },
+    {
+      "id": "artery.posterior.peduncular_perforator_right",
+      "name": "Peduncular perforator right",
+      "movedVertices": 13,
+      "maxDisplacementMm": 0.00716,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 261,
+      "contrastVolumeChangePercent": 0.0211
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_1_left",
+      "name": "Thalamoperforator 1 left",
+      "movedVertices": 63,
+      "maxDisplacementMm": 0.05262,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 557,
+      "contrastVolumeChangePercent": -0.4176
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_1_right",
+      "name": "Thalamoperforator 1 right",
+      "movedVertices": 43,
+      "maxDisplacementMm": 0.05276,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 581,
+      "contrastVolumeChangePercent": -0.3184
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_2_left",
+      "name": "Thalamoperforator 2 left",
+      "movedVertices": 93,
+      "maxDisplacementMm": 0.08695,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.5,
+      "contrastCourseSamples": 477,
+      "contrastVolumeChangePercent": -0.8457
+    },
+    {
+      "id": "artery.posterior.thalamoperforator_2_right",
+      "name": "Thalamoperforator 2 right",
+      "movedVertices": 39,
+      "maxDisplacementMm": 0.02806,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 537,
+      "contrastVolumeChangePercent": 0.0329
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v1",
+      "name": "Vertebral V1 left",
+      "movedVertices": 1548,
+      "maxDisplacementMm": 1.68825,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.125,
+      "contrastCourseSamples": 101,
+      "contrastVolumeChangePercent": 0.5454
+    },
+    {
+      "id": "artery.posterior.vertebral_left.segment.v2",
+      "name": "Vertebral V2 left",
+      "movedVertices": 117,
+      "maxDisplacementMm": 0.02749,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 297,
+      "contrastVolumeChangePercent": 0.0053
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v1",
+      "name": "Vertebral V1 right",
+      "movedVertices": 1388,
+      "maxDisplacementMm": 0.49986,
+      "replacedFaces": 0,
+      "contrastProxyFit": 0.25,
+      "contrastCourseSamples": 105,
+      "contrastVolumeChangePercent": 0.55
+    },
+    {
+      "id": "artery.posterior.vertebral_right.segment.v2",
+      "name": "Vertebral V2 right",
+      "movedVertices": 8,
+      "maxDisplacementMm": 0.00312,
+      "replacedFaces": 0,
+      "contrastProxyFit": 1.0,
+      "contrastCourseSamples": 297,
+      "contrastVolumeChangePercent": 0.0003
+    }
+  ],
+  "scopeNotes": [
+    "ECA, STA, MMA and posterior junctions use regionally fitted atlas geometry with shared vertices moved together.",
+    "Distal MMA uses the simulator taper relative to its foramen spinosum. The atlas uses its own proximal calibre.",
+    "Bilateral V1 uses the overlap with the named atlas segments and blends back before the atlas C6 entry. Simulator subclavian and lower CCA access extensions are retained in InterventionSim.",
+    "The 58 restored branches already have the same names and IDs in the atlas. No duplicate segment entries were introduced.",
+    "The simulator vessel lookup uses original and updated atlas surface references to label its current render meshes. Its existing geometry and fields are retained."
+  ]
+}

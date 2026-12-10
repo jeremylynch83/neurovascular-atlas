@@ -1,0 +1,13 @@
+from pathlib import Path
+import sys,numpy as np,vtk,matplotlib
+matplotlib.use('Agg')
+from vtk.util.numpy_support import numpy_to_vtk,numpy_to_vtkIdTypeArray,vtk_to_numpy
+import matplotlib.pyplot as plt
+from mpl_toolkits.mplot3d.art3d import Poly3DCollection
+from scipy.spatial import cKDTree
+A=Path(__file__).resolve().parents[1];sys.path.insert(0,str(A/'tools/foramina'));from geometry import normals
+fig=plt.figure(figsize=(15,11),facecolor='#101317');fig.text(.035,.95,'Watertight ECA fusion | v0.9.174',fontsize=24,color='white');fig.text(.035,.905,'All 226 named parts retained | One closed volume on each side',fontsize=14,color='#becbd4')
+for side,pos,azim in [('right',[.015,.09,.48,.76],8),('left',[.505,.09,.48,.76],172)]:
+ d=np.load(A/'anatomy/source/eca-fusion'/('fused-'+side+'.npz'));p=d['p'];f=d['f'];N=normals(p,f);N=np.rint(N*32767)/32767;poly=vtk.vtkPolyData();pts=vtk.vtkPoints();pts.SetData(numpy_to_vtk(p,deep=True));poly.SetPoints(pts);cells=vtk.vtkCellArray();cells.SetCells(len(f),numpy_to_vtkIdTypeArray(np.c_[np.full(len(f),3),f].astype(np.int64).ravel(),deep=True));poly.SetPolys(cells);dec=vtk.vtkDecimatePro();dec.SetInputData(poly);dec.SetTargetReduction(.94);dec.PreserveTopologyOn();dec.SplittingOff();dec.BoundaryVertexDeletionOff();dec.AccumulateErrorOn();dec.SetErrorIsAbsolute(1);dec.SetAbsoluteError(.005);dec.Update();o=dec.GetOutput();q=vtk_to_numpy(o.GetPoints().GetData()).copy();t=vtk_to_numpy(o.GetPolys().GetData()).reshape(-1,4)[:,1:].copy();nn=N[cKDTree(p).query(q)[1]][t].mean(1);nn/=np.maximum(1e-12,np.linalg.norm(nn,axis=1))[:,None];light=np.array([1 if side=='right' else -1,.6,.8]);light/=np.linalg.norm(light);intensity=.42+.58*np.clip(nn@light,0,1);col=np.c_[np.array(matplotlib.colors.to_rgb('#e98472'))[None]*intensity[:,None],np.ones(len(t))];ax=fig.add_axes(pos,projection='3d',facecolor='#101317');ax.set_proj_type('ortho');ax.add_collection3d(Poly3DCollection(q[t],facecolors=col,linewidths=0,edgecolors='none',antialiaseds=False,shade=False));lo=p.min(0);hi=p.max(0);pad=(hi-lo)*.025;lo-=pad;hi+=pad;ax.set_xlim(lo[0],hi[0]);ax.set_ylim(lo[1],hi[1]);ax.set_zlim(lo[2],hi[2]);ax.set_box_aspect(hi-lo,zoom=1.15);ax.view_init(elev=8,azim=azim);ax.axis('off');fig.text(pos[0]+.08,.84,side.capitalize()+' ECA: 113 parts, one closed wall',color='#d3dce3',fontsize=13);print('Rendered panel',side,len(t),flush=True)
+ del p,f,N,nn,d,poly,dec
+fig.text(.035,.04,'Released ECA geometry. Sealed at the common-carotid origins; potential anastomotic channels remain separate.',color='#afbec9',fontsize=11);fig.savefig(A/'docs/ECA_v0.9.174_Review.png',dpi=160,facecolor=fig.get_facecolor());print('Saved review image',flush=True)

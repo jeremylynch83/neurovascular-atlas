@@ -253,8 +253,9 @@ p=Path(sys.argv[1]); text=p.read_text() if p.exists() else ''
 marker='# INR generated files'
 if marker not in text:
     text=text.rstrip()+'\n\n'+marker+'\nnode_modules/\ndist/\n*.tsbuildinfo\n*.zip\n.venv/\nanatomy-source/\ndocs/review/\n'
-raw='/public/anatomy/models/complete-circulation.glb'
-if raw not in text.splitlines(): text=text.rstrip()+'\n'+raw+'\n'
+for raw in ('/public/anatomy/models/complete-circulation.glb',
+            '/public/anatomy/models/complete-anastomoses.glb'):
+    if raw not in text.splitlines(): text=text.rstrip()+'\n'+raw+'\n'
 p.write_text(text)
 PY
   chmod +x "$CHECKOUT/inr-anatomy.sh" "$CHECKOUT/docker.sh" "$CHECKOUT/anatomy.sh" "$CHECKOUT/build-anatomy.sh"
@@ -311,13 +312,14 @@ for s in m['structures']:
     if not s.get('asset'): continue
     p=PurePosixPath(s['asset']['file'])
     if p.is_absolute() or '..' in p.parts: raise SystemExit('Error: unsafe manifest asset path.')
-    if str(p)!='models/complete-circulation.glb': paths.add('public/anatomy/'+str(p))
+    if str(p) not in {'models/complete-circulation.glb', 'models/complete-anastomoses.glb'}:
+        paths.add('public/anatomy/'+str(p))
 Path(sys.argv[2]).write_bytes(b''.join(p.encode()+b'\0' for p in sorted(paths)))
 PY
   git -C "$CHECKOUT" add -f --pathspec-from-file="$TEMP_DIR/assets" --pathspec-file-nul
   # This raw authoring file is reconstructed exactly during builds. Older
   # releases tracked it and their import lists may still force-add it above.
-  git -C "$CHECKOUT" rm --cached --ignore-unmatch -- public/anatomy/models/complete-circulation.glb
+  git -C "$CHECKOUT" rm --cached --ignore-unmatch -- public/anatomy/models/complete-circulation.glb public/anatomy/models/complete-anastomoses.glb
   if ! git -C "$CHECKOUT" var GIT_AUTHOR_IDENT >/dev/null 2>&1; then
     local account login account_id name
     account="$(gh api user)"

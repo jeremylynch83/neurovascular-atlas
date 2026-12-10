@@ -1,0 +1,39 @@
+{
+  "assets": [
+    {
+      "file": "brain-context.glb",
+      "meshes": 193,
+      "triangles": 3055441,
+      "allLiveAccessorBytesAndFormatsIdentical": true
+    },
+    {
+      "file": "craniofacial.glb",
+      "meshes": 60,
+      "triangles": 756892,
+      "allLiveAccessorBytesAndFormatsIdentical": true
+    },
+    {
+      "file": "venous.glb",
+      "meshes": 231,
+      "triangles": 2079286,
+      "allLiveAccessorBytesAndFormatsIdentical": true
+    },
+    {
+      "file": "complete-anastomoses.glb",
+      "meshes": 167,
+      "triangles": 768272,
+      "allLiveAccessorBytesAndFormatsIdentical": true
+    }
+  ],
+  "arterialContainerByteIdentical": true,
+  "flowCoursesByteEquivalent": 605,
+  "contrastSurfacesUnchanged": true,
+  "branchesAndConnectionsUnchanged": true,
+  "validation": {
+    "anatomyCatalogue": "passed",
+    "brainSurfaceBindings": "passed",
+    "productionBuild": "passed",
+    "losslessSourceRestoration": "passed",
+    "viewerCatalogue": "passed"
+  }
+}

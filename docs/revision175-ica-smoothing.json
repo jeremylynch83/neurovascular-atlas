@@ -1,0 +1,58 @@
+{
+  "release": "0.9.175",
+  "parts": [
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.petrous",
+      "movedVertices": 1579,
+      "maximumDisplacementMm": 0.3359508984757617,
+      "closedDSAisolation": true,
+      "minimumFaceNormalDot": 0.8887424771130972,
+      "minimumTriangleAreaMm2": 7.0538799620355604e-06
+    },
+    {
+      "id": "artery.anterior.internal_carotid_right.segment.cavernous",
+      "movedVertices": 1143,
+      "maximumDisplacementMm": 0.27455369998570406,
+      "closedDSAisolation": true,
+      "minimumFaceNormalDot": 0.5997537841012692,
+      "minimumTriangleAreaMm2": 6.650289712274043e-08
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.petrous",
+      "movedVertices": 1478,
+      "maximumDisplacementMm": 0.3149686994102625,
+      "closedDSAisolation": true,
+      "minimumFaceNormalDot": 0.8990010343828979,
+      "minimumTriangleAreaMm2": 3.7376750697148964e-05
+    },
+    {
+      "id": "artery.anterior.internal_carotid_left.segment.cavernous",
+      "movedVertices": 4471,
+      "maximumDisplacementMm": 0.24445539433821642,
+      "closedDSAisolation": true,
+      "minimumFaceNormalDot": 0.8199440850740357,
+      "minimumTriangleAreaMm2": 0.001259371612415101
+    }
+  ],
+  "joinedICA_ACA_MCA_PosteriorWall": {
+    "triangles": 2366016,
+    "vertices": 1182652,
+    "boundaryEdges": 0,
+    "nonManifoldEdges": 0,
+    "disconnectedVertexFans": 0,
+    "degenerateIndexTriangles": 0
+  },
+  "watertight": true,
+  "windingConsistent": true,
+  "unchangedOtherArterialParts": 603,
+  "smoothSectionRadiiMm": {
+    "right": [
+      2.018828683973662,
+      2.2407031436253266
+    ],
+    "left": [
+      2.0629433516482574,
+      2.274872209041703
+    ]
+  }
+}

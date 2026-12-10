@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Store the large authoring GLB using existing lossless packs and small fragments.
+"""Store arterial authoring GLBs using existing lossless packs and small fragments.
 Restoration reproduces every original byte, including metadata and unused buffers.
 No geometry decoding, re-encoding, simplification or runtime loader changes.
 """
@@ -15,6 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = 'public/anatomy/models/complete-circulation.glb'
 STORE = 'anatomy/source-storage'
 INDEX = STORE + '/index.json'
+ANASTOMOSES = 'public/anatomy/models/complete-anastomoses.glb'
+MODELS = ((SOURCE, STORE), (ANASTOMOSES, STORE + '/anastomoses'))
 CHUNK = 16 * 1024 * 1024
 
 
@@ -47,9 +49,9 @@ def atomic(path, data):
         Path(name).unlink(missing_ok=True)
 
 
-def load_index(root):
-    index = json.loads((root / INDEX).read_text())
-    if index.get('schema') != 1 or index.get('source') != SOURCE:
+def load_index(root, source_name=SOURCE, store=STORE):
+    index = json.loads((root / store / 'index.json').read_text())
+    if index.get('schema') != 1 or index.get('source') != source_name:
         raise ValueError('Unsupported source storage index')
     return index
 
@@ -64,12 +66,12 @@ def dependencies(root, index):
     return files
 
 
-def restore(root):
-    target = root / SOURCE
+def restore(root, source_name=SOURCE, store=STORE):
+    target = root / source_name
     # Existing authoring edits always win. Packing records them before publishing.
     if target.exists():
         return {'restored': False, 'reason': 'authoring file already present'}
-    index = load_index(root)
+    index = load_index(root, source_name, store)
     files = dependencies(root, index)
     result = bytearray()
     for piece in index['pieces']:
@@ -84,10 +86,11 @@ def restore(root):
     return {'restored': True, 'bytes': len(result), 'sha256': index['sha256']}
 
 
-def pack(root):
-    restore(root)
-    source = (root / SOURCE).read_bytes()
-    previous = load_index(root) if (root / INDEX).exists() else None
+def pack(root, source_name=SOURCE, store=STORE):
+    restore(root, source_name, store)
+    source = (root / source_name).read_bytes()
+    index_path = root / store / 'index.json'
+    previous = load_index(root, source_name, store) if index_path.exists() else None
     if previous and previous['sha256'] == sha(source):
         try:
             dependencies(root, previous)
@@ -97,7 +100,7 @@ def pack(root):
     spec = importlib.util.spec_from_file_location('loading_packs', root / 'tools/build-loading-packs.py')
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    doc, blob = module.read_glb(root / SOURCE)
+    doc, blob = module.read_glb(root / source_name)
     source_bin = len(source) - len(blob)
     packs = json.loads((root / 'public/anatomy/packs/index.json').read_text())['packs']
     payloads = {}
@@ -109,8 +112,9 @@ def pack(root):
             if storage.get('buffer', 0) == 0:
                 yield storage.get('byteOffset', 0), storage['byteLength']
 
+    pack_source = source_name.removeprefix('public/anatomy/')
     for row in packs:
-        if row['source'] != 'models/complete-circulation.glb':
+        if row['source'] != pack_source:
             continue
         name = 'public/anatomy/' + row['file']
         data = local(root, name).read_bytes()
@@ -149,7 +153,7 @@ def pack(root):
     fragments = []
     for start in range(0, len(residual), CHUNK):
         data = residual[start:start + CHUNK]
-        name = STORE + '/fragment-' + sha(data) + '.bin'
+        name = store + '/fragment-' + sha(data) + '.bin'
         atomic(local(root, name), data)
         fragments.append(name)
     final = []
@@ -168,10 +172,10 @@ def pack(root):
     for name in sorted(used):
         data = pack_bytes[name] if name in pack_bytes else local(root, name).read_bytes()
         deps[name] = {'bytes': len(data), 'sha256': sha(data)}
-    index = {'schema': 1, 'source': SOURCE, 'bytes': len(source), 'sha256': sha(source),
+    index = {'schema': 1, 'source': source_name, 'bytes': len(source), 'sha256': sha(source),
              'dependencies': deps, 'pieces': final}
-    atomic(root / INDEX, (json.dumps(index, separators=(',', ':')) + '\n').encode())
-    for path in (root / STORE).glob('fragment-*.bin'):
+    atomic(index_path, (json.dumps(index, separators=(',', ':')) + '\n').encode())
+    for path in (root / store).glob('fragment-*.bin'):
         if path.relative_to(root).as_posix() not in used:
             path.unlink()
     return {'reused': False, 'sourceBytes': len(source), 'reusedPackBytes': len(source) - len(residual),
@@ -183,6 +187,8 @@ if __name__ == '__main__':
     parser.add_argument('action', choices=['restore', 'pack'])
     args = parser.parse_args()
     try:
-        print('Authoring source: ' + json.dumps(globals()[args.action](ROOT)))
+        action = globals()[args.action]
+        for source_name, store in MODELS:
+            print(f'{source_name}: ' + json.dumps(action(ROOT, source_name, store)))
     except (OSError, ValueError, KeyError) as error:
         raise SystemExit('Error: ' + str(error))

@@ -80,7 +80,7 @@ def validate_courses(manifest):
             assert c['geometrySha256']==hashes[file]
             validate_targets(c, rows)
             assert all(k in rows and rows[k].get('surfaceAnchor') for k in c['stationIds'])
-            assert c['radiusPolicy'] in ['preserve-delivered-profile','preserve-source-profile-with-measured-wall-deformation','reconstruct-tube-with-smoothed-source-radius','reconstruct-illustrative-tube','reconstruct-local-tubular-wall']
+            assert c['radiusPolicy'] in ['preserve-delivered-profile','preserve-source-profile-with-measured-wall-deformation','reconstruct-tube-with-smoothed-source-radius','reconstruct-illustrative-tube','reconstruct-local-tubular-wall','fuse-reviewed-network-wall']
             if c['radiusPolicy']=='preserve-source-profile-with-measured-wall-deformation':
                 check=c['fitting']['calibreCheck']
                 assert check['method'] and len(check['ratioP05MedianP95'])==3 and check['p95AbsoluteFractionalRadiusChange']>=0
@@ -99,6 +99,13 @@ def validate_courses(manifest):
                 assert profile['tubeRadiusP05MedianP95']==sorted(profile['tubeRadiusP05MedianP95'])
                 assert c['meshQuality']['networkId'] and c['meshQuality']['watertightScope']=='combined exterior network wall'
                 assert c['reviewStatus']=='requires-anatomical-review'
+            if c['radiusPolicy']=='fuse-reviewed-network-wall':
+                repair=c['fitting']['fusion168']
+                assert repair['networkId'] in {'ica-aca-mca-168','eca-bilateral-174'} and repair['method']=='Boolean union of reviewed walls'
+                assert repair['geometrySha256']==c['geometrySha256']
+                assert c['meshQuality']['watertightScope']=='combined exterior network wall'
+                assert c['meshQuality']['networkId']==repair['networkId']
+                assert c['meshQuality']['individualParts']=='shared-border exterior patches'
             if c['radiusPolicy']=='reconstruct-illustrative-tube':
                 profile=c['fitting']['radiusProfile']
                 assert profile['method'] and profile['node']==s['id'] and profile['measuredPatientProfile'] is False
