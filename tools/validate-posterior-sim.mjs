@@ -10,9 +10,10 @@ const load = name=>JSON.parse(fs.readFileSync('public/anatomy/'+name,'utf8'));
 const hash = bytes=>createHash('sha256').update(bytes).digest('hex');
 const reference = load('manifest.json');
 const index = load('simulator-anatomy/index.json');
-const changed = new Set(index.posteriorUpgrade.includedAtlasIds);
-const critical = Object.keys(index.posteriorUpgrade.mainVesselCoverage);
-assert.equal(critical.length,27);
+const hidden = new Set(index.vertebralTrim?.hiddenSegments ?? []);
+const changed = new Set(index.posteriorUpgrade.includedAtlasIds.filter(id=>!hidden.has(id)));
+const critical = Object.keys(index.posteriorUpgrade.mainVesselCoverage).filter(id=>!hidden.has(id));
+assert.equal(critical.length,27-hidden.size);
 assert.deepEqual(index.importedTriangles,index.bindings.reduce((n,b)=>n+b.triangles,0));
 assert.equal(index.structures.length,index.bindings.length);
 assert.equal(index.structures.length,new Set(index.structures.map(r=>r.id)).size);
@@ -70,6 +71,7 @@ assert.deepEqual(record,new Set(critical));
 for (const side of ['left','right']) for (const [group, letter, end] of [['vertebral','v',4],['pica','p',5]]) {
   for (let i=1;i<end;i++) {
     const name = j => `artery.posterior.${group}_${side}.segment.${letter}${j}`;
+    if (hidden.has(name(i))) continue;
     const a=seamVertices.get(name(i)), b=seamVertices.get(name(i+1));
     assert([...a].filter(point=>b.has(point)).length>=3,`Missing continuous seam: ${name(i)}`);
   }
@@ -84,10 +86,15 @@ try {
   const before = JSON.stringify(reference);
   globalThis.fetch=async()=>new Response(JSON.stringify(index));
   const model=await loadSimulatorAnatomy(reference);
-  assert.equal(JSON.stringify(reference),before,'The Sim loader mutated the DSA reference');
+  assert.equal(JSON.stringify(reference),before,'The Sim loader mutated the source catalogue');
   assert.deepEqual(model.relationships,reference.relationships);
   const mapped = new Map(loadingAssets(model).flatMap(a=>a.structures.map(s=>[s.id,a.file])));
   for (const id of critical) assert.equal(mapped.get(id), indexById.get(id).file);
+  for (const id of hidden) {
+    assert(!mapped.has(id));
+    const row=model.structures.find(s=>s.id===id);
+    assert(row && !row.asset && row.description.includes('below the atlas cut level'));
+  }
   for (const side of ['left','right','both']) {
     const ids=presetVesselIds(model,'vertebrobasilar',side);
     const visibility=presetVisibility(model,new Map(),ids);

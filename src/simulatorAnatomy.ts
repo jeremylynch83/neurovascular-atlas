@@ -5,6 +5,7 @@ type ImportIndex = {
   schema: number;
   release: string;
   sourceSimulator: string;
+  vertebralTrim?: { hiddenSegments: string[] };
   structures: ImportedStructure[];
   packs: { file: string; stage: number; ids: string[]; sha256: string; bytes: number }[];
 };
@@ -49,12 +50,19 @@ export function applySimulatorAnatomy(manifest: AnatomyManifest, imported: Impor
     }
   }
 
+  const belowCut = new Set(imported.vertebralTrim?.hiddenSegments ?? []);
+  for (const id of belowCut) if (nodes.has(id) || !originals.get(id)?.asset || !/^artery\.posterior\.vertebral_(left|right)\.segment\.v1$/.test(id)) {
+    throw new Error('Invalid suppressed vertebral segment');
+  }
+
   // Keep the atlas hierarchy, including the searchable names of arteries
   // absent from the simulator. Only the imported geometry is published.
   const structures = manifest.structures.map(row => {
     if (row.system !== 'artery' || !row.asset) return row;
     const replacement = nodes.get(row.id);
-    if (!replacement) return { ...row, asset: undefined };
+    if (!replacement) return belowCut.has(row.id) ? { ...row, asset: undefined,
+      description: [row.description, 'This segment is below the atlas cut level and is not displayed in 3D.'].filter(Boolean).join('\n\n'),
+    } : { ...row, asset: undefined };
     return { ...row, asset: { file: replacement.file, node: replacement.node } };
   });
 

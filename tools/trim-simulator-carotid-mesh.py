@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Clip the common carotid walls and cap the exact new boundary at one axial level."""
+"""Clip the inferior arterial walls and cap the exact new boundary at one axial level."""
 import collections
 import json
 import pathlib

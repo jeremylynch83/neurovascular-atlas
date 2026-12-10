@@ -2,7 +2,7 @@
 
 The viewer opens with the simulator-derived arterial surface, registered in Atlas RAS millimetres. This includes the updated posterior circulation and the existing vessel names, segments and anatomical presets. The skull, brain and venous models are unchanged.
 
-Both common carotids terminate at the same horizontal plane, Atlas RAS z = −55 mm. This keeps about 17 mm of common carotid beneath each bifurcation. The inferior ends have flat caps and the vertebral arteries are unchanged. The authored trim can be rebuilt using Node.js, Python, NumPy and VTK with `node tools/trim-simulator-carotids.mjs` from the immediate pre-trim mesh baseline.
+Both common carotids terminate at the same horizontal plane, Atlas RAS z = −55 mm. This keeps about 17 mm of common carotid beneath each bifurcation. Both vertebral arteries end in V2 on the same plane, with no V1 surface shown. The V1 labels remain searchable. All four inferior ends have flat caps. From each pre-trim mesh baseline, use `node tools/trim-simulator-carotids.mjs` for the carotids and add `--vertebrals` to align the vertebral ends. Offline authoring uses Python, NumPy and VTK.
 
 The angiography viewer and alternate reference geometry view have been retired. The website does not publish the DSA flow or isolation meshes, nor the duplicate reference arterial packs. The original authoring geometry and the former DSA flow/surface data remain available for offline anatomical work in the repository.
 
