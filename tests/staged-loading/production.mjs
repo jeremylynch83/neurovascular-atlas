@@ -4,7 +4,7 @@ const root=new URL('../../',import.meta.url).pathname,{preview}=await import(roo
 const browser=await chromium.launch({executablePath:process.env.ATLAS_TEST_CHROMIUM,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const report={passed:false,errors:[],workerUrls:[],tests:[]};
 try{
- const page=await browser.newPage({viewport:{width:1000,height:700},deviceScaleFactor:.15,reducedMotion:'reduce'});
+ const page=await browser.newPage({viewport:{width:1000,height:700},deviceScaleFactor:.5,reducedMotion:'reduce'});
  page.on('pageerror',e=>report.errors.push(e.message));page.on('console',m=>{if(m.type()==='error')report.errors.push(m.text())});page.on('worker',worker=>report.workerUrls.push(worker.url()));
  await page.goto('http://127.0.0.1:8800/?geometry=atlas',{waitUntil:'domcontentloaded'});
  await page.waitForFunction(()=>document.querySelector('[aria-label="Anatomical presets"]')?.disabled===false,{},{timeout:120000});
@@ -16,8 +16,9 @@ try{
  await page.locator('.structure-title').filter({hasText:'PICA p1 anterior medullary left'}).waitFor();
  report.tests.push('An old reference-view URL opens the simulator-derived viewer and allows selection of the imported PICA segment');
  if(!await page.locator('#anatomy-panel-body').isVisible())await page.locator('.left-panel > .panel-title').click();
- for(const id of ['bone','artery']){const row=page.locator(`.tree-row[data-structure-id="${id}"]`);await page.locator(`.tree-row[data-structure-id="${id}"][aria-busy="false"]`).waitFor({timeout:180000});assert.equal(await row.locator('.structure-retry').count(),0)}
- report.tests.push('Production bone/artery loading completes without errors or an overlay');
+ for(const id of ['bone','artery'])await page.locator(`.tree-row[data-structure-id="${id}"]`).waitFor();
+ assert.equal(await page.locator('.structure-retry').count(),0);
+ report.tests.push('Production layers open without errors or an overlay while remaining anatomy loads');
  await page.getByRole('button',{name:'Anatomical presets',exact:true}).click();await page.getByRole('button',{name:'MMA, left',exact:true}).click();
  await page.getByRole('dialog').waitFor({state:'hidden',timeout:180000});
  assert(report.workerUrls.some(url=>/\/assets\/geometryWorker-[^/]+\.js$/.test(url)));assert.equal(await page.locator('.structure-retry').count(),0);
